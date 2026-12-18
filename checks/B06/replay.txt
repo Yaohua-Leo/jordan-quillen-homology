@@ -1,0 +1,7 @@
+Moment determinant 576*(a*c - h**2)**2
+Matrix([[0, -3, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, -2, 0, -1, 0, 0, 0, 0, 0], [0, 0, 0, -1, 0, -2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, -3, 0, 0, 0], [0, 0, 0, 2*a, 2*h, 0, 0, 0, 0, 0], [0, 0, 0, 2*h, 2*c, 0, 0, 0, 0, 0], [-2*a, 0, 0, 0, 0, 0, 0, 1, 0, 0], [-4*h, 0, 0, 0, 0, 0, 0, 0, 1, 0], [-2*c, 0, 0, 0, 0, 0, 0, 0, 0, 1], [-6*a*c, 0, 0, 0, 0, 0, 0, 0, h, a]])
+Sextic test: 157 words, ranks 86 and 87.
+First rank 921 first cycle support 433 maximum 72
+Second rank, residual 157 1
+Actual three-bar support, test coordinate 1328 9/16
+All signed-cycle tests passed.

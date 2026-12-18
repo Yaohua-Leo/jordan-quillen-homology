@@ -1,0 +1,216 @@
+% !TeX program = xelatex
+% Standalone. Compile to stable references. No external files required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage[colorlinks,allcolors=blue!38!black,bookmarksnumbered,
+ pdftitle={A degree-thirteen test of the Kashuba--Mathieu character prediction}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\setlength{\emergencystretch}{1em}
+\title{\bfseries A degree-thirteen test of the\\ Kashuba--Mathieu character prediction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We compare the actual and predicted characters of the free Jordan algebra
+on three ordinary generators in the part linear in the last generator.
+In multidegree \((6,6,1)\) the actual dimension is \(6016\) and the
+prediction gives \(6015\). The calculation reduces to a product in
+two variables modulo their seventh powers. It uses the reversible-word
+theorem and Macdonald's theorem on identities with a linear variable.
+\end{abstract}
+
+\section{Statement and the actual character}
+All algebras are over a field of characteristic zero. Write
+\(\J(x,y,z)\) for the ordinary free nonunital Jordan algebra, with
+\(x,y,z\) also denoting its three weight variables. Write \(a\) for the
+predicted Jordan character in the simultaneous character equations of
+Kashuba and Mathieu~\cite{KM}. Dotsenko and Hentzel~\cite{DH}
+disproved the conjecture by a two-generator test in degree nineteen.
+Their three-generator computations in \S4.3 go through degree twelve.
+Here we examine the next degree in a sector with a distinguished letter.
+
+\begin{theorem}\label{th:main}
+The coefficient of \(x^6 y^6 z\) in the actual Jordan character is \(6016\).
+Its coefficient in \(a\) is \(6015\). For the Schur functor of shape
+\((6,6,1)\) the two multiplicities are \(651\)
+and \(650\), respectively. The same Schur discrepancy holds in every
+ordinary generator rank at least three.
+\end{theorem}
+
+The last letter occurs once. The reversible-word theorem gives all
+reversal-invariant words in the special image on at most three
+generators. Macdonald's theorem makes associative expansion injective
+on the component linear in one of the three generators
+\cite[\S\S2.1, 2.4--2.5]{KM}, \cite{Mac}.
+The characteristic-zero hypothesis allows one to average over reversal.
+There are \(13!/(6!6!)=12012\) ordered words of content \((6,6,1)\).
+A palindrome must have \(z\) in the middle and three copies of each
+of \(x,y\) in its first six places. Thus the number of reversal orbits is
+\[
+ \frac{12012+\binom63}{2}=6016 .
+\]
+More generally, let \(w=x+y\) and let \(H\) be the actual coefficient
+of \(z\) in the multigraded series. A word linear in \(z\) is \(u z v\)
+for two possibly empty binary words. The palindromes have \(v=u^*\),
+where \(*\) denotes reversal. Consequently
+\begin{equation}\label{eq:H}
+ H=\frac12\left(\frac1{(1-w)^2}+\frac1{1-x^2-y^2}\right).
+\end{equation}
+
+\section{Linearization of the character equations}
+For a Laurent series in \(t\) with coefficients in completed weight
+series set \(\C_i F=[t^i]F-[t^{i+1}]F\), for \(i\ge0\).
+We take \(t\) to record half the external Cartan weight.
+Thus \(\C_i\) extracts the multiplicity of \(L(2i)\).
+For a multidegree \(\alpha\) write \(X^\alpha=x^{\alpha_1}
+y^{\alpha_2}z^{\alpha_3}\). With the predicted Jordan and cyclic
+coefficients \(a_\alpha,b_\alpha\), define
+\[
+ F=\prod_{\alpha\ne0}
+  (1-t X^\alpha)^{a_\alpha}
+  (1-X^\alpha)^{a_\alpha+b_\alpha}
+  (1-t^{-1}X^\alpha)^{a_\alpha}.
+\]
+The equations for the prediction are
+\(\C_0F=1\) and \(\C_1 F=-(x+y+z)\)
+\cite[Conjecture 2.2 and the preceding equations]{DH}. They determine
+both characters recursively. In a fixed multidegree the new factor
+contributes \(-b_\alpha\) to the first equation and \(-a_\alpha\) to
+the second.
+
+\begin{lemma}\label{lem:lin}
+Let \(A=[z]a\), \(B=[z]b\). Use the predicted binary coefficients
+\(a_{ij0}\) to form
+\[
+ U=\prod_{i+j>0}
+ \big((1-t x^i y^j)(1-t^{-1} x^i y^j)\big)^{a_{ij0}},
+ \qquad C_l=\C_l U.
+\]
+Then
+\begin{equation}\label{eq:lin}
+ C_1+wC_0=0,\qquad B=wA,\qquad
+ A\big((1-w-w^2)C_0+C_2\big)=C_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The \(t\)-independent factors in \(F_0=F|_{z=0}\) multiply \(U\) by
+a unit. The first equation gives \(F_0=U/C_0\). Thus
+\(\C_1F_0=-w\) and \(\C_2F_0=C_2/C_0\).
+Modulo \(z^2\) one has
+\[
+ F=F_0\bigl(1-z((t+1+t^{-1})A+B)\bigr).
+\]
+Multiplication by \(t+1+t^{-1}\) sends the zeroth and first multiplicity
+functionals to \(\C_1\) and \(\C_0+\C_1+\C_2\), respectively,
+by the Clebsch--Gordan rule. Comparing the coefficients of \(z\) in the
+two equations gives \(B=wA\) and
+\(A(1-w+C_2/C_0)-wB=1\).
+\end{proof}
+
+\section{The finite calculation}
+Work in \(\mathbb Z[x,y]/(x^7,y^7)\). For \(0<i+j\) and \(i,j\le6\) put
+\[
+ u_{ij}=\frac12\left(\binom{i+j}{i}+
+ \mathbf 1_{\text{\(i,j\) not both odd}}
+ \binom{\lfloor(i+j)/2\rfloor}{\lfloor i/2\rfloor}\right).
+\]
+These are binary reversal-orbit counts. Use them provisionally for the
+exponents of \(U\). Put \(R=(1-w-w^2)C_0+C_2\).
+Rows and columns below are indexed by \(i,j=0,\ldots,6\) in increasing
+order. Direct multiplication gives \(C_1=-wC_0\) and the two arrays
+\[
+\setlength{\arraycolsep}{2.6pt}
+\begin{gathered}
+ \bigl([x^iy^j]C_0\bigr)_{0\le i,j\le6}=\begin{pmatrix}
+1&1&2&3&5&7&11\\
+1&3&7&14&26&45&75\\
+2&7&21&48&103&198&366\\
+3&14&48&130&310&669&1349\\
+5&26&103&310&823&1941&4255\\
+7&45&198&669&1941&4999&11811\\
+11&75&366&1349&4255&11811&29941
+\end{pmatrix},\\[6pt]
+ \bigl([x^iy^j]R\bigr)_{0\le i,j\le6}=\begin{pmatrix}
+1&0&0&1&1&1&2\\
+0&0&1&2&3&5&8\\
+0&1&3&6&12&21&37\\
+1&2&6&15&32&64&123\\
+1&3&12&32&80&174&362\\
+1&5&21&64&174&419&937\\
+2&8&37&123&362&937&2257
+\end{pmatrix}.
+\end{gathered}
+\]
+For reproducibility, initialize \(P_{0,0,0}=1\) and all other entries
+to zero. For each \((i,j)\) with \(0<i+j\) and \(0\le i,j\le6\), apply
+the following update first for \(\epsilon=1\) and then for \(\epsilon=-1\),
+using a fresh array for each update,
+\[
+ P'_{r,s,h}=\sum_{\substack{k\ge0\\ki\le r,\ kj\le s}}
+ (-1)^k\binom{u_{ij}}{k}\,P_{r-ki,s-kj,h-k\epsilon}.
+\]
+The final array gives \(C_l(r,s)=P_{r,s,l}-P_{r,s,l+1}\). Only
+\(|h|\le r+s\) is needed. Coefficients with negative indices in
+\(x,y\) are zero. The equality \(C_1=-wC_0\) verifies the provisional
+exponents by uniqueness, since in each new bidegree \(C_1+wC_0\)
+contains that exponent with coefficient \(-1\).
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Convolving the displayed matrix of \(R\) with~\eqref{eq:H} gives
+\[
+ RH-C_0=x^6y^6\pmod{(x^7,y^7)}.
+\]
+In the last position \([x^6y^6]RH=29942\), whereas
+\([x^6y^6]C_0=29941\). Since \(R(0,0)=1\), equation~\eqref{eq:lin}
+gives \(H-A=x^6y^6\) in this rectangle. The predicted coefficient is
+therefore \(6015\).
+
+For the Schur comparison, use the same finite recurrence in the rectangle
+\(i\le8,\ j\le6,\ i+j\le13\), discarding terms of larger total degree
+and retaining at most one \(z\). For the linear part take total binary
+degree at most twelve. The binary exponents still satisfy \(C_1=-wC_0\)
+to the required orders. The four terms in the Weyl alternant are
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Content & Sign & Actual & Predicted\\\midrule
+\((6,6,1)\)& \(+\) & 6016 & 6015\\
+\((7,5,1)\)& \(-\) & 5148 & 5148\\
+\((6,7,0)\)& \(-\) & 868 & 868\\
+\((8,5,0)\)& \(+\) & 651 & 651\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third entry is computed by symmetry from \((7,6,0)\). The other
+two permutations in the alternant require a negative exponent of \(z\).
+Taking the signed sums gives \(651\) and \(650\). Specialization to
+three variables preserves the multiplicities of diagrams with at most
+three rows, proving the stable assertion.
+\end{proof}
+The character equations involve alternating sums of Lie homology groups.
+A discrepancy in this test alone does not identify a Chevalley--Eilenberg
+degree or construct a representative of a homology class.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{DH} V. Dotsenko and I. R. Hentzel, On the conjecture of Kashuba and
+Mathieu about free Jordan algebras (2025),
+\href{https://arxiv.org/abs/2507.00437}{arXiv:2507.00437}.
+\bibitem{KM} I. Kashuba and O. Mathieu, On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://arxiv.org/abs/1910.06841}{arXiv:1910.06841}.
+\bibitem{Mac} I. G. Macdonald, Jordan algebras with three generators,
+\emph{Proc. London Math. Soc.} (3) \textbf{10} (1960), 395--408.
+\href{https://doi.org/10.1112/plms/s3-10.1.395}{doi:10.1112/plms/s3-10.1.395}.
+\end{thebibliography}
+\end{document}

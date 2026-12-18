@@ -1,0 +1,2679 @@
+% !TeX program = xelatex
+% Self-contained source. Compile three times, or until the references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,enumitem,fancyhdr,needspace,etoolbox,tikz}
+\definecolor{ink}{RGB}{25,54,78}
+\usepackage[colorlinks,allcolors=ink,unicode,bookmarksnumbered,
+ pdftitle={Two homological obstructions for free Jordan algebras},
+ pdfsubject={Adjoint Lie homology, cyclic Jordan relations and the Kashuba--Mathieu conjectures}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Two homological obstructions for free Jordan algebras}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=2pt}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\T}{\mathcal T}
+\newcommand{\X}{\mathcal X}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Qr}{Q_{\mathrm r}}
+\newcommand{\Qb}{Q_{\mathrm{bi}}}
+\newcommand{\flag}[1]{(\!(#1)\!)}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sch}{\mathbb S}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+
+\title{\bfseries Two homological obstructions\\ for free Jordan algebras}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.8em}
+
+\begin{abstract}
+We determine the first nonzero arity of the external adjoint
+multiplicity in the third homology of the Tits--Allison--Gao
+Lie algebra of a free Jordan algebra. It is \(13\), with four
+irreducible constituents and multilinear dimension \(16016\).
+They account for the first discrepancy in the stable Jordan
+character predicted by Kashuba and Mathieu. All four constituents
+vanish on two generators. On that plane we give a homological
+explanation of the counterexample of Dotsenko and Hentzel in
+weight \(19\). Its two-dimensional discrepancy has type
+\((\det V)^9\otimes V\), which occurs once in adjoint homology
+in degree four and in no other degree. It is the image, under
+marking one input, of the invariant fifth homology class of
+type \((10,10)\) in weight \(20\). A marked Euler identity
+explains the opposite signs of the two discrepancies. We use
+operadic homology, cyclic tree relations and finite rank
+certificates over a prime field.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let \(J(V)\) be the free nonunital Jordan algebra on an ordinary
+vector space \(V\) over a field \(k\) of characteristic zero.
+Kashuba and Mathieu~\cite{KM} proposed a character formula for
+\(J(V)\) based on the homology of the Tits--Allison--Gao Lie
+algebra \(\g(V)=\TAG(J(V))\). Dotsenko and Hentzel
+\cite[Proposition 4.4 and Remark 4.5]{DH} showed that on two
+generators the formula predicts \(262658\) dimensions in weight
+\(19\), whereas the actual dimension is \(262656\).
+Which homology group accounts for these two dimensions? And
+why does the first discrepancy in the stable character disappear
+when one passes to two generators?
+
+The Lie algebra \(\g(V)\) carries an action of an external copy
+of \(\s\) by derivations. For its adjoint module \(W=L(2)\) put
+\[
+ A_j(V)=\Hom_{\s}\bigl(W,H_j^{\CE}(\g(V);k)\bigr),
+ \qquad I_j(V)=H_j^{\CE}(\g(V);k)^{\s}.
+\]
+The homology has trivial coefficients. We use \(a_j(n)\) and
+\(i_j(n)\) for the multilinear parts on \(n\) distinct generators.
+Thus \(j\) is CE degree and \(n\) counts inputs. Evaluation of
+\(a_j(n)\) on \(V\) gives \(A_j(V)_n\), the part of input weight
+\(n\). Write \([\lambda]\) for a Specht module and
+\(\Sch_\lambda V\) for its Schur functor, omitting commas in
+partitions whose parts are single digits.
+
+Kashuba and Mathieu proved \(A_2=I_2=I_3=0\) and conjectured
+vanishing of both functors in all degrees greater than one.
+Their Euler equations, recalled in Section~\ref{sec:character},
+do not distinguish homological degrees. Our first result concerns
+the two degrees immediately beyond the proved vanishing.
+
+\begin{theorem}\label{th:main}
+For a free Jordan algebra in characteristic zero one has
+\begin{align}
+ a_3(n)&=0 &&(n<13), &
+ a_3(13)&\cong[661]\oplus[6511]\oplus[643]\oplus[544],
+ \label{eq:ad}\\
+ i_4(N)&=0 &&(N<14), &
+ i_4(14)&\cong[6611]\oplus[644].
+ \label{eq:inv}
+\end{align}
+Marking one input identifies
+\(\Res^{S_{14}}_{S_{13}}i_4(14)\) with \(a_3(13)\).
+Each of the two multilinear spaces has dimension \(16016\).
+\end{theorem}
+
+On two generators the degree-thirteen part of \(A_3(V)\) vanishes.
+On three generators it has dimension \(39\).
+\Needspace{8\baselineskip}
+The four summands in~\eqref{eq:ad} contribute the following dimensions.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(\lambda\)&\(661\)&\(6511\)&\(643\)&\(544\)&Total\\
+\midrule
+\(\dim[\lambda]\)&1287&5720&6435&2574&16016\\
+\(\dim\Sch_\lambda(k^3)\)&21&0&15&3&39\\
+\bottomrule
+\end{tabular}
+\end{center}
+These dimensions count copies of \(W\). The dimension of the corresponding isotypic
+component is three times as large. The minimality statements concern
+the two specified homological degrees.
+
+Write \(P=\J\) for the reduced Jordan operad, so \(P(n)\) is the
+multilinear part of \(J(k^n)\). Let \(A^{\rm KM}\) denote the
+predicted Jordan character, defined by~\eqref{eq:KM} below.
+\begin{theorem}\label{th:character}
+The Frobenius characteristics \(\ch P(n)\) and \(A^{\rm KM}_n\)
+agree for \(n\leq12\). Their first difference is
+\[
+ \ch P(13)-A^{\rm KM}_{13}
+    =s_{661}+s_{6511}+s_{643}+s_{544}.
+\]
+In particular \(\dim P(13)=3\,209\,405\,771\). The prediction
+gives \(3\,209\,389\,755\).
+\end{theorem}
+
+\subsection*{The two-generator counterexample}
+Put \(D=\Sch_{(10,9)}V=(\det V)^9\otimes V\) for \(\dim V=2\).
+The character of \(D\) is \(x^{10}y^9+x^9y^{10}\). Each of these
+two multidegrees accounts for one of the dimensions in the
+counterexample of Dotsenko and Hentzel.
+
+\begin{theorem}\label{th:plane}
+On a two-dimensional space \(V\) the actual and predicted Jordan
+characters agree through weight \(18\). In weight \(19\) one has
+\begin{equation}\label{eq:binarydifference}
+ \ch J(V)_{19}-A^{\rm KM}_{19}(V)=-s_{(10,9)}(x,y).
+\end{equation}
+For every \(j\geq0\),
+\begin{equation}\label{eq:binarydegree}
+ \dim\Hom_{S_{19}}([10,9],a_j(19))
+  =\dim\Hom_{\GL(V)}(D,A_j(V)_{19})
+  =\begin{cases}1&j=4,\\0&j\ne4.\end{cases}
+\end{equation}
+\end{theorem}
+
+The discrepancy has dimension two on the plane and corresponds
+to a single Specht module of dimension
+\(\binom{19}{9}-\binom{19}{8}=16796\) on distinct letters.
+Before taking the external multiplicity its contribution on the
+plane is \(W\otimes D\), of dimension six. Theorem~\ref{th:plane}
+determines this particular partition in every homological degree.
+It leaves open the other constituents of \(a_4(19)\) and the
+least arity of \(a_4\).
+
+There is a corresponding invariant statement for the rectangular
+partition obtained by adding one box.
+\begin{theorem}\label{th:twenty}
+The multiplicity of \([10,10]\) in \(i_j(20)\) is one for
+\(j=5\) and zero for every other \(j\). Equivalently, on a
+plane the invariant multiplicity \((\det V)^{10}\) in weight
+twenty occurs precisely once, in degree five. Marking one input
+and projecting its coefficient to \(W\) induces an isomorphism
+\begin{equation}\label{eq:markstatement}
+ \Res^{S_{20}}_{S_{19}}\!\left(i_5(20)_{[10,10]}\right)
+     \ \iso\ a_4(19)_{[10,9]} .
+\end{equation}
+The subscripts in brackets denote isotypic components.
+\end{theorem}
+Both sides of~\eqref{eq:markstatement} have dimension \(16796\).
+The branching rule gives the same character on the two sides.
+We prove nonvanishing of the actual map by a cycle and a dual
+functional in Section~\ref{sec:mark20}.
+
+\subsection*{Method of proof}
+Both obstructions lie in the kernel of the projection from adjoint
+Lie chains to suspended Jordan indecomposables. In
+Sections~\ref{sec:comparison} and~\ref{sec:trees} we show that
+in arities at least seven the generators of \(a_3\) are
+indecomposable relations among polarized Jordan identities.
+A filtration at the centre of a tree reduces the relevant
+arities to operations on at most seven inputs. We prove sharp
+upper bounds in Section~\ref{sec:centre} and certify the two
+surviving cyclic types by explicit pairings in
+Sections~\ref{sec:rankzero} and~\ref{sec:pair}.
+
+Marking one input recovers \(i_4(14)\) and yields an identity
+relating the first character discrepancy to the Euler characters
+of both homology functors. On two generators that identity
+isolates the character whose homological degree must be found.
+Sections~\ref{sec:binary} and~\ref{sec:finite} use weights of Lie
+factors to reduce the degree calculation to finite Lie quotients.
+We return to the comparison with Jordan homology in
+Section~\ref{sec:meaning}. Two appendices describe the finite
+certificates. All calculations are defined over \(\Q\) and the
+conclusions extend to \(k\).
+
+\section{From Lie homology to operadic homology}\label{sec:comparison}
+
+\subsection{The external action}
+Our conventions for the functorial Tits--Allison--Gao construction
+are those of~\cite{KM,DH}. Let \(D_{a,b}=[L_a,L_b]\), where \(L_a\)
+is Jordan multiplication by \(a\). For an ordinary Jordan algebra \(J\)
+put
+\[
+ B(J)=\Lambda^2J\big/\langle ab\wedge c+bc\wedge a+ca\wedge b\rangle,
+ \qquad \TAG(J)=(W\otimes J)\oplus B(J).
+\]
+Write \(\{a,b\}\) for the symbol of \(a\wedge b\) and
+\(\beta=\kappa/2\) for half the Killing form of \(\s\). The brackets are
+\begin{align*}
+ [u\otimes a,v\otimes b]&=[u,v]\otimes ab+\beta(u,v)\{a,b\},\\
+ [\{a,b\},u\otimes c]&=u\otimes D_{a,b}c,\\
+ [\{a,b\},\{c,d\}]&=\{D_{a,b}c,d\}+\{c,D_{a,b}d\}.
+\end{align*}
+In particular the full symbol quotient occurs here. The external
+action is trivial on \(B(J)\). We take \(d(x\wedge y)=[x,y]\)
+on Chevalley--Eilenberg chains, with trivial coefficients throughout
+unless indicated.
+
+All multilinear calculations can be made over \(\Q\) and then
+extended to \(k\). We use the Cauchy product \(\boxtimes\) of
+symmetric sequences, which on a finite set takes the direct sum
+of tensor products over ordered decompositions of that set.
+Tensor powers, symmetric powers and exterior powers of sequences
+will use this product. Evaluation on \(V\) sends a sequence \(M\) to
+\(\bigoplus_{n\geq1}M(n)\otimes_{kS_n}V^{\otimes n}\), with a
+constant term added when needed. The unit for substitution
+\(\circ\) is the sequence \(\mathbf1\) supported in arity one.
+We use the notation
+\[
+ \Gamma=(W\otimes P)\oplus B(P),\qquad
+ h_j=H_j^{\CE}(\Gamma),\qquad
+ a_j=\Hom_{\s}(W,h_j),\quad i_j=h_j^{\s}.
+\]
+Substituting Jordan operations in the inputs makes all these
+sequences right \(P\)-modules. Semisimplicity makes extraction
+of an external multiplicity exact. Bracketing two copies of the
+same Cartan element produces every symbol. Bracketing orthogonal
+elements of \(W\) produces the adjoint part of every product.
+The abelianization and \cite[\S4, Propositions 2 and 3]{KM} give
+\begin{equation}\label{eq:known}
+ h_1=W\otimes\mathbf1,\qquad
+ a_2=0,\qquad i_1=i_2=i_3=0 .
+\end{equation}
+
+\subsection{The two filtrations}
+For a right \(P\)-module \(M\) let
+\[
+ \Qr M=M\circ_P\mathbf1,\qquad
+ L_r\Qr M=H_r N B_\bullet(M,P,\mathbf1).
+\]
+Here \(\Qr\) kills substitutions of all operations of arity at
+least two, and \(N\) denotes simplicial normalization. Bar degree
+\(r\) has unnormalized term \(M\circ P^{\circ r}\circ\mathbf1\).
+The faces are the action, compositions and augmentation. A free
+right module \(E\circ P\) has \(\Qr=E\) and vanishing higher
+groups, by the extra degeneracy. Exactness in the right-module
+variable gives the long exact sequences we use below. Put
+\(\B_r(P)=L_r\Qr\mathbf1\).
+
+\begin{proposition}\label{prop:bridge}
+There is a natural isomorphism
+\[
+ \B_3(P)(n)\ \iso\ (\Qr a_3)(n)\qquad(n\geq7).
+\]
+\end{proposition}
+We give the proof in some detail because vanishing of a free
+homology group and vanishing of its generators have different
+meanings in each fixed arity.
+
+Use reduced CE chains \(C_b=\Lambda^b\Gamma\), \(b\geq1\), and set
+\(\X=\operatorname{Tot}N B_\bullet(C_*,P,\mathbf1)\).
+The CE differential commutes with substitution. Taking CE homology
+first gives
+\begin{equation}\label{eq:first}
+ E^2_{r,b}=L_r\Qr h_b\ \Longrightarrow\ H_{r+b}(\X),
+ \qquad d_j\colon (r,b)\longmapsto(r-j,b+j-1).
+\end{equation}
+Indeed normalization and composition in the first variable are
+exact. Each filtration is finite in fixed total degree.
+By~\eqref{eq:known}, \(H_3(\X)^{\s}=0\). In the adjoint part
+the only possible differential of order at least two leaving
+\((3,1)\) or entering \((0,3)\) is
+\begin{equation}\label{eq:trans}
+ d_3\colon \B_3(P)\longrightarrow\Qr a_3.
+\end{equation}
+There are no incoming arrows to the former or outgoing arrows
+from the latter. It suffices to bound the arities of the adjoint
+parts of \(H_3(\X)\) and \(H_4(\X)\).
+
+Take bar homology first. Write \(\pi_q=L_q\Qr\Gamma\).
+At each simplicial level the CE factors are evaluated on the same
+sequence \(P^{\circ r}\circ\mathbf1\). This is the CE complex of
+the levelwise Lie algebra \(B_r(\Gamma,P,\mathbf1)\), since
+substitution in the common inputs preserves Cauchy products.
+The shuffle map of the Eilenberg--Zilber theorem, Künneth and
+the alternating projector identify the new first page with
+\(\Lambda_{\rm gr}^{b}\pi\) in internal degree \(q\).
+The shuffle map is symmetric with the Koszul signs. Applying the
+bracket to two factors therefore gives the induced graded Lie
+bracket on \(\pi\), and
+\begin{equation}\label{eq:second}
+ {}'E^2_{b,q}=H_b^{\CE}(\pi)_q\ \Longrightarrow\ H_{b+q}(\X),
+ \qquad d_j\colon (b,q)\longmapsto(b-j,q+j-1).
+\end{equation}
+We distinguish the internal degree \(q\) from the input arity,
+also called weight below.
+
+\begin{lemma}\label{lem:pi}
+As a graded Lie algebra \(\pi=\nn\oplus K\), where
+\[
+ \nn=\pi_0=U\oplus C,\qquad
+ U=W\otimes\mathbf1,\qquad C=\Lambda^2\mathbf1,\qquad
+ K=\bigoplus_{q>0}\pi_q .
+\]
+The only nonzero bracket in \(\nn\) is
+\([u\otimes a,v\otimes b]=\beta(u,v)a\wedge b\).
+The external action on \(K\) is trivial, and
+\(K_1=\Sym^3\mathbf1\).
+\end{lemma}
+\begin{proof}
+The summand \(W\otimes P\) is free as a right module. For the
+other summand use the presentation
+\[
+ \Sym^3 P\xrightarrow{\ \sigma\ }\Lambda^2P\longrightarrow
+ B(P)\longrightarrow0,\qquad
+ \sigma(a b c)=ab\wedge c+bc\wedge a+ca\wedge b ,
+\]
+where the argument on the left is a symmetric tensor.
+Both modules on the left are free. The image \(R_\sigma\)
+is generated in arity three, where \(\sigma\) is injective.
+Thus \(\Qr R_\sigma=\Sym^3\mathbf1\) and its map to
+\(\Qr\Lambda^2P=\Lambda^2\mathbf1\) is zero by arity. The long
+exact sequence gives the claimed \(\pi_0\) and \(K_1\).
+The displayed bracket follows by discarding input products.
+For \(q>0\), a bracket \(U\boxtimes K_q\to K_q\) must vanish
+by external type. As \(U\) generates \(\nn\), this proves the
+direct sum assertion.
+\end{proof}
+
+
+\begin{lemma}\label{lem:weights}
+The invariant part of \(H_2(\nn)\) vanishes. The invariant part
+of \(H_4(\nn)\) has weights at most five and its adjoint part
+has weights at most six.
+\end{lemma}
+\begin{proof}
+We may extend scalars and choose a \(\beta\)-orthonormal basis
+\(e_1,e_2,e_3\) of \(W\). Write \(e_i a=e_i\otimes a\),
+\(C_{ab}=a\wedge b\), and
+\(\Omega_{ab}=\sum_i e_i a\wedge e_i b\).
+The invariants in \(\Lambda^2 U\) are spanned by \(\Omega_{ab}\),
+and \(d\Omega_{ab}=3C_{ab}\) identifies this space with \(C\).
+All pure wedges of central factors are boundaries, by replacing one
+factor with \(\Omega/3\). The weight-three term \(U\boxtimes C\)
+has no invariant. This proves the first assertion.
+
+Length four has weight at most eight. In weight seven the chains
+are \(U\boxtimes\Lambda^3 C\). Each generator
+\(e_i a\wedge C_{bc}\wedge C_{de}\wedge C_{fg}\) is a boundary
+up to sign, using \(e_j b\wedge e_j c\) in place of \(C_{bc}\)
+with \(j\ne i\). Weight eight is purely central.
+
+In weight six the invariant differential in length four is,
+up to a factor of three, exterior multiplication
+\(C\boxtimes\Lambda^2 C\to\Lambda^3 C\).
+Its kernel is spanned by \(X_{ab,cd}\wedge C_{ef}\), where
+\[
+ X_{ab,cd}=\Omega_{ab}\wedge C_{cd}+\Omega_{cd}\wedge C_{ab}.
+\]
+Indeed imposing antisymmetry in the first two slots of
+\(C\boxtimes\Lambda^2 C\) gives the exterior cube. Direct expansion
+gives
+\begin{equation}\label{eq:omega}
+ d(\Omega_{ab}\wedge\Omega_{cd})
+   =3X_{ab,cd}-X_{ac,bd}+X_{ad,bc}.
+\end{equation}
+Permuting the four letters gives a system on the three pairings
+with diagonal \(3\) and two off-diagonal entries of absolute value
+one in each row. It is invertible over \(\Q\). Wedging the resulting
+primitives with \(C_{ef}\) proves the remaining assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bridge}]
+First consider the invariant part of~\eqref{eq:second} at \((1,2)\).
+It is \(H_1(K)_2=K_2/[K_1,K_1]\). It cannot support an outgoing
+differential. The only possible sources of incoming differentials
+are subquotients of
+\[
+ H_2(\nn)^{\s}\boxtimes K_1\quad\text{and}\quad H_4(\nn)^{\s}.
+\]
+Here and below we use Künneth for the direct sum in
+Lemma~\ref{lem:pi}, allowing length zero on either factor.
+The first source vanishes and the second has weights at most five.
+Since \(H_3(\X)^{\s}=0\) by~\eqref{eq:first}, we obtain
+\begin{equation}\label{eq:Kbound}
+ H_1(K)_2\text{ is supported in weights at most five}.
+\end{equation}
+
+Now take the adjoint multiplicity in~\eqref{eq:second}.
+A term of this type requires at least one factor from \(U\).
+In total degree three, \(H_3(\nn)\) contributes in weights at
+most five, \(H_1(\nn)\boxtimes K_1\) in weight four, and a term
+from \(K\) alone has trivial type. In total degree four the
+possible contributions are the adjoint parts of
+\[
+ H_4(\nn),\qquad H_2(\nn)\boxtimes K_1,\qquad
+ H_1(\nn)\boxtimes H_1(K)_2 .
+\]
+They all have weights at most six. For the middle term use that
+weight four of \(\Lambda^2\nn\) is purely central. For the last
+use \(H_1(\nn)=U\) and~\eqref{eq:Kbound}.
+Thus in weights at least seven the kernel and cokernel of
+\eqref{eq:trans} both vanish, as required.
+\end{proof}
+
+\subsection{The low arities}
+\begin{lemma}\label{lem:low}
+One has \(a_3(n)=0\) for \(1\leq n\leq6\).
+\end{lemma}
+\begin{proof}
+The chain group of length three starts in arity three. Here are the
+remaining computations on its adjoint multiplicity. A subscript on
+a differential indicates its source length. The last two columns
+are lower bounds obtained modulo \(101\).
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(n\)&\(\dim C_3^{\ad}\)&\(\dim C_4^{\ad}\)&
+\(\rank d_3\)&\(\rank d_4\)\\
+\midrule
+3&3&0&3&0\\
+4&24&6&18&6\\
+5&200&90&125&75\\
+6&1725&1065&939&786\\
+\bottomrule
+\end{tabular}
+\end{center}
+We give the construction to specify a short independent check.
+On each nonempty subset use unordered binary trees and impose all
+placements of the polarized identity~\eqref{eq:rel} below.
+For \(B\) take pairs of the resulting basis elements on disjoint
+sets in order of their least labels, and impose all cyclic triples
+in the symbol presentation. Ordinary rational elimination gives,
+on sets of sizes one to five, dimensions \(1,1,3,11,55\) for \(P\)
+and \(0,1,2,9,44\) for \(B\).
+
+For length \(b\) partition the labels into \(b\) blocks ordered by
+least element. Choose either a Jordan or a symbol basis element on
+each block. If there are \(r\) Jordan blocks, put a highest weight
+two vector of \(W^{\otimes r}\) on those factors. Obtain a basis by
+taking the kernel of the raising operator from weight two to weight
+four. On \(e,h,f\) the operator has values \(0,-2e,h\), respectively.
+For \(r=0,\ldots,4\) the kernel dimensions are \(0,1,1,3,6\).
+Bracket each pair \(i<j\) of factors, keeping the result in slot
+\(i\) with sign \((-1)^j\) for one-based indices. Expand the image
+in the ordinary chain basis. The program \src{low_ce.py} performs
+these steps over \(\Q\) and reduces the resulting columns modulo
+\(101\), checking the denominators. Since \(d_3d_4=0\), equality
+of the sum of the lower bounds with \(\dim C_3^{\ad}\) proves
+the lemma.
+\end{proof}
+
+\subsection{The comparison with indecomposables}
+For an ordinary Jordan algebra \(J\) put
+\[
+ \mathsf T(J)=\Hom_{\s}\bigl(W,\operatorname{Tot}
+                N B_\bullet(C_*,P,J)\bigr),\qquad
+ H_r^Q(J)=H_r N B_\bullet(\mathbf1,P,J).
+\]
+Here \(H_r^Q\) is Quillen homology in the convention
+\(H_0^Q(J)=J/J^2\). The bar construction evaluates the Lie
+chains on the simplicial free Jordan resolution of \(J\).
+The length-one projection to abelianization induces the comparison
+to suspended indecomposables.
+
+\begin{corollary}\label{cor:comparison}
+There is a natural exact sequence
+\[
+ H_4\mathsf T(J)\longrightarrow H_3^Q(J)\longrightarrow
+ a_3\circ_P J\longrightarrow H_3\mathsf T(J)
+ \longrightarrow H_2^Q(J)\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+Replace the final \(\mathbf1\) in~\eqref{eq:first} by \(J\).
+The adjoint row \(b=2\) is still zero. In total degree three
+the surviving positions are \((0,3)\) and \((2,1)\).
+The former is the cokernel of \(d_3\) out of \((3,1)\), and
+the latter is unchanged. The kernel of this \(d_3\) is the image
+of the total degree-four edge map, giving the sequence.
+\end{proof}
+For \(J=J(V)\) the free algebra contracts the extra bar direction,
+so the middle term is \(A_3(V)\). Theorem~\ref{th:main} locates
+the first possible input degree of this obstruction on free
+algebras.
+
+
+\section{Cyclic relations and their first identities}\label{sec:trees}
+
+\subsection{A presentation on trees}
+A flag is an external half-edge of a tree. There are \(N=n+1\)
+flags when one is designated as output and the other \(n\) are
+inputs. All trees are non-plane. A trivalent vertex represents
+the commutative product. At a five-valent vertex let
+\(R=\ker(k^5\xrightarrow{\sum} k)\), with the natural permutation
+action. Write \(p_i\) for a formal pointing at the \(i\)-th branch.
+A decoration \(\sum_i c_i p_i\) belongs to \(R\) when
+\(\sum_i c_i=0\).
+
+Let \(J_i\) denote the sum of the three trivalent resolutions
+having branch \(i\) in the middle. In the following picture a
+letter stands for an arbitrary attached branch.
+\begin{center}
+\begingroup
+\newcommand{\resolution}[4]{%
+ \begin{tikzpicture}[baseline=-.5ex,x=7mm,y=6mm,line width=.48pt]
+ \draw (-1,0)--(0,0)--(1,0) (0,0)--(0,1) node[above] {\(i\)};
+ \draw (-1,0)--(-1.75,.75) node[left] {\(#1\)}
+       (-1,0)--(-1.75,-.75) node[left] {\(#2\)}
+       (1,0)--(1.75,.75) node[right] {\(#3\)}
+       (1,0)--(1.75,-.75) node[right] {\(#4\)};
+ \foreach \j in {-1,0,1}\fill (\j,0) circle (1.6pt);
+ \end{tikzpicture}}
+\(J_i=\)\resolution{a}{b}{c}{d}\(+\)\resolution{a}{c}{b}{d}\(+\)\resolution{a}{d}{b}{c}
+\endgroup
+\end{center}
+Put \(d(\sum c_i p_i)=\sum c_iJ_i\). Rooting at \(o\) identifies
+\(R\) with the permutation module on the four input choices \(v\),
+via \(p_v-p_o\). Its differential is the polarized Jordan relation
+\begin{equation}\label{eq:rel}
+ r(a,b,c;v)=
+ \sum_{\cyc(a,b,c)}\bigl(((ab)v)c-(ab)(cv)\bigr).
+\end{equation}
+Setting \(a=b=c\) recovers the usual identity up to a factor
+of three. The stability of the differences under all permutations
+of the five flags exhibits the cyclic presentation of \(P\)
+directly, in agreement with~\cite{KM,DK}. Write \(P\flag{N}\) for
+the resulting unrooted module. Its restriction to a fixed output
+is \(P(N-1)\).
+
+Let \(\A\) be the free graded operad on the product \(\mu\) of
+degree zero and \(sR\) of degree one, with differential given by
+\eqref{eq:rel} and extended as a derivation. Here \(s\) raises degree
+by one, and \(R\) in a rooted formula is the arity-four module.
+Then \(H_0(\A)=P\) and \(M=H_1(\A)\) consists of identities
+among relations, taken modulo the boundaries of trees with two
+relation vertices. The differential on such a tree resolves one
+vertex and then subtracts the resolution at the other, with the
+order chosen once. Composing a class in \(M\) with degree-zero
+trees gives the input and output actions of \(P\), since a change
+by a boundary does not change the class. Let \(\Qb M\) be the
+quotient by all input and output composites involving a nonidentity
+operation of arity at least two. This is the space of indecomposable
+identities in the sense of the presentation approach of~\cite{MS}.
+
+\begin{proposition}\label{prop:root}
+There is a natural isomorphism
+\(\B_3(P)\cong\Qb M\).
+\end{proposition}
+\begin{proof}
+Each nonidentity tree has root \(\mu\) or \(sR\), giving an exact
+sequence of complexes
+\[
+ 0\longrightarrow\Sym^2\A\longrightarrow\A/\mathbf1
+   \longrightarrow s(R\circ\A)\longrightarrow0 .
+\]
+Differentiating a relation at the root gives a binary-rooted
+tree, so the quotient has just the suspended branch differential.
+Künneth gives the exact segment
+\[
+ M\boxtimes P\longrightarrow M\longrightarrow R\circ P
+ \xrightarrow{\delta}\Sym^2 P\xrightarrow{\mu}P
+ \longrightarrow\mathbf1\longrightarrow0 .
+\]
+The map \(\delta\) splits the two branches at the root of
+\eqref{eq:rel}, giving
+\(\sum_{\cyc} (((ab)v)\odot c-(ab)\odot(cv))\), where \(\odot\)
+denotes the symmetric tensor product. The image of \(M\boxtimes P\)
+is precisely the output composites. Every nontrivial outer product
+splits at a binary root with the marked class in one branch.
+The sequence respects substitutions at the leaves. Hence for
+\(L=\ker\delta\) one has \(\Qr L=\Qb M\).
+
+The three modules \(P,\Sym^2 P,R\circ P\) are free right
+\(P\)-modules. Shifting dimension along their exact sequence gives
+\[
+ L_3\Qr\mathbf1 \cong \ker\bigl(\Qr L\longrightarrow R\bigr).
+\]
+The four rooted relations are independent in arity four. Indeed
+a comb \(((ab)v)c\) recovers its distinguished \(v\), and there
+are no relations inside its three-input branch. Thus \(L\)
+vanishes through arity four. Since \(R\) is supported in arity
+four, the map on the right is zero.
+\end{proof}
+
+\subsection{The two families to be removed}
+We now specify the attaching cycles as integral sums on labelled
+trees. Write \(p(A\mid B,C,D,E)\) for the pointing at \(A\) on
+these five branches, with the other four unordered. The vertical
+bar records the pointing only. For disjoint triples \(X,Y\) put
+\begin{align}
+ q(X,Y)&=\sum_{\cyc(a,b,c)\text{ in }X}
+   \bigl(p(bc\mid a,Y)-p(a\mid bc,Y)\bigr),\nonumber\\
+ Q(X,Y)&=q(X,Y)-q(Y,X).                              \label{eq:Q}
+\end{align}
+In each pointing \(Y\) supplies three individual branches.
+On seven flags \(a,b,c,d,e,f,g\) set
+\begin{equation}\label{eq:U}
+\begin{split}
+ U_7=\frac1{12}\operatorname{Alt}_{abc}\operatorname{Sym}_{defg}
+ \bigl(&2p((ad)b\mid c,e,f,g)-2p(a\mid (bd)c,e,f,g)\\
+       &-6p(ad\mid be,c,f,g)+3p(a\mid b(de),c,f,g)\bigr).
+\end{split}
+\end{equation}
+Both operators are unnormalized sums. The collected expression
+has \(156\) nonzero terms, each with coefficient \(1\) or \(-1\).
+
+\begin{lemma}\label{lem:local}
+The ten splits \(Q\) form a basis of \(M(5)\) after rooting.
+On seven flags their binary substitutions span a space of
+dimension \(210\). Together with the translates of \(U_7\) they
+span \(M(6)\), of dimension \(225\).
+\end{lemma}
+\begin{proof}
+The following finite calculation is included in \src{cycles.py}.
+Group terms by the unordered five branches and sum their coefficients
+to check membership in \(R\). For the cycle condition replace each
+pointing by the three resolutions in \(J_i\). Fix a leaf as output,
+sort the two subtrees at each binary vertex by their least labels
+and collect equal monomials. Both sums give zero for each of
+\eqref{eq:Q} and~\eqref{eq:U}.
+
+Use as independent ambient coordinates the pointed trees before
+imposing the sum-zero condition. On six flags take the ten splits
+with a fixed label in \(X\). On seven flags choose a pair to be
+multiplied, then take the ten splits with this pair as a member
+of \(X\). Finally add the \(35\) choices of the alternating triple
+in~\eqref{eq:U}. The successive ranks, computed by integral
+elimination, are
+\[
+ 10\quad\text{on six flags},\qquad 210,\ 225\quad\text{on seven flags}.
+\]
+For instance a pivot \(b\) and a current leading coefficient \(a\)
+are eliminated by multiplying the two rows by \(a/\gcd(a,b)\)
+and \(b/\gcd(a,b)\), respectively, and subtracting.
+
+There are no two-relation trees in these arities. The dimensions
+of the free binary spaces on \(n\) inputs are \((2n-3)!!\).
+On six flags the one-relation space has dimension
+\(4\binom62=60\). On seven flags its dimension is
+\(4(3\binom73+3\binom74)=840\), according as the two extra
+binary products are nested or disjoint. Using the independently
+computed dimensions in Lemma~\ref{lem:arms} gives
+\[
+ \dim M(5)=60-105+55=10,\qquad
+ \dim M(6)=840-945+330=225 .
+\]
+Thus the exhibited ranks exhaust the two spaces.
+\end{proof}
+
+Adjoin degree-two generators to \(\A\) with differentials
+\(Q\) and \(U_7\), and call the resulting cyclic differential
+graded operad \(\D\). On six flags the generators are unordered
+splits into two triples with a sign on exchanging the triples.
+On seven flags we keep all \(35\) choices with the alternating
+triple oriented and the complement symmetric. This redundant
+choice simplifies the differential. It has no effect on first
+homology. In particular
+\begin{equation}\label{eq:quotient}
+ H_1(\D)=M\big/\langle\text{all input and output contexts of }
+                   Q,\ U_7\rangle .
+\end{equation}
+The brackets in the denominator denote the span. It is stable
+under changing the output, since the attaching families include
+all relabellings.
+
+\begin{corollary}\label{cor:first}
+Suppose \(n\geq7\) and \(H_1(\D)(j)=0\) for \(j<n\).
+Then \(a_3(j)=0\) for \(j<n\), and
+\[
+ a_3(n)\ \cong\ H_1(\D)(n)
+       =\Res^{S_{n+1}}_{S_n} H_1(\D\flag{n+1}).
+\]
+\end{corollary}
+\begin{proof}
+Above arity six, every context in~\eqref{eq:quotient} is
+decomposable in \(M\). Conversely up to and including arity
+\(n\), every decomposable class is a context of a lower class,
+which by hypothesis is generated by the two families. Thus in
+arities \(7,\ldots,n\) the quotient in~\eqref{eq:quotient}
+is \(\Qb M\). Propositions~\ref{prop:bridge} and~\ref{prop:root}
+identify it with \(\Qr a_3\). By Lemma~\ref{lem:low} and induction
+on arity, \(a_3\) has no lower classes to substitute. The asserted
+identification follows.
+\end{proof}
+
+
+\section{A calculation at the centre of a tree}\label{sec:centre}
+
+\subsection{The filtration}
+Give each external flag weight one. If an edge divides the flags
+equally, its midpoint is the \emph{centroid}. Otherwise the centroid
+is the vertex at which every branch has fewer than \(N/2\) flags.
+To find it, move into a branch of weight greater than \(N/2\)
+whenever possible. This move cannot be reversed, and its endpoint
+gives one of the two alternatives. The same argument along the
+path between two putative centroids proves uniqueness.
+
+For the \(N\)-flag component of \(\D\) use the increasing filtration
+by the homological degree of the generator at the centroid.
+An equal edge has degree zero. Let \(T_p\) be the following
+\(S_N\)-modules, with labels distributed among the indicated
+branches in all ways.
+\begin{itemize}
+\item A vertex of \(T_p\) carries a degree-\(p\) generator of
+\(\D\). Its branches are decorated by \(P\) on nonempty sets
+of size strictly less than \(N/2\).
+\item For \(N=2m\), \(T_0\) also contains unordered splittings
+into two sets of size \(m\), each carrying \(P(m)\).
+\end{itemize}
+Let \(D_p:T_p\to T_{p-1}\) expand the central generator and
+retain exactly the terms whose new centroid has degree \(p-1\).
+Evaluate all new branch products in \(P\).
+
+\begin{proposition}\label{prop:centroid}
+If \(H_1(\D)(j)=0\) for \(j\leq\lfloor N/2\rfloor\), the complex
+\begin{equation}\label{eq:small}
+ T_2\xrightarrow{D_2} T_1\xrightarrow{D_1} T_0
+\end{equation}
+computes \(H_1(\D\flag N)\) and \(P\flag N\) in degrees one
+and zero. The assertion in degree zero holds without the
+vanishing assumption.
+\end{proposition}
+\begin{proof}
+A branch differential preserves the centroid. Resolving the
+centroid moves it into the replacement tree, possibly to an equal
+edge, and lowers its degree by at least one. An initial equal edge
+is preserved by both half-tree differentials. On the associated
+graded we therefore take homology of the rooted branches.
+Künneth and exact finite-group coinvariants identify branch degree
+zero with \(T_p\) and the induced first differential with \(D_p\).
+Branch degree one vanishes by hypothesis. No higher differential
+can enter the bottom row, and none can leave the bottom row
+from columns zero and one. There are no other surviving terms
+of total degree at most one. This also proves the last assertion.
+\end{proof}
+
+For example, at \(N=14\) a trivalent centroid has branch sizes
+\((2,6,6),(3,5,6),(4,4,6)\) or \((4,5,5)\). The extra degree-zero
+case is \((7,7)\). In \(D_1\) one of the two paired branches of
+a resolution can be too large. If it has weight seven one records
+a bisection. If it has larger weight one moves across the edge to
+the paired vertex. A single move suffices because the original five
+branches have weight at most six. In \(D_2\), retain a pointing
+precisely when its five new branches still have weight less than
+seven. This rule follows from the filtration even when a single
+term of an attaching cycle has its relation away from the centroid.
+
+\subsection{The small Jordan modules}
+\begin{lemma}\label{lem:arms}
+For \(1\leq r\leq7\) the map from the ordinary Jordan operad
+to associative words with product \(x\circ y=(xy+yx)/2\) is
+injective over \(\Q\) and over \(\F_{101}\). The multilinear
+dimensions in these arities are
+\[
+ 1,\quad 1,\quad 3,\quad 11,\quad 55,\quad 330,\quad 2345.
+\]
+The modules given by the tree presentation over \(\Z_{(101)}\)
+are free, with the same Specht multiplicities in both fibres.
+\end{lemma}
+\begin{proof}
+For a partition \(\nu\vdash r\) let \(V_\nu=[\nu]\).
+Assign to each unlabelled rooted binary tree \(T\) a vector
+\(z_T\in V_\nu\) on the consecutive labelling of its leaves.
+Impose invariance under swaps of isomorphic children and the
+equations obtained by placing~\eqref{eq:rel} at every vertex
+with four incoming branches, with all choices of \(v\). Relabel
+each resulting binary tree using the \(S_r\)-action. The resulting
+solution space is \(\Hom_{S_r}(P(r),V_\nu)\).
+
+Independently, write \(b_T\in kS_r\) for the expansion of \(T\)
+into associative words, identifying the word \(x_{g(1)}\cdots
+x_{g(r)}\) with \(g\). Equivariant maps on the regular representation
+have values \(b_T z\) for an arbitrary \(z\in V_\nu\).
+They restrict onto the maps on the word image, by semisimplicity.
+Consequently the rank of \(z\mapsto(b_Tz)_T\) gives its multiplicity.
+The following table records the finite check in \src{arms.py}.
+The middle two columns count shapes before labelling or choosing
+a pointing. The final two columns sum the nullities and ranks
+over \(\nu\), each weighted by \(\dim V_\nu\).
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(r\)&Binary&One four-input vertex&Presentation&Words\\
+\midrule
+1&1&0&1&1\\
+2&1&0&1&1\\
+3&1&0&3&3\\
+4&2&1&11&11\\
+5&3&2&55&55\\
+6&6&5&330&330\\
+7&11&12&2345&2345\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both calculations use \(\F_{101}\). On every shape, the word
+rank modulo \(101\) is a lower bound on the rational word rank.
+The nullity of the presentation modulo \(101\) is an upper bound
+on the rational multiplicity. The word image is a quotient and
+the two bounds coincide. This proves the ranks in both fields.
+Equality of the dimensions of the fibres of the finitely presented
+module over the local principal ideal domain excludes torsion.
+The same argument for the word embedding shows that its cokernel
+is torsion-free.
+\end{proof}
+
+In particular, the equality between ordinary and special Jordan
+operations is used only on small branches. The quotient computed
+by the whole of~\eqref{eq:small} is the ordinary one, including
+the exceptional identities.
+
+\subsection{Multiplicity spaces}
+For fixed \(N\) put \(B_{<}=\sum_{1\leq r<N/2}\ch P(r)\).
+Using brackets for plethysm and taking the homogeneous part of
+weight \(N\), the multiplicities of \(T_0,T_1\) are read from
+\begin{equation}\label{eq:widths}
+ \begin{split}
+ \ch T_0&=\bigl(h_3[B_{<}]\bigr)_N+
+       \mathbf1_{2\mid N}\,h_2[\ch P(N/2)],\\
+ \ch T_1&=\bigl(s_{41}[B_{<}]\bigr)_N .
+ \end{split}
+\end{equation}
+The second summand is omitted for odd \(N\).
+The two coefficient representations used in \(T_2\) have
+characters \(s_{51}+s_{33}\) and \(s_{511}+s_{4111}\),
+respectively. The first is the negative exchange part of two
+symmetric triples, and the second is the induction of the sign
+of \(S_3\) times the trivial character of \(S_4\). We need only
+the image of \(D_2\).
+
+For \(\lambda\vdash N\) set \(a_\lambda,e_\lambda,b_\lambda\)
+equal to the multiplicities of \([\lambda]\) in the vertex and
+edge terms of \(T_0\) and in \(T_1\), respectively. Let
+\(r_\lambda,s_\lambda\) be certified lower bounds for the ranks
+of \(D_1,D_2\) on these multiplicity spaces. Then
+\begin{align}
+ [H_1(\D\flag N):\lambda]&\leq
+       b_\lambda-r_\lambda-s_\lambda,\label{eq:upper}\\
+ [P\flag N:\lambda]&\leq a_\lambda+e_\lambda-r_\lambda.
+ \label{eq:upper0}
+\end{align}
+The first inequality assumes the hypothesis of
+Proposition~\ref{prop:centroid}. When the first right-hand side
+is zero, both ranks are forced and the second inequality is an
+equality. This implication uses the zero composite over \(\Q\).
+
+\begin{proposition}\label{prop:upper}
+One has \(H_1(\D\flag N)=0\) for \(N\leq13\).
+For \(N=14\) its only possible constituents are \([6611]\) and
+\([644]\), each with multiplicity at most one.
+\end{proposition}
+\begin{proof}
+We specify the rank computation in Appendix~\ref{app:rank}.
+All ranks here come from nonzero minors modulo \(101\).
+Lemma~\ref{lem:arms} and the fact that every group order in
+the construction is a unit in \(\Z_{(101)}\) allow the ranks
+to be used as lower bounds over \(\Q\).
+For each \(N\) the entries in the table are \emph{unweighted}
+sums over the \(p(N)\) partitions. Write \(b,r,s\) for the
+corresponding sums of \(b_\lambda,r_\lambda,s_\lambda\).
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(N\)&\(p(N)\)&\(b\)&\(r\)&\(s\)&\(b-r-s\)\\
+\midrule
+5 &7  &1&1&0&0\\
+6 &11 &8&6&2&0\\
+7 &15 &46&32&14&0\\
+8 &22 &182&91&91&0\\
+9 &30 &1067&512&555&0\\
+10&42 &4446&1616&2830&0\\
+11&56 &26861&9957&16904&0\\
+12&77 &116463&33264&83199&0\\
+13&101&720869&213462&507407&0\\
+14&135&3309054&771562&2537490&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no relation vertex below five flags. Proceed by induction
+on \(N\), since a branch with \(j\leq\lfloor N/2\rfloor\) inputs
+has \(j+1<N\) flags for \(N\geq5\).
+Every individual difference in~\eqref{eq:upper} is nonnegative.
+At \(N=14\) the following two blocks account for the entire
+difference. The last two columns give the determinants in pivot
+order of the two tested minors, as residues modulo \(101\).
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(\lambda\)&\(a_\lambda\)&\(e_\lambda\)&\(b_\lambda\)&
+ \(r_\lambda\)&\(s_\lambda\)&\(b_\lambda-r_\lambda-s_\lambda\)&
+ \(\det_1\)&\(\det_2\)\\
+\midrule
+\(6611\)&2438&831 &16292&3045&13246&1&12&37\\
+\(644\) &3343&1179&20834&4155&16678&1&82&61\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the claimed bounds.
+\end{proof}
+
+
+\section{The two exact degree-zero multiplicities}\label{sec:rankzero}
+A one-dimensional upper bound in~\eqref{eq:upper} does not imply
+nonvanishing. First we show that the rank of the entire relation
+map is unchanged on reduction modulo \(101\) in the two remaining
+blocks. This will allow a short modular test of a rational cochain.
+
+\begin{proposition}\label{prop:P14}
+The multiplicities of \([6611]\) and \([644]\) in \(P\flag{14}\)
+are \(224\) and \(367\), respectively. They have the same values
+over \(\F_{101}\).
+\end{proposition}
+\begin{proof}
+The upper bounds in both fields are
+\(2438+831-3045=224\) and \(3343+1179-4155=367\).
+For the residue field use the degree-zero assertion of
+Proposition~\ref{prop:centroid}, which requires only exactness
+of the indicated finite-group averages.
+
+\smallskip
+\noindent\emph{Dihedral words.}
+Let \(D_N\subset S_N\) be the dihedral group of order \(2N\).
+Expanding all products in associative words and pairing with
+the output gives a cyclic map
+\[
+ P\flag N\longrightarrow k[S_N/D_N].
+\]
+The target consists of circular words modulo reversal. Cyclic
+invariance follows by moving a product across the trace pairing.
+Fixing the output identifies the target with reversible words on
+the other \(N-1\) letters and the image with the special Jordan
+operations. One may use an orbit sum in place of each orbit class.
+The target multiplicities are
+\[
+ \frac1{2N}\sum_{g\in D_N}\chi^\lambda(g)
+  =\begin{cases}
+     0&\lambda=(3,3,3),\\
+     224&\lambda=(6,6,1,1),\\
+     363&\lambda=(6,4,4),
+    \end{cases}
+ \qquad N=|\lambda|.
+\]
+These sums use rotations with \(\gcd(N,j)\) cycles and the
+one or two reflection types.
+
+By Cohn's reversible theorem \cite{Cohn}, as stated in
+\cite[\S2.1]{KM}, the cokernel
+after fixing an output vanishes on spaces of dimension at most
+three. Both fourteen-flag shapes have a corner removal of at most
+three rows, for instance \(661\) and \(643\). By the branching rule
+neither can occur in the cokernel. This proves the first lower
+bound and gives \(363\) of the required \(367\) copies in the second.
+
+\smallskip
+\noindent\emph{Four exceptional vectors.}
+We give the remaining calculation explicitly. Work on
+\(V=\langle x,y,z\rangle\). Use a dot for a leaf, with a string of
+indices specifying its left-to-right label order. Start with the
+eight-leaf expression
+\[
+ \src{(((..)(..))(.(.(..))))}\quad\text{in order}\quad
+ (5,0,6,4,8,2,1,7)
+\]
+and pair it with the leaf \(3\). In each of the blocks
+\((0,1,2),(3,4,5),(6,7,8)\) insert \(x,y,z\) and alternate.
+This gives a cyclic expression \(G\) of type \((\det V)^3\).
+Its word image is zero by the sum for \(333\).
+
+For a six-input rooted tree \(T(v,a,b,c,u,w)\), vary \(G\)
+by replacing each occurrence of a letter \(v\), one at a time,
+by \(T(v,a,b,c,u,w)\), and summing over the nine occurrences.
+Include the paired leaf. Alternate \(a,b,c\) at \(x,y,z\) and set
+\(u=w=x\). Denote the result by \(G_T\). It has zero word image,
+since evaluation on cyclic words commutes with this derivation of
+the generators. Equivalently one may first polarize \(G\) and then
+substitute in each single slot. The construction is natural in \(V\).
+Symmetrizing in \(u,w\) before setting them equal exhibits \(G_T\)
+as the image of a highest vector of
+\((\Lambda^3 V)^{\otimes4}\otimes\Sym^2 V\), which on this
+three-dimensional space is irreducible of weight \((6,4,4)\).
+
+Use the Albert algebra of \(3\)-by-\(3\) Hermitian octonion
+matrices with product \(AB+BA\) and pairing \(\operatorname{tr}(AB)\).
+A common scaling of the product preserves the homogeneous identities.
+Number the arguments of \(T\) from \(0\) to \(5\) in the order
+\((v,a,b,c,u,w)\). Evaluation of the four vectors on four triples
+gives the following matrix modulo \(1009\).
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Tree \(T\)&Leaf order&1&2&3&4\\
+\midrule
+\src{((..)(.(.(..))))}&\src{243015}&468&721&651&134\\
+\src{(.((..)(.(..))))}&\src{435201}&609&628&387&645\\
+\src{(.(.(.(.(..)))))}&\src{031524}&310&473&565&500\\
+\src{(.(.(.(.(..)))))}&\src{243015}&40&755&251&40\\
+\bottomrule
+\end{tabular}
+\end{center}
+The determinant is \(755\bmod 1009\).
+Here is a compact specification of the integral evaluations. Use
+the three diagonal units followed by \(1,e_1,\ldots,e_7\) in the
+upper entries \(12,13,23\) in that order, with conjugate lower
+entries. The oriented octonion triples are
+\(123,145,176,246,257,347,365\). For an integer \(m\) take coordinate
+\(j\), \(0\leq j<27\), to be
+\((\lfloor m/3^j\rfloor\bmod3)-1\).
+The rows below encode the triples \((x,y,z)\) for the four columns.
+\[
+\begin{pmatrix}
+118358325313 &3052608695130&991332698823\\
+2412350259567&3827924341471&925986126730\\
+2760241410602&2973499757193&5769114594564\\
+4314770282781&5459296830145&7399844225742
+\end{pmatrix}.
+\]
+At each product the variation is
+\((\delta A)B+A(\delta B)\) in Jordan notation, with the analogous
+two terms at the pairing. The program \src{albert.py} checks the
+Jordan identity and invariance of the pairing over \(\Z\) on the
+basis and evaluates this formula. The determinant gives four
+independent rational highest vectors in the kernel of the word
+map. This proves the rational lower bound \(363+4=367\).
+
+Finally the dimension of a presented quotient cannot decrease on
+reduction modulo \(101\). Here one may apply the Specht projectors
+over \(\Z_{(101)}\), since \(14!\) is a unit. The upper bounds in
+the residue field therefore force equality there as well.
+\end{proof}
+
+\begin{corollary}\label{cor:rank}
+For either of these shapes let \(V_\lambda\) be its seminormal
+lattice over \(\Z_{(101)}\), and let \(C^{\rm tr}_1,C^{\rm tr}_0\)
+be the full fourteen-flag tree spaces with one and with zero relation
+vertices, respectively. In the map
+\[
+ d^*\colon\Hom_{S_{14}}(C^{\rm tr}_0,V_\lambda)
+        \longrightarrow\Hom_{S_{14}}(C^{\rm tr}_1,V_\lambda)
+\]
+the rank over \(\Q\) equals the rank over \(\F_{101}\).
+In particular a cochain over the local ring that is in the rational
+image reduces to an element of the modular image.
+\end{corollary}
+\begin{proof}
+The two Hom modules are finite free and commute with reduction
+by averaging. In each field the kernel is the space of maps out
+of \(P\flag{14}\). Proposition~\ref{prop:P14} gives its dimension.
+All nonzero elementary divisors of \(d^*\) are consequently units.
+\end{proof}
+
+
+\section{Two nonzero pairings}\label{sec:pair}
+
+\subsection{Deleting a pair of flags}
+An oriented value on a trivalent tree specifies a value at a
+chosen internal vertex and changes sign on moving the chosen vertex
+across a single internal edge. Within a vertex its branches are
+unordered. On twelve flags let \(F\) be an equivariant oriented
+value in \(V_\mu\) satisfying
+\begin{equation}\label{eq:balanced}
+ F(J_i)=0\qquad\text{for every five-valent tree and every } i .
+\end{equation}
+Each resolution in this equation is evaluated at its middle
+vertex. The equations are imposed for the individual \(J_i\).
+This is stronger than imposing only their differences.
+
+For the two cases
+\[
+ (\lambda,\mu)=(6611,66),\quad(644,633)
+\]
+the boxes of \(\lambda/\mu\) lie in the same column. Appending
+labels \(13,14\) from top to bottom to each standard tableau gives
+an inclusion
+\[
+ \iota\colon V_\mu\otimes\sgn_2\ \longrightarrow\
+       \Res_{S_{12}\times S_2}^{S_{14}}V_\lambda .
+\]
+The last transposition acts by \(-1\) in this tableau basis.
+Call a branch \emph{bare} if it is a single external flag.
+
+On a fourteen-flag tree with a relation vertex decorated by
+\(\sum c_i p_i\), sum over unordered pairs \(i,j\) of bare
+branches at that vertex. Removing them leaves three branches
+\(A,B,C\) at the vertex. Define
+\begin{equation}\label{eq:g}
+ g_F\Bigl(\sum_i c_i p_i\Bigr)
+   =\sum_{\{i,j\}\ {\rm bare}}
+      (c_i-c_j)\,\iota_{i,j} F(A,B,C).
+\end{equation}
+The origin for \(F\) is this trivalent vertex. In \(\iota_{i,j}\)
+we identify the twelve remaining labels with the old positions
+and transport the last two positions to \(i,j\), in that order.
+Equivariance makes the old labelling immaterial. Reversing the pair
+changes both signs, so the cochain is well defined.
+
+\begin{lemma}\label{lem:descent}
+The cochain \(g_F\) annihilates the boundary of every two-relation
+tree and all contexts of \(Q\) and \(U_7\). It consequently defines
+a map \(H_1(\D\flag{14})\to V_\lambda\).
+\end{lemma}
+\begin{proof}
+In a surviving term of a two-relation boundary, the other relation
+is resolved inside one of the three old branches. For each prescribed
+middle branch the distance from the origin to that middle vertex
+has the same parity in the three resolutions. The path enters
+the resolved part either at the middle or at an end. Hence
+\eqref{eq:balanced} kills each of the two pointed sums.
+
+For a context of an attaching cycle, a deleted flag must have
+been an original flag of that cycle with no tree substituted
+at it. We may therefore fix a pair on the local cycle and keep
+the other branches as formal variables. On \(Q(X,Y)\) a pair
+in one triple gives no contribution. For a pair across the split,
+only the two singleton pointings at that pair contribute. The
+remaining four flags give the same split with opposite origins,
+so the contributions cancel.
+
+For \(U_7\), write \(\partial_{ij}\) for deletion with coefficient
+\(c_i-c_j\) before applying \(F\) and \(\iota\). Transport each
+result to the middle of the five-flag trivalent tree, changing
+sign across each edge. The three pair orbits give
+\begin{equation}\label{eq:localdeletion}
+ \partial_{ab}U_7=4J_c,\qquad
+ \partial_{ad}U_7=2J_c-2J_b,\qquad
+ \partial_{de}U_7=0.
+\end{equation}
+For clarity, these equalities can be checked by taking the four
+terms inside~\eqref{eq:U}, permuting the two label sets, and
+retaining a term only if its pointing is at one of the deleted
+letters and the other letter is a singleton. Give the second
+letter a minus sign when it is pointed. If the remaining branches
+have sizes \(1,1,3\), move the origin one edge into the branch
+of size three and negate the coefficient. In sizes \(1,2,2\)
+keep the sign. Collect the three pairings at each middle letter
+and divide by twelve. The coefficients in each triple are equal
+and give~\eqref{eq:localdeletion}. This calculation is also
+performed for all \(15+21\) choices in \src{deletions.py}.
+Grafting old branches preserves the local signed identities, so
+\eqref{eq:balanced} finishes the proof.
+\end{proof}
+
+\subsection{Certificates on the full tree spaces}
+\begin{proposition}\label{prop:lower}
+Both \([6611]\) and \([644]\) occur in \(H_1(\D\flag{14})\)
+over \(\Q\).
+\end{proposition}
+\begin{proof}
+We exhibit for each pair \((\lambda,\mu)\) a rational \(F\)
+defined over \(\Z_{(101)}\) and a functional \(X\) modulo \(101\)
+on the cochains of Corollary~\ref{cor:rank} satisfying
+\begin{equation}\label{eq:witness}
+ Xd^*=0,\qquad X(g_F\bmod101)\ne0.
+\end{equation}
+We describe the finite data and the full verification. No choice
+of a complement in a Jordan branch enters these tests.
+
+\smallskip
+\noindent\emph{Oriented values.}
+List the unlabelled trivalent shapes by unordered triples of binary
+trees at the centroid, or by an unordered pair at a bisection.
+Choose consecutive labels on each shape. At a bisection take
+the endpoint on the first half as origin. Interchanging the halves
+then gives a minus sign. On twelve flags the list has \(37\)
+members. The data file \src{forms.json.gz} assigns to each one
+a vector of integers in the standard tableau basis of \(V_\mu\).
+Check the tree stabilizers, generated by interchanges of equal
+children and of equal branches at the centroid. The only negative
+sign on these generators is exchange at a bisection.
+
+Next take every unordered quintuple of binary trees on a total
+of twelve leaves, with no size restriction. These are all possible
+positions of a five-valent vertex up to relabelling. For each
+pointing, make the three resolutions and move each origin to its
+chosen representative. If \(T,g,\epsilon\) are the representative,
+the permutation restoring the given labelling, and the transport
+sign, sum the three vectors \(\epsilon\rho_\mu(g)F(T)\).
+Every sum is zero. These checks are over the integers with common
+denominators cleared, and verify~\eqref{eq:balanced} over \(\Q\).
+
+\smallskip
+\noindent\emph{Functionals.}
+On fourteen flags take all \(321\) unordered five-branch shapes
+\(S\). A cochain is given on each by five vectors \(z_{S,i}\)
+modulo adding a common vector, subject to the tree symmetries.
+For each shape the file \src{cycle-6611.npz} or \src{cycle-644.npz}
+provides five covectors \(x_{S,i}\) with sum zero modulo \(101\).
+Set \(X(z)=\sum_{S,i}x_{S,i}^{\mathsf T}z_{S,i}\).
+No invariance of the chosen representatives \(x_{S,i}\) is needed.
+
+For each pointing resolve the three terms of \(J_i\), now with
+ordinary unsigned transport. For each resulting pair \(T,g\) add
+\(\rho_\lambda(g)^{\mathsf T}x_{S,i}\) to an accumulator \(w_T\).
+A trivalent cochain is any assignment of a stabilizer-fixed vector
+\(y_T\) to each shape. Thus \(Xd^*=0\) is equivalent to
+\begin{equation}\label{eq:reynolds}
+ \sum_{\sigma\in\operatorname{Aut}(T)}
+       \rho_\lambda(\sigma)^{\mathsf T}w_T=0
+       \qquad\text{for each of the \(135\) trivalent shapes}.
+\end{equation}
+Indeed the average is the projector onto the fixed vectors before
+transposition, and the group order is invertible. The test uses
+unnormalized averages successively on the binary subtrees and on
+equal branches at the centre. There cannot be three identical
+central branches at fourteen flags. Finally compute \(X(g_F)\)
+using~\eqref{eq:g}. The verification in \src{witness.py} gives
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(\lambda,\mu\)&\(\dim V_\mu\)&Symmetries&
+ Pointed sums&Support of \(X\)&\(X(g_F)\bmod101\)\\
+\midrule
+\(6611,66\)&132 &204&345&\(1\,651\,417\)&80\\
+\(644,633\)&1650&204&345&\(2\,157\,911\)&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both sets of \(135\) equations~\eqref{eq:reynolds} hold.
+The old sums run over \(69\) five-branch shapes with five pointings
+each. The tableau and enumeration conventions are in
+Appendix~\ref{app:rank}.
+
+By Corollary~\ref{cor:rank} the nonzero residue in each case
+excludes \(g_F\) from the image of \(d^*\) over \(\Q\).
+A cochain zero on \(\ker d\) would factor through \(\im d\)
+and extend equivariantly to the entire degree-zero space by
+semisimplicity. Thus \(g_F\) is nonzero on \(\ker d\).
+Lemma~\ref{lem:descent} shows it remains nonzero on homology.
+\end{proof}
+
+\begin{proof}[Proof of the adjoint assertion of Theorem~\ref{th:main}]
+Propositions~\ref{prop:upper} and~\ref{prop:lower} show that
+\[
+ \K_{14}:=H_1(\D\flag{14})=[6611]\oplus[644].
+\]
+Corollary~\ref{cor:first} now applies at \(n=13\).
+Removing one corner from \(6611\) gives \(661\) and \(6511\).
+Removing one from \(644\) gives \(643\) and \(544\).
+This proves~\eqref{eq:ad}. The hook-length and hook-content
+formulas give the dimensions in Section~\ref{sec:intro}.
+\end{proof}
+
+\section{Recovering the invariant fourth homology}\label{sec:marked}
+
+The cyclic module \(\K_{14}\) came from a presentation of the
+operad. We now recover the fourteen-letter character directly
+from the invariant part of Lie homology. This step identifies the
+effect of marking an actual CE input.
+
+For a polynomial functor \(F\) write
+\[
+ \partial F(V)=F(V\oplus ku)_{\deg_u=1}.
+\]
+The weight of a marked expression counts only the letters from
+\(V\). Let \(E=\partial J(V)\), with associative multiplication
+\(e\cdot f=e|_{u\mapsto f}\) given by substitution in the marked
+place. The bare letter \(u\) is the identity, and the elements of
+positive weight form the augmentation ideal \(E_+\).
+Put \(M_u=\partial\g(V)\). The Lie bracket makes \(M_u\) a left
+\(\g(V)\)-module. Substituting at the mark gives a commuting right
+\(E\)-action.
+
+\begin{lemma}\label{lem:marked}
+There is a natural graded isomorphism
+\[
+ \partial I_4(V)\otimes_E k\ \cong\ A_3(V).
+\]
+\end{lemma}
+\begin{proof}
+The generator-extraction isomorphism of Kashuba and
+Mathieu~\cite[\S5.7, Lemma 22]{KM} is
+\[
+ \partial J(V)\otimes V \longrightarrow \partial(B\circ J)(V),
+ \qquad a\otimes v\longmapsto\{a,v\}.
+\]
+It commutes with substitution at \(u\). Thus
+\(M_u\cong (W\oplus V)\otimes E\) as an externally equivariant
+right module, with \(V\) externally trivial and of weight one.
+After reduction modulo \(E_+\) this gives an exact sequence of
+\(\g(V)\)-modules
+\begin{equation}\label{eq:markext}
+ 0\longrightarrow V\longrightarrow \overline M_u
+       \longrightarrow W\longrightarrow0 ,
+ \qquad \overline M_u=M_u\otimes_E k .
+\end{equation}
+Indeed the two terms are represented by \(\{u,v\}\) and
+\(w\otimes u\). Positive weight of the acting Lie algebra
+makes both end actions trivial.
+
+Put \(C'_j=(M_u\otimes\Lambda^j\g(V))^{\s}\) with the coefficient
+CE differential. Placing the unique marked exterior factor first
+identifies the one-mark part of invariant CE chains with the
+suspension of \(C'_*\). In particular
+\(H_j(C'_*)=\partial I_{j+1}(V)\).
+Each \(C'_j\) is a free right \(E\)-module by the description
+of \(M_u\). By~\eqref{eq:known} its homology is zero below
+degree three. Hence
+\[
+ H_3(C'_*)\otimes_E k \ \cong\ H_3(C'_*\otimes_E k).
+\]
+For instance, split the surjection onto \(C'_0\), and successively
+split the surjections onto the cycles in degrees one and two,
+which are projective by the preceding splitting. In the remaining
+complex the assertion is right exactness of tensor product.
+Taking external invariants in the homology sequence of
+\eqref{eq:markext} now gives
+\[
+ V\otimes I_3(V)\longrightarrow H_3(C'_*\otimes_E k)
+ \longrightarrow A_3(V)\longrightarrow V\otimes I_2(V).
+\]
+The outside terms vanish, and we used \(W^*\cong W\).
+The composite is induced by reducing the marked coefficient and
+retaining the \(W\)-term. It is independent of the splittings.
+\end{proof}
+
+\begin{proof}[Proof of the invariant assertion of Theorem~\ref{th:main}]
+In the least nonzero weight of a graded right module, reduction
+modulo \(E_+\) makes no change. Lemma~\ref{lem:marked} and
+\eqref{eq:ad} therefore give vanishing of \(\partial I_4\) below
+weight \(13\), and identify its weight-thirteen component with
+that of \(A_3\). The multilinear part of the derivative in weight
+\(n\) is \(\Res^{S_{n+1}}_{S_n}i_4(n+1)\). Restriction preserves
+the underlying vector space, and \(I_4\) has no constant term.
+
+Every corner removal of any constituent of \(i_4(14)\) must
+belong to \(\{661,6511,643,544\}\). Adding a box to these four
+shapes and testing all removals leaves only \(6611\) and \(644\).
+Their restrictions are disjoint and each required multiplicity
+is one. This proves~\eqref{eq:inv} and the marking assertion.
+\end{proof}
+
+In particular \(I_4(k^3)\) has dimension six in weight fourteen.
+The equality of the characters of \(i_4(14)\) and \(\K_{14}\)
+follows here from branching. The proof requires no choice of
+an intertwiner between the two fourteen-flag constructions.
+
+\section{From character discrepancies to Lie homology}\label{sec:character}
+\subsection{The Kashuba--Mathieu equations}
+Let \(p_j\) be the power sums. Work in the completed ring of
+symmetric functions with a Laurent variable \(t\) recording half
+the external Cartan weight. Put
+\(c_i F=[t^i]F-[t^{i+1}]F\), so \(c_i\) reads the multiplicity
+of \(L(2i)\) in an external character. Let
+\(\psi_r(p_j)=p_{rj}\) and \(\psi_r(t)=t^r\).
+With \(A=A^{\rm KM}\) and \(B=B^{\rm KM}\) the character equations
+of~\cite{KM,DH} in this convention are
+\begin{equation}\label{eq:KM}
+ F=\exp\!\left(-\sum_{r\geq1}
+       \frac{\psi_r\big((t+1+t^{-1})A+B\big)}r\right),
+ \qquad c_0 F=1,\qquad c_1 F=-p_1 .
+\end{equation}
+Both unknowns have zero constant term. These equations are the
+Euler identities that would follow from the proposed vanishing
+in all higher CE degrees. We use them solely to define the
+predicted characters.
+
+
+\subsection{The sign of the first discrepancy}\label{sec:sign}
+Let \(F_{\rm act}\) denote the product in~\eqref{eq:KM} with
+the actual characters \(\ch J\) and \(\ch B(J)\) in place of
+\(A,B\). Include length zero in the CE complex and write
+\[
+ \chi_A=\sum_{j\geq0}(-1)^j\ch A_j,\qquad
+ \chi_I=\sum_{j\geq0}(-1)^j\ch I_j.
+\]
+Thus \(\chi_I\) has constant term one. Euler--Poincaré gives
+\(\chi_A=c_1F_{\rm act}\) and \(\chi_I=c_0F_{\rm act}\),
+since a chain of length \(j\) has weight at least \(j\).
+Let \(\partial\) denote the one-letter operation of
+Section~\ref{sec:marked}, applied before any specialization
+in the number of generators.
+
+\begin{proposition}\label{prop:sign}
+In the completed character ring one has
+\begin{equation}\label{eq:markedEuler}
+ \partial\chi_I=-(\partial\ch J)(\chi_A+p_1\chi_I).
+\end{equation}
+Fix either the stable character ring or an alphabet with a fixed
+number of variables. Suppose \(n\) is the first weight in that
+ring with \(\Delta_n=\ch J_n-A^{\rm KM}_n\ne0\). Then
+\begin{equation}\label{eq:firsterror}
+ (\partial\chi_I)_n=\Delta_n
+              =-(\chi_A)_n-p_1(\chi_I)_{n-1},
+\end{equation}
+and both \(\partial\chi_I\) and \(\chi_A+p_1\chi_I\) vanish
+in smaller weights.
+\end{proposition}
+\begin{proof}
+The chains linear in the new letter have precisely one marked
+factor. Moving it to the first place accounts for one suspension.
+By the description of \(M_u\) in Lemma~\ref{lem:marked}, the
+marked factor has character \((\ch W+p_1)\partial\ch J\).
+Taking external invariants against the remaining exterior factors
+selects the adjoint multiplicity from the \(W\)-term and the
+invariant multiplicity from the \(p_1\)-term. This proves
+\eqref{eq:markedEuler} including its minus sign.
+
+For the second assertion separate the change in the symbol
+character from the change in the Jordan character in
+\eqref{eq:KM}. The former multiplies \(F\) by a series \(T\)
+independent of \(t\), with \(T_0=1\). The latter first enters
+through the summand \(r=1\) of the exponential. Up to terms of
+weight greater than \(n\),
+\[
+ F_{\rm act}=T F\bigl(1-(t+1+t^{-1})\Delta_n\bigr).
+\]
+Applying \(c_1+p_1c_0\) kills \(TF\). On the correction term in
+weight \(n\) only the constant terms of \(T,F\) enter, giving
+\(-\Delta_n\). Now use~\eqref{eq:markedEuler} and the constant
+term one of \(\partial\ch J\).
+\end{proof}
+
+In particular this argument never requires agreement of the
+two symbol characters in lower weights. The invariant term in
+\eqref{eq:firsterror} also explains why an Euler discrepancy,
+by itself, need not give a class of a specified CE degree.
+
+\subsection{The first stable discrepancy}
+\begin{proof}[Proof of Theorem~\ref{th:character}]
+At weight \(n\), first compute \(\widetilde F_n\) using only the
+previously determined terms of \(A,B\). Then
+\[
+ B_n=c_0\widetilde F_n,\qquad
+ A_n=c_1\widetilde F_n+\mathbf1_{n=1}p_1 .
+\]
+Indeed the omitted term is \(-(t+1+t^{-1})A_n-B_n\).
+For an exact recurrence write \(F=\sum_{n\geq0}F_n\), \(F_0=1\),
+and put \(L_j=j(\log F)_j\). Then
+\[
+ L_j=-\sum_{dr=j} d\,\psi_r\big((t+1+t^{-1})A_d+B_d\big),
+ \qquad nF_n=\sum_{j=1}^n L_jF_{n-j}.
+\]
+In the provisional step omit \(d=n\).
+The coefficient of \(s_\nu\) in a power-sum expansion
+\(\sum_\rho z_\rho p_\rho\) is \(\sum_\rho z_\rho\chi^\nu(\rho)\).
+
+Independently, for \(4\leq n\leq13\) the actual multiplicities
+are
+\begin{equation}\label{eq:restriction}
+ [P(n):\nu]=
+ \sum_{\substack{\lambda\vdash n+1\\ \lambda/\nu\text{ one box}}}
+    (a_\lambda+e_\lambda-r_\lambda).
+\end{equation}
+Indeed~\eqref{eq:upper0} is an equality by the rank sums for
+every block except the two settled in Proposition~\ref{prop:P14}.
+For \(n\leq3\) use Lemma~\ref{lem:arms}. Applying the two recursions
+to every partition gives agreement through weight twelve. In weight
+thirteen the complete list of unequal coefficients is
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(\nu\)&\(661\)&\(6511\)&\(643\)&\(544\)\\
+\midrule
+\([P(13):\nu]\)&651&2884&3284&1338\\
+\([s_\nu]A_{13}\)&650&2883&3283&1337\\
+\bottomrule
+\end{tabular}
+\end{center}
+The individual coefficients, including the zeros, are in
+\src{arity13/data/rooted.csv}. The calculation in \src{characters.py}
+uses the displayed recurrence over \(\Q\). Weighting by Specht
+dimensions gives the dimensions in Theorem~\ref{th:character}.
+\end{proof}
+
+On three generators the computation gives \(801996\) in degree
+thirteen, against \(801957\) predicted. The special dimension
+there is \((3^{13}+3^7)/2=798255\), leaving \(3741\) dimensions
+in the kernel of associative expansion.
+
+By Theorem~\ref{th:main} and the branching rule, in weight
+thirteen the term \(\Delta_{13}\) of~\eqref{eq:firsterror}
+is precisely \(\ch a_3(13)\), and also
+\(\ch\Res^{S_{14}}_{S_{13}}i_4(14)\).
+These two classes contribute with opposite CE signs, \(-1\)
+and \(+1\), respectively. All remaining terms in the corresponding
+Euler equalities have zero net contribution. This assertion allows
+cancellation among higher degrees.
+
+
+\subsection{A small test with a linear letter}\label{sec:linear}
+One coefficient of the discrepancy can be seen without
+operadic matrices. Evaluate in \(x,y,z\) and retain only terms
+of degree at most one in \(z\). Put \(w=x+y\).
+By Cohn's reversible theorem and Macdonald's theorem on Jordan
+identities linear in one generator~\cite[\S\S2.1, 2.5]{KM},
+\cite{Mac}, the actual coefficient of \(z\) is
+\[
+ H=\tfrac12\left((1-w)^{-2}+(1-x^2-y^2)^{-1}\right).
+\]
+The first term counts all words \(u z v\), and the second counts
+those fixed by reversal. Thus
+\([x^6y^6]H=(12012+20)/2=6016\).
+
+For a short independent prediction put \(A'=[z]A\), \(B'=[z]B\),
+and let \(a_{ij}=[x^iy^j]A(x,y,0)\). Form
+\[
+ U=\prod_{i+j>0}
+    \big((1-t x^iy^j)(1-t^{-1}x^iy^j)\big)^{a_{ij}},
+ \qquad C_\ell=c_\ell U .
+\]
+All other factors of \(F|_{z=0}\) are independent of \(t\), so
+\(F|_{z=0}=U/C_0\) and \(C_1=-wC_0\).
+Modulo \(z^2\), \(F=(U/C_0)(1-z((t+1+t^{-1})A'+B'))\).
+The Clebsch--Gordan rule gives \(B'=wA'\) and
+\begin{equation}\label{eq:rectangle}
+ R A'=C_0,\qquad R=(1-w-w^2)C_0+C_2 .
+\end{equation}
+
+Work in \(\Z[x,y]/(x^7,y^7)\). Starting with \(1\), process the
+nonzero pairs \(0\leq i,j\leq6\) in increasing total degree.
+Before inserting the pair set \(a_{ij}=[x^iy^j](C_1+wC_0)\),
+using the current product. This enforces \(C_1+wC_0=0\) in
+that bidegree because the new exponent enters with sign \(-1\).
+For each sign \(\epsilon=\pm1\), multiply by
+\(\sum_{h\geq0}(-1)^h\binom{a_{ij}}h t^{\epsilon h}x^{ih}y^{jh}\).
+The final product gives
+\[
+ [x^6y^6]C_0=29941,\qquad [x^6y^6]RH=29942,\qquad
+ RH-C_0=x^6y^6
+\]
+in the indicated quotient. Since \(R(0,0)=1\),
+\eqref{eq:rectangle} gives \([x^6y^6]A'=6015\).
+The program \src{linear_letter.py} also checks this computation
+by direct multiplication of the three-variable factors of
+\eqref{eq:KM}. This test detects the discrepancy without deciding
+its homological degree.
+
+\section{The Dotsenko--Hentzel counterexample}\label{sec:binary}
+
+\subsection{Identifying the two missing dimensions}
+We now specialize to a plane \(V=\langle x,y\rangle\), also
+using \(x,y\) for its diagonal weights. Every shape in
+Theorem~\ref{th:character} has at least three rows, so none
+of its discrepancy survives this specialization. The first
+binary discrepancy has a different shape and sign.
+
+By the Shirshov--Cohn theorem and Cohn's reversible theorem
+\cite{Cohn,KM}, the free Jordan algebra on the plane is the
+space of nonempty reversible words. For \(n=a+b>0\) let
+\(P_{a,b}\) be the number of palindromes of content \((a,b)\).
+The first half of a palindrome and its possible middle letter
+determine it, so
+\begin{equation}\label{eq:binarycount}
+ P_{a,b}=[z^a](1+z)^{n\bmod 2}(1+z^2)^{\lfloor n/2\rfloor},
+ \qquad
+ \dim J(V)_{a,b}=\tfrac12\bigl(\tbinom na+P_{a,b}\bigr).
+\end{equation}
+The prediction is the two-variable instance of~\eqref{eq:KM}.
+For \(X=x^ay^b\) the factor contributed by the predicted
+coefficients \(u_{ab},v_{ab}\) is
+\[
+ (1-tX)^{u_{ab}}(1-X)^{u_{ab}+v_{ab}}(1-t^{-1}X)^{u_{ab}} .
+\]
+Before inserting it, let \(F_{<}\) be the product so far. Take
+\(v_{ab}=[X]c_0F_{<}\) and
+\(u_{ab}=[X]c_1F_{<}+\mathbf1_{a+b=1}\) in increasing total
+degree. The comparison with~\eqref{eq:binarycount} through
+degree nineteen has just two unequal entries.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Content or weight&Actual&Predicted&Actual minus predicted\\
+\midrule
+\((11,8)\)&37\,854&37\,854&0\\
+\((10,9)\)&46\,252&46\,253&\(-1\)\\
+\((9,10)\)&46\,252&46\,253&\(-1\)\\
+All of weight \(19\)&262\,656&262\,658&\(-2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtracting the \((11,8)\) row from the \((10,9)\) row extracts
+the multiplicity of \(D=(\det V)^9\otimes V\). It is \(8398\)
+instead of \(8399\). This proves~\eqref{eq:binarydifference}
+and refines the dimension comparison in
+\cite[Proposition 4.4 and Remark 4.5]{DH} to an equality of
+characters. Proposition~\ref{prop:sign} now gives
+\begin{equation}\label{eq:binaryEuler}
+ (\chi_A)_{19}+(x+y)(\chi_I)_{18}=s_{(10,9)}(x,y),\qquad
+ (\partial\chi_I)_{19}=-s_{(10,9)}(x,y).
+\end{equation}
+The second equality has nineteen old letters and one marked
+letter. To separate the two terms of the first equality we next
+compute the actual Lie character, including the symbol summand.
+
+\subsection{A word model for the Lie algebra}\label{sec:model}
+
+Write \(\g=\g(V)\). Let \(T=T(V)\) be the tensor algebra with
+augmentation ideal \(T_+\) and reversal \(*\). Put
+\[
+ J=T_+^{*=1},\qquad B=T_+^{*=-1}\cap[T,T],
+\]
+where \([T,T]\) denotes the linear span of associative commutators.
+In the matrix formulas below \(I_2\) is the identity matrix.
+The two commuting actions will be called the colour action on
+\(V\) and the external action on \(W\).
+
+\begin{lemma}\label{lem:matrix}
+The Lie algebra \(\g\) identifies with the subspace
+\[
+ (W\otimes J)\oplus(kI_2\otimes B)\ \subseteq\ M_2(T)
+\]
+under the matrix commutator. The weight of a homogeneous matrix
+entry is its word length.
+\end{lemma}
+\begin{proof}
+The Jordan product on reversible words is
+\(a\circ b=(ab+ba)/2\). The symbol summand of \(\TAG(J)\)
+is the quotient of \(\Lambda^2J\) by the cyclic sums
+\((a\circ b)\wedge c+(b\circ c)\wedge a+(c\circ a)\wedge b\).
+The map \(\{a,b\}\mapsto [a,b]/4\) respects the cyclic sums.
+Its image is \(B\), since associative commutators are spanned by
+\([v,w]\) with \(v\in V\), by telescoping rotations. Their
+reversal-odd projections are \([v,w+w^*]/2\).
+
+For injectivity, mark one occurrence by differentiating in a
+fresh letter \(z\). The cyclic generator-extraction isomorphism
+of~\cite[\S5.7, Lemma 22]{KM} writes a symbol linear in \(z\)
+uniquely as \(\sum_{v=x,y}\{a_v,v\}\), with each \(a_v\)
+linear in \(z\). If \(\sum_v[a_v,v]=0\) in words, then
+\(S=\sum_v a_v v\) is invariant under rotating the last letter
+to the front. It has no word ending in \(z\), so each cyclic
+orbit has zero coefficient. Thus \(S=0\), whence \(a_x=a_y=0\)
+in words and also in the free Jordan algebra by Macdonald's
+theorem~\cite{Mac}. Folding \(z\) back into the differentiated
+letter and summing over the two choices multiplies the original
+homogeneous symbol by its positive degree. This proves injectivity.
+
+For traceless \(2\)-by-\(2\) matrices one has
+\(uv+vu=\tr(uv)I_2\), and the Killing form is \(4\tr(uv)\).
+Consequently the matrix commutator gives precisely the TAG
+bracket with the symbol scaling above. The action of a symbol on
+\(J\) is \([L_a,L_b]c=[[a,b],c]/4\), giving the remaining brackets.
+\end{proof}
+
+\subsection{Separating the two Euler characters}\label{sec:actualbinary}
+Use \(X,Y\) for the two generator weights and \(t\) for half
+the external weight. For \(n=a+b>0\) let \(N_{a,b}\) count
+cyclic word orbits and \(R_{a,b}\) those preserved by reversal.
+Writing \(d_j=\gcd(n,j)\), we have
+\begin{align*}
+ N_{a,b}&=\frac1n
+    \sum_{\substack{0\le j<n\\n/d_j\mid a}}\binom{d_j}{ad_j/n},\\
+ R_{a,b}&=\begin{cases}
+ P_{a,b}&n\text{ odd},\\
+ \tfrac12\bigl(P_{a,b}+[z^a](1+z)^2(1+z^2)^{(n-2)/2}\bigr)
+      &n\text{ even}.
+ \end{cases}
+\end{align*}
+The first formula counts rotations. For the second, average fixed
+words over the reflections. A reversal-stable cyclic orbit of
+length \(d\) contributes \(d(n/d)\) before division by \(n\).
+The quotient of the word algebra by the span of commutators
+has basis the cyclic orbits. Its reversal-odd dimension is
+\((N_{a,b}-R_{a,b})/2\). Hence the dimensions of the Jordan and
+symbol parts are respectively
+\[
+ u=\tfrac12\bigl(\tbinom na+P_{a,b}\bigr),\qquad
+ v=\tfrac12\bigl(\tbinom na-P_{a,b}-N_{a,b}+R_{a,b}\bigr).
+\]
+Define the exterior character \(\Phi(z,t)\) as the product
+over \(1\leq a+b\leq20\) of
+\begin{equation}\label{eq:exterior}
+ (1+zt X^aY^b)^u(1+zX^aY^b)^{u+v}(1+zt^{-1}X^aY^b)^u .
+\end{equation}
+Then \([z^j]\Phi\) records chains in length \(j\) and
+\(\Phi(-1,t)=F_{\rm act}\) through weight twenty.
+Taking \(c_0,c_1\) gives
+\begin{equation}\label{eq:eulerplane}
+ \begin{aligned}
+ \chi_I&=1-X^{10}Y^{10}+O_{\geq21},\\
+ \chi_A&=-X-Y+X^{10}Y^9+X^9Y^{10}+O_{\geq20}.
+ \end{aligned}
+\end{equation}
+Here \(O_{\geq d}\) denotes terms of total input weight at least
+\(d\). For example, at \(X=Y=q\) the three coefficients of
+\(q^{19}t^i\), \(i=0,1,2\), are \(-1292,-1292,-1294\).
+The calculation in \src{bridge.py} uses binomial multiplication
+and an independent logarithmic recurrence. If \(F_{ab}\) denotes
+\([X^aY^b]\Phi(-1,t)\), the latter is
+\[
+ (a+b)F_{ab}=-\!\!\!\!\sum_{\substack{i+j>0,\ r\geq1\\
+                          ri\leq a,\ rj\leq b}}
+ (i+j)\bigl(u(i,j)(1+t^r+t^{-r})+v(i,j)\bigr)
+                  F_{a-ri,b-rj},\qquad F_{00}=1 ,
+\]
+where \(u(i,j),v(i,j)\) denote the actual word dimensions
+in content \((i,j)\). The recurrence follows by logarithmic
+differentiation.
+
+\subsection{The residue of Dotsenko and Hentzel}\label{sec:residue}
+The numerical test of~\cite[Eq.~(7)]{DH} is the dimension
+specialization of the first equality in~\eqref{eq:binaryEuler}.
+Set \(X=Y=q\) and put
+\(u_m=\dim J(V)_m\), \(v_m=\dim B(J(V))_m\). The actual
+Euler product is \(S(q)U(q,t)\), where
+\[
+ S(q)=\prod_{m\geq1}(1-q^m)^{u_m+v_m},\qquad
+ U(q,t)=\prod_{m\geq1}\bigl((1-tq^m)(1-t^{-1}q^m)\bigr)^{u_m}.
+\]
+Since \(U(q,t)=U(q,t^{-1})\), taking the two external
+multiplicities gives the exact identity
+\begin{equation}\label{eq:DH}
+ \chi_A(q)+2q\chi_I(q)=
+ S(q)\operatorname*{Res}_{t=0}
+        (1-2q-t+2qt^{-1})U(q,t)\,dt .
+\end{equation}
+The residue vanishes through degree eighteen and equals \(2\)
+in degree nineteen \cite[Proposition 4.4]{DH}. Multiplication
+by \(S(q)\) preserves this
+first coefficient. Equation~\eqref{eq:eulerplane} separates the
+two terms on the left. In particular the residue comes entirely
+from adjoint homology in weight nineteen, with no invariant Euler
+correction in weight eighteen. We determine its degree next.
+
+\clearpage
+\section{Locating the binary class in Lie homology}\label{sec:finite}
+
+\subsection{Two cutoffs and a central quotient}
+For a graded Lie algebra \(G\) write \(G_{\le r}=G/G_{>r}\).
+Let \(C_j^{m}(G)\) be the multiplicity space
+\[
+ C_j^{m}(G)=\Hom_{\GL(V)\times\s}
+       (D_m\otimes W_m,(\Lambda^j G)_m),\qquad
+ h_j^{m}(G)=\dim H_j(C_*^m(G)),
+\]
+where \((D_{19},W_{19})=(D,W)\) and
+\((D_{20},W_{20})=((\det V)^{10},k)\).
+The two actions commute and taking these multiplicities is exact.
+We shall use the quotients
+\[
+ \g\ \onto\ Q\ \onto\ L=\g_{\le11}
+ \quad\text{in weight \(19\)},\qquad
+ \g\ \onto\ L^+=\g_{\le12}
+ \quad\text{in weight \(20\)}.
+\]
+The quotient \(Q\) keeps all weights through fourteen, kills all
+weights above fifteen and in weight fifteen keeps only the central
+image
+\begin{equation}\label{eq:top}
+ Z=W\otimes\left(
+   \big((\det V)^7\otimes V\big)^{\oplus36}\oplus
+   \big((\det V)^6\otimes\Sym^3 V\big)^{\oplus36}\right).
+\end{equation}
+Here is the precise map used. Kill the scalar summand in that
+weight. On the word part, choose \(r=(15-s)/2\) disjoint ordered
+pairs of positions, with \(s=1\) or \(3\). Take the exterior
+product in each pair and the symmetric product of the \(s\)
+unpaired entries. Each such map lands in
+\((\det V)^r\otimes\Sym^sV\). For each \(s\) take the first
+\(36\) independent restrictions to reversible words in the
+enumeration of \src{top_patterns} in \src{tensors.py}.
+Independence is checked on the highest output coordinate modulo
+\(101\). For a given \(s\) the target is simple. Independence of
+the maps to this simple module implies surjectivity onto the
+indicated direct sum over \(\Q\). Distinct values of \(s\) give
+nonisomorphic targets. The kernel in weight fifteen, together with
+the higher weights, is a Lie ideal since all weights are positive.
+
+
+\subsection{Removing the unique large factor}
+\begin{lemma}\label{lem:small}
+For \(m\leq7\) and \(b\geq3\) the part of
+\(H_b^{\CE}(\g;k)_m\) of external type \(L(0),L(2)\) or \(L(4)\)
+is zero.
+\end{lemma}
+\begin{proof}
+For \(m<3\) there are no chains in the stated lengths.
+For \(3\leq m\leq7\) use the word basis of Lemma~\ref{lem:matrix}
+and the chain algorithm in Appendix~\ref{sec:algorithm}. For each
+colour highest weight \(m,m-2,\ldots,m\bmod2\), each of the
+three external types and each \(3\le b\le m\), form the two
+adjacent maps. Their ranks modulo \(101\) add to the full
+multiplicity in length \(b\). The following sums over these tests
+include the zero spaces.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Input weight \(m\)&3&4&5&6&7\\ \midrule
+Number of tests&6&18&27&48&60\\
+Sum of chain multiplicities&3&18&63&236&712\\
+Sum of residual dimensions&0&0&0&0&0\\ \bottomrule
+\end{tabular}
+\end{center}
+The program \src{replay.py} checks all \(159\) equalities and
+all the corresponding zero composites using direct matrices and
+FLINT. Appendix~\ref{sec:algorithm} explains why the computed ranks
+give lower bounds in characteristic zero.
+\end{proof}
+
+
+\begin{proposition}\label{prop:comparison}
+For each of the three quotient maps just specified, in the
+indicated multiplicity space, the homology map is an isomorphism
+in degrees \(j\geq5\) and an injection in degree four.
+\end{proposition}
+\begin{proof}
+Write \(K\) for the kernel of the Lie quotient. The first
+possible weight of a factor in \(K\) is at least \(m-7\).
+The kernel of the
+exterior projection is spanned by wedges with a factor in \(K\).
+Two such factors would have total weight at least \(2(m-7)>m\).
+Use the decreasing filtration by the weight \(d\) of this unique
+factor. Brackets involving it increase \(d\). In the associated
+graded only brackets between the remaining factors contribute.
+Their weight \(m-d\) is at most seven, where all the Lie algebras
+agree. Consequently, before multiplicity extraction, the homology
+in length \(j\) of the associated graded is
+\[
+ \bigoplus_{d=m-7}^m K_d\otimes H_{j-1}^{\CE}(\g;k)_{m-d}.
+\]
+Each \(K_d\) has only types \(L(0)\) and \(L(2)\). To contribute
+to \(W\) or \(k\) the second factor must therefore have one of
+\(L(0),L(2),L(4)\), by Clebsch--Gordan.
+Lemma~\ref{lem:small} makes the selected homology zero for
+\(j\geq4\). The finite filtration gives the same vanishing for
+the kernel, and the long exact sequence proves the assertion.
+\end{proof}
+
+\subsection{Adjoint chains in weight nineteen}
+For \(G=\g\), take \([z^j]\Phi\) in~\eqref{eq:exterior} and
+apply
+\[
+ \bigl([X^{10}Y^9]-[X^{11}Y^8]\bigr)
+ \bigl([t^1]-[t^2]\bigr).
+\]
+For \(L\) retain factors of weight at most eleven. For \(Q\)
+stop at fourteen and add the exterior factors of~\eqref{eq:top}.
+These two successive weight differences extract \(C_j^{19}\).
+No length exceeds twelve in weight nineteen, since only six
+independent Lie factors have weight one. The dimensions in the
+first three columns are independent of the differential ranks.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(j\)&\(\dim C^{19}_j(\g)\)&\(\dim C^{19}_j(L)\)&\(\dim C^{19}_j(Q)\)&
+Lower bound for \(\rank d_j(L)\)\\
+\midrule
+1 &8\,398&0&0&\\
+2 &119\,681&24\,346&62\,568&\\
+3 &588\,131&322\,986&504\,550&\\
+4 &1\,507\,151&1\,202\,191&1\,467\,362&\\
+5 &2\,319\,121&2\,157\,426&2\,314\,510&902\,858\\
+6 &2\,277\,147&2\,240\,296&2\,277\,147&1\,254\,568\\
+7 &1\,459\,114&1\,456\,514&1\,459\,114&985\,728\\
+8 &606\,397&606\,397&606\,397&470\,786\\
+9 &157\,340&157\,340&157\,340&135\,611\\
+10&23\,324&23\,324&23\,324&21\,729\\
+11&1\,628&1\,628&1\,628&1\,595\\
+12&33&33&33&33\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[Finite rank bounds]\label{prop:ranks}
+With the differential indexed by its source length, the last
+column of the table gives lower bounds over \(\Q\). In the
+second quotient one has
+\[
+ \rank d_4(Q)\ge 428686+12984=441670 .
+\]
+\end{proposition}
+\begin{proof}
+Appendix~\ref{sec:algorithm} specifies the finite matrix calculation.
+For each differential of source length four to nine, the first number in
+the following table is the total of local pivot sizes. The next
+two give the size of the tested Schur complement, and the last
+gives a nonzero minor order there, all over \(\F_{101}\).
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Algebra&Map&Local pivots&Rows&Columns&Additional pivots\\
+\midrule
+\(L\)&\(d_9\)&135\,589&3\,145&22&22\\
+\(L\)&\(d_8\)&467\,347&29\,025&3\,461&3\,439\\
+\(L\)&\(d_7\)&981\,532&8\,959&7\,352&4\,196\\
+\(L\)&\(d_6\)&1\,247\,816&17\,808&10\,948&6\,752\\
+\(L\)&\(d_5\)&889\,778&26\,065&19\,832&13\,080\\
+\(Q\)&\(d_4\)&428\,686&13\,296&26\,065&12\,984\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(d_{10},d_{11},d_{12}\) a direct projection of the rows
+gives minor orders \(21729,1595,33\), respectively. The rank of
+a matrix dominates the rank after row or column selection or
+linear combination. A pivot block and a nonzero minor of its
+Schur complement give a minor of the sum of the orders.
+The bases and operations used here are defined over
+\(\Z_{(101)}\) as explained below. The nonzero minors therefore
+give the asserted lower bounds.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:plane}]
+The character assertion was proved in Section~\ref{sec:binary}.
+Write \(r_j\) for the lower bounds on \(\rank d_j(L)\) and put
+\(r_{13}=0\). For every \(5\leq j\leq12\),
+\[
+ r_j+r_{j+1}=\dim C_j^{19}(L).
+\]
+Since consecutive differentials compose to zero, the two bounds
+are sharp and \(h_j^{19}(L)=0\) for \(j\geq5\).
+Proposition~\ref{prop:comparison} gives the same vanishing for
+\(\g\) and \(Q\).
+
+By~\eqref{eq:known} the adjoint multiplicity in weight nineteen
+is zero in degrees zero to two. Thus~\eqref{eq:eulerplane}, or
+the alternating sum of the full chain column, gives
+\begin{equation}\label{eq:parity}
+ h_4^{19}(\g)-h_3^{19}(\g)=1.
+\end{equation}
+To distinguish a single fourth homology class from several
+classes of opposite parity, compute
+\[
+ \rank d_5(Q)=\sum_{j=5}^{12}(-1)^{j-5}\dim C_j^{19}(Q)
+             =1\,025\,691 .
+\]
+The injection of Proposition~\ref{prop:comparison} and the last
+minor bound in Proposition~\ref{prop:ranks} give
+\[
+ h_4^{19}(\g)\leq h_4^{19}(Q)
+ \leq1\,467\,362-1\,025\,691-441\,670=1.
+\]
+Consequently \(h_4^{19}(\g)=1\) and \(h_3^{19}(\g)=0\).
+Finally Schur--Weyl duality identifies the multiplicity of \(D\)
+on the plane with that of \([10,9]\) in \(a_j(19)\). Distinct
+partitions with at most two rows remain distinct on the plane,
+and all others evaluate to zero. This proves~\eqref{eq:binarydegree}.
+\end{proof}
+
+\subsection{The invariant determinant in weight twenty}\label{sec:twenty}
+There is an independent test of the invariant term in
+\eqref{eq:eulerplane}. It uses one additional input and the same
+small-weight lemma. For \(G=\g,L^+\) change the two coefficient
+differences used above to
+\[
+ \bigl([X^{10}Y^{10}]-[X^{11}Y^9]\bigr)
+ \bigl([t^0]-[t^1]\bigr)
+\]
+and, for \(L^+\), truncate the Lie factors at weight twelve.
+This selects the determinant representation of \(\GL(V)\)
+and the trivial representation of the external \(\s\).
+The following table uses the same rank convention as for weight
+nineteen. It includes length thirteen, the last possible length
+by the weight-one dimension bound.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(j\)&\(\dim C^{20}_j(\g)\)&\(\dim C^{20}_j(L^+)\)&
+ Lower bound for \(\rank d_j(L^+)\)\\
+\midrule
+1 &7\,908&0&\\
+2 &77\,016&19\,552&\\
+3 &334\,916&200\,726&\\
+4 &825\,707&682\,651&\\
+5 &1\,275\,332&1\,201\,878&501\,967\\
+6 &1\,294\,581&1\,277\,667&699\,910\\
+7 &878\,882&877\,490&577\,757\\
+8 &397\,093&397\,093&299\,733\\
+9 &116\,187&116\,187&97\,360\\
+10&20\,728&20\,728&18\,827\\
+11&1\,967&1\,967&1\,901\\
+12&66&66&66\\
+13&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of the multiplicity assertion of Theorem~\ref{th:twenty}]
+For the three highest nonzero maps the projected minors of orders
+\(18827,1901,66\) in source lengths \(10,11,12\) have determinants
+\(36,46,84\) modulo \(101\), respectively.
+For lengths five to nine the computation of
+Appendix~\ref{sec:algorithm} gives the following lower bounds.
+The determinants refer to the additional minors.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Map&Local pivots&Rows&Columns&Additional pivots&Determinant\\
+\midrule
+\(d_9\)&97\,266&3\,121&95&94&82\\
+\(d_8\)&296\,706&21\,561&3\,121&3\,027&87\\
+\(d_7\)&573\,979&9\,203&5\,584&3\,778&28\\
+\(d_6\)&694\,485&7\,603&9\,203&5\,425&65\\
+\(d_5\)&499\,790&5\,744&7\,603&2\,177&79\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write \(s_j\) for the sum of the local and additional orders,
+with the direct orders above for \(j\geq10\) and \(s_{13}=0\).
+For \(6\leq j\leq12\), the equality
+\(s_j+s_{j+1}=\dim C_j^{20}(L^+)\) proves vanishing. In length
+five it gives
+\[
+ h_5^{20}(L^+)\leq1\,201\,878-501\,967-699\,910=1.
+\]
+By Proposition~\ref{prop:comparison} the same conclusions hold
+for \(\g\). Since \(I_1=I_2=I_3=0\), the alternating sum of
+the full chain column now reads
+\(h_4^{20}(\g)-h_5^{20}(\g)=-1\).
+Thus \(h_5^{20}(\g)=1\) and \(h_4^{20}(\g)=0\).
+This also forces equality in the lower bound on \(d_5(L^+)\).
+Schur--Weyl duality finishes the proof.
+\end{proof}
+
+\subsection{Marking the determinant class}\label{sec:mark20}
+We prove a statement about the map on homology. Branching alone
+would only identify the two representations.
+
+For a positively weighted Lie algebra \(G\) used here let
+\(p:G\to G_1=W\otimes V\) be projection onto weight one.
+Take the component of the exterior coproduct with one factor
+on the left and apply \(p\) on that factor. Thus
+\begin{equation}\label{eq:contraction}
+ \begin{split}
+ \mu_G(z_1\wedge\cdots\wedge z_j)
+   =\sum_{a=1}^j(-1)^{a-1}p(z_a)\otimes
+     z_1\wedge\cdots\wedge\widehat z_a\wedge\cdots\wedge z_j .
+ \end{split}
+\end{equation}
+This operator anticommutes with the CE differential on the
+remaining factors because \(p\) kills every bracket.
+On \(\g(V)\) it is exactly the operation of replacing one input
+by the marked letter, summing over occurrences and retaining
+only \(W\otimes u\) in the marked factor. Indeed, evaluating the
+marked coefficient at zero on the old letters kills every
+marked word of length greater than one. This is the coefficient
+projection of Lemma~\ref{lem:marked} in the next degree.
+Using \(W^*\cong W\) and taking invariants gives a map
+\[
+ I_5(V)_{20}\longrightarrow V\otimes A_4(V)_{19}.
+\]
+
+\begin{proposition}\label{prop:mark20}
+On the determinant representation \((\det V)^{10}\) this map
+is an isomorphism onto the corresponding isotypic component of
+the target.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{th:plane} and the preceding multiplicity calculation
+give a single copy on each side, since \((10,9)\) is the only
+corner removal from \((10,10)\). We test nonvanishing on the finite
+quotients. The natural diagram on the selected multiplicities is
+\[
+ \begin{array}{ccc}
+ H_5(C_*^{20}(\g))&\xrightarrow{\ \mu\ }&H_4(C_*^{19}(\g))\\
+ \big\downarrow\!\scriptstyle\sim&&\big\downarrow\\
+ H_5(C_*^{20}(L^+))&\xrightarrow{\ \bar\mu\ }&H_4(C_*^{19}(L)).
+ \end{array}
+\]
+The lower map applies~\eqref{eq:contraction} and projects the
+remaining factors from \(L^+\) to \(L\). The left arrow is an
+isomorphism and the right arrow an injection by
+Proposition~\ref{prop:comparison}.
+
+To specify the chain matrix let \(\ell\) extract the coordinate
+of \(y\otimes(-f)\) in \(V\otimes W\), with \(f\) the external
+lowering matrix. Write \(q:L^+\to L\) for the projection. In
+the coupled bases of Appendix~\ref{sec:algorithm} compute
+\[
+ \bar\mu=(\ell\otimes\Lambda^4q)\,\mu_{L^+}
+\]
+on the joint highest vectors. The extracted monomial is lowest
+for both actions. Its coefficient on the remaining factors is
+therefore a highest vector of weights \(1,2\). The embedding of
+the trivial representation in \(V_a\otimes V_a\) used below
+has coefficient one at \(v_0\otimes v_a\), for each of \(a=1,2\).
+Thus this coordinate detects the full intertwiner.
+
+Here are the certificate equations over \(\F_{101}\).
+Write \(D_+=d_5(L^+)\) in weight twenty and \(D_-=d_5(L)\)
+in weight nineteen. A column \(\xi\) and a covector \(\eta\)
+in the full multiplicity bases satisfy
+\begin{equation}\label{eq:marktest}
+ D_+\xi=0,\qquad \eta^{\mathsf T}D_-=0,\qquad
+ \eta^{\mathsf T}\bar\mu\xi=10\pmod {101}.
+\end{equation}
+The two arrays in \src{binary/marking.npz} and the computed image
+have the following sizes.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Vector&Coordinates&Nonzero coordinates\\
+\midrule
+\(\xi\)&1\,201\,878&480\,852\\
+\(\bar\mu\xi\)&1\,202\,191&706\,984\\
+\(\eta\)&1\,202\,191&700\,910\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \src{marking.py} with option \src{--full} expands
+the columns using the bracket rule of Appendix~\ref{sec:algorithm}.
+For \(D_+\xi\) it accumulates the \(682651\) output coordinates.
+For \(\eta^{\mathsf T}D_-\) it evaluates the covector on all
+\(2157426\) columns. For \(\bar\mu\xi\) it deletes a single
+weight-one letter with its exterior sign, transports it past the
+remaining factors by the same tensor decompositions, and discards
+terms with a factor of weight twelve. These checks use the
+unreduced differentials, independently of the triangular
+eliminations.
+
+The two ranks \(501967\) and \(902858\) are exact over \(\Q\).
+They are attained by minors modulo \(101\), so all nonzero
+elementary divisors of both maps are units over \(\Z_{(101)}\).
+The kernel of \(D_+\) and the kernel of \(D_-^{\mathsf T}\)
+therefore surject onto their reductions. Lift both vectors
+to these kernels. Their pairing remains nonzero over \(\Q\)
+by~\eqref{eq:marktest}. Thus the class of the lifted cycle
+maps to a nonboundary. The diagram proves the proposition.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:twenty}]
+The multilinear operation obtained by marking one specified
+input is \(S_{19}\)-equivariant. Its evaluation followed by
+summing over the marked occurrences gives~\eqref{eq:contraction}.
+If it vanished on the \([10,10]\) constituent, the sum would
+vanish there as well. Hence it is nonzero on that constituent.
+Since \(\Res^{S_{20}}_{S_{19}}[10,10]=[10,9]\) and the latter
+has multiplicity one, it induces the asserted isomorphism.
+\end{proof}
+
+\section{The two obstructions in the comparison map}\label{sec:meaning}
+For an ordinary Jordan algebra \(J\), the length-one projection of
+Section~\ref{sec:comparison} induces
+\[
+ \alpha_j(J)\colon H_j\mathsf T(J)\longrightarrow H_{j-1}^Q(J).
+\]
+The distinction between a free source and a general source is
+important here. For the free source \(J(V)\) the extra degeneracy
+of the bar construction identifies \(H_j\mathsf T(J(V))\)
+with \(A_j(V)\), while \(H_r^Q(J(V))=0\) for \(r>0\).
+Consequently each of the two discrepancies yields a specified
+kernel of this comparison.
+
+\begin{corollary}\label{cor:joint}
+In weight thirteen the degree-three comparison kernel on a free
+algebra has character
+\(s_{661}+s_{6511}+s_{643}+s_{544}\).
+On a plane, the \((10,9)\)-isotypic part of the comparison
+kernel in weight nineteen is \(D\) in degree four and zero in
+every other degree.
+\end{corollary}
+\begin{proof}
+For \(j\geq2\) the comparison just described has zero target.
+Apply Theorems~\ref{th:main} and~\ref{th:plane}. In degree one
+the map is induced by abelianization, hence is an isomorphism.
+The reduced complex has no degree-zero part.
+\end{proof}
+
+The two marking isomorphisms can be compared directly. Write
+\(\mathcal U=[661]\oplus[6511]\oplus[643]\oplus[544]\).
+In the table the second column is restricted to the permutations
+fixing one input before applying the marking map. The last
+column uses the stable alphabet in the first row and a plane
+in the second.
+\begin{center}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Weight&Invariant source&Adjoint image&\(\ch J_n-A^{\rm KM}_n\)\\
+\midrule
+\(13\)&\([6611]\oplus[644]\) in \(i_4(14)\)&
+ \(\mathcal U\) in \(a_3(13)\)&\(+\ch\mathcal U\)\\
+\(19\)&\([10,10]\) in \(i_5(20)\)&
+ \([10,9]\) in \(a_4(19)\)&\(-s_{(10,9)}(x,y)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In arity thirteen the four stable constituents
+of \(\ker\alpha_3\) enter \(\chi_A\) with negative sign.
+Their sum gives the positive discrepancy of
+Theorem~\ref{th:character} by~\eqref{eq:firsterror}, with any
+other Euler contributions cancelling in that equality. Every
+one of the four shapes has at least three rows. On a plane the
+first discrepancy comes instead from the positive term
+\([D]\) of \(\chi_A\) in CE degree four. The invariant correction
+in weight eighteen is zero. Thus the sign reversal in
+\eqref{eq:firsterror} gives
+\[
+ \ch J(V)_{19}-A^{\rm KM}_{19}(V)=-[D],
+ \qquad \dim J(V)_{19}=262658-\dim D=262656.
+\]
+This explains the two dimensions in the counterexample of
+Dotsenko and Hentzel and locates the failure of the comparison
+on the same representation.
+
+\clearpage
+\appendix
+\section{Cyclic tree calculations through fourteen flags}\label{app:rank}
+
+The directory \src{arity13} contains the inputs for
+Sections~\ref{sec:comparison}--\ref{sec:character}. We give the matrix construction, the data conventions
+and the distinction between a check of recorded data and a fresh
+rank computation. The rank bounds use the prime \(101\). The
+different prime \(1009\) is used only to display the nonzero Albert
+determinant.
+
+\subsection{Coordinates}
+Use Young's rational seminormal representation with vectors written
+as columns. For a standard tableau \(T\), let \(d\) be the content
+of the box of \(i+1\) minus the content of the box of \(i\), with
+content equal to column minus row. Then
+\begin{equation}\label{eq:young}
+ \rho(s_i)e_T=d^{-1}e_T+(1+d^{-1})e_{s_iT}
+\end{equation}
+with a nonstandard term omitted. List tableaux recursively by
+removing the largest label, trying the removable rows from top
+to bottom. All denominators in~\eqref{eq:young} are units at
+\(101\). This basis realizes the ordinary and modular Specht
+modules in the same local lattice. For example the content
+idempotents built from the Jucys--Murphy elements separate the
+tableaux in both fields, since the contents of addable boxes at
+each step remain distinct. Adjacent standard swaps have nonzero
+off-diagonal coefficients and connect the tableaux of each shape.
+
+A rooted binary shape is a leaf or an unordered pair of smaller
+shapes. In the data for Section~\ref{sec:pair}, represent a leaf by
+the string \src{s} and a pair by a Python tuple. Within a binary
+pair sort by the string representation of each child, and sort the
+shapes of fixed size the same way. List partitions in decreasing
+lexicographic order. In a star, list the part sizes in increasing
+order and take the Cartesian product of the corresponding shape
+lists, retaining nondecreasing order within ties. For a trivalent
+centroid use the vertex list first, then the unordered half pairs.
+Label leaves consecutively from left to right. Array indices in
+the files start at zero. The verification of an integer value in
+Section~\ref{sec:pair} multiplies by \((14!)^5\) before applying
+the generators. Each division is checked for zero remainder. The
+pairings use the original unscaled vectors.
+
+\subsection{Building the two maps}
+Work in \(\Hom_{S_N}(-,V_\lambda)\). We give a precise reduction
+of a branch of size \(r\) occupying consecutive positions in a
+tableau. With \(b_T\) as in Lemma~\ref{lem:arms}, the map
+\[
+ v\longmapsto\big(\rho_\lambda(b_T)v\big)_{T}
+\]
+gives all equivariant values on that branch. This follows from
+the regular representation argument in that lemma applied to
+the restriction to \(S_r\). For several disjoint branches apply
+the same argument to the product of the groups. For an individual
+interval, keep fixed the boxes outside it. Stack the word matrices,
+take a row basis in reduced form and keep its pivot columns as
+coordinates on the quotient by the common kernel. Concretely, if
+the row basis is \(L\) with pivot columns \(I\) and \(L_{*,I}=\id\),
+replace \(v\) by the vector with entries \(Lv\) on \(I\) and zero
+elsewhere. This changes no branch value. Disjoint reductions commute,
+since each uses only its own interval and the fixed inner and outer
+shapes of that interval.
+
+For fixed sizes \(s_1,\ldots,s_j\), the following operations suffice.
+\begin{enumerate}
+\item Interchange adjacent blocks by their permutation on the
+labels and apply the new interval reductions. Splitting a product
+of two consecutive blocks uses the half-sum of the two word orders,
+followed by those reductions.
+\item For the zero term take the fixed space under permutations
+of equal-sized branches. At a bisection this includes exchange of
+the two halves. For the one term use pointed values modulo a common
+value. Choose a reference size, subtract the mean of its pointed
+values from every pointing, and take one representative for each
+size, invariant under the permutations fixing that pointing.
+For the reference size retain only the kernel of the full average.
+The other values in an orbit follow by transport.
+\item Expand \(J_i\) and subtract the reference mean for the
+first map. For the next map evaluate the pointed expressions
+\eqref{eq:Q} and~\eqref{eq:U} with the centroid rule. It suffices
+to test one choice of triple for each orbit of the equal-size
+permutations, taking account of the sign of an alternating triple.
+For \(Q\) interchange of the two triples contributes a minus sign.
+Project to the required symmetry under permutations preserving the
+chosen parts. Extra test coordinates need not be independent.
+\end{enumerate}
+Every reduction above is a quotient coordinate or an evaluation
+of the indicated map. In particular the use of redundant tests in
+the last step can never raise the rank above the true rank of
+\(D_2\).
+
+Write \(M_1\) for the transpose of the matrix of \(D_1^*\), of
+size \((a_\lambda+e_\lambda)\times b_\lambda\), and \(M_2\) for
+the matrix of tests on \(D_2^*\) with \(b_\lambda\) columns.
+Both have entries in \(\F_{101}\). The product
+\(M_2M_1^{\mathsf T}\) is zero by the integral cycle calculation
+and the filtration. The random test vectors in \src{rank_blocks.py}
+are an additional implementation check only.
+
+\subsection{Nonzero minors and row reduction}
+First record a nonzero minor of \(M_1\), in pivot order, of
+size \(r_\lambda\). Delete the pivot columns of \(M_1\) from
+\(M_2\) and let \(w=b_\lambda-r_\lambda\). To limit storage, map
+the remaining rows to a matrix with \(h=w+128\) rows as follows.
+Keep rows \(0,\ldots,h-1\), padding with zeros if needed. For
+each later row \(i\), take the first \(96\) bytes of
+\(\operatorname{SHAKE128}(\src{J13/}\Vert\operatorname{decimal}(i))\)
+on ASCII bytes. Read them as twelve pairs \((u,v)\) of unsigned
+little-endian 32-bit integers. For each pair add the original
+row multiplied by \(1+(v\bmod100)\) to row \(u\bmod h\).
+A nonzero minor of size \(s_\lambda\) in this matrix proves
+\(\rank D_2\geq s_\lambda\) for \emph{any} such row map. The
+choice of coefficients introduces no probability of a false
+lower bound.
+
+The file for each partition in \src{data/minors} contains the
+two matrix sizes, their SHA-256 digests in row-major order with
+one byte per residue, the ordered row and column indices of
+the minors, and their determinants modulo \(101\).
+An empty minor has determinant one. Elimination processes rows
+in order. Each pivot is the next diagonal entry in the Schur
+complement with the recorded row and column orders. Their product
+is the indicated determinant. The largest tested second matrix,
+for \((6,4,2,1,1)\), has size \(85219\times85091\).
+Its recorded minor has order \(85091\) and determinant \(96\)
+modulo \(101\).
+
+\Needspace{21\baselineskip}
+\subsection{Verification commands}
+Run these commands in \src{arity13} with Python assertions enabled.
+The short verification
+\begin{center}
+\src{python verify.py}
+\end{center}
+checks the local calculations, the two full-tree certificates,
+the consistency of the minor records, the character sums and the
+linear-letter test. For all \(183\) blocks through eleven flags,
+\src{python direct.py --through 11} checks both ranks by FLINT on
+the unmixed matrices and verifies their zero composites. The recorded
+determinants require a separate reconstruction. For the two exceptional
+blocks and for the complete list, respectively, use
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\src{python rank_blocks.py --shapes 6-6-1-1 6-4-4}\\
+\src{python rank_blocks.py}
+\end{tabular}
+\end{center}
+The latter command reconstructs all \(496\) blocks and compares
+both sets of pivots and determinants as well as the matrix digests.
+The programs, data formats and optional accelerators are described
+in the accompanying \src{README.md}.
+
+\section{Lie chain calculations on the plane}\label{sec:algorithm}
+
+The programs in this appendix are in \src{binary}. They construct
+the differentials of Section~\ref{sec:finite} from words and the
+two commuting actions. The character calculation in \src{bridge.py}
+in the parent directory uses only the word counts.
+
+\subsection{Words and weights}
+Identify a word of weight \(m\) with an \(m\)-letter binary
+string. Use one orbit sum per reversal orbit, counting a palindrome
+once, for \(J_m\). To construct \(B_m\) start with the differences
+\(w-w^*\). If a cyclic orbit is fixed by reversal, take one
+difference per two-element reversal orbit in it. For a pair of
+distinct reversed cyclic orbits choose one cyclic orbit and fix
+its lexicographically first word \(w_0\). Use
+\[
+ (w-w^*)-(w_0-w_0^*)\qquad(w\ne w_0)
+\]
+for the remaining words of that orbit. These are bases by
+independence of the distinct cyclic word classes.
+
+For each of the two commuting copies of \(\s\), use \(V_a=\Sym^a k^2\)
+with basis \(v_i=X^{a-i}Y^i\) and actions
+\(E v_i=i v_{i-1}\), \(Fv_i=(a-i)v_{i+1}\).
+For the external \(V_2\) take \(e,-h/2,-f\) in the standard
+matrix basis of \(\s\). On words the colour raising operator
+replaces each occurrence of \(y\) by \(x\) in turn and sums.
+At each joint weight find the common highest vectors by
+elimination, then generate the remaining vectors by normalized
+lowering. The program checks the change of basis and its inverse
+on every weight space. It does the same for the exterior powers
+of each resulting irreducible summand, treating repeated copies
+separately.
+
+In the word basis the differential uses twice the matrix
+commutator. This common factor does not change a rank. In
+particular on two traceless factors the formula is
+\[
+ 2[u\otimes a,v\otimes b]
+   =[u,v]\otimes(ab+ba)+\tr(uv) I_2\otimes(ab-ba).
+\]
+If one matrix factor is the identity, the result uses twice
+the associative commutator of the words. All structure constants
+are thus obtained from concatenation, reversal and the two
+small matrix actions.
+
+\subsection{Coupling the irreducibles}
+Here are explicit conventions for rebuilding the multiplicity
+matrices. For a triangle \(a,b,c\), meaning
+\(|a-b|\le c\le a+b\) with \(a+b-c\) even, put
+\(r=(a+b-c)/2\). Normalize the embedding
+\(V_c\to V_a\otimes V_b\) by its value on the highest monomial
+\[
+ (X_1Y_2-Y_1X_2)^r X_1^{a-r}X_2^{b-r}.
+\]
+The coefficient of \(v_i\otimes v_j\) in the image of \(v_q\)
+is zero unless \(i+j=q+r\), and otherwise equals
+\[
+ I_{ab}^c(q;i,j)=
+ \binom cq^{-1}\sum_{t=0}^r(-1)^t\binom rt
+       \binom{a-r}{i-t}\binom{b-r}{j-r+t}.
+\]
+Use zero for an out-of-range binomial coefficient.
+The projection inverse on this summand is the adjoint with
+respect to the orthogonal monomial basis of squared norms
+\(\binom ai^{-1}\), divided by the squared norm
+\[
+ N_{ab}^c=\sum_{t=0}^r
+              \frac{\binom rt^2}{\binom at\binom b{r-t}}
+\]
+of the embedded highest vector. For the two commuting actions
+multiply the two coefficients. These formulas follow by expanding
+the determinant power and applying normalized lowering.
+The code in \src{tensors.py} uses highest coordinates to form
+reduced bracket, exterior deletion and exterior insertion maps.
+
+Order the irreducible summands of the Lie algebra by increasing
+weight, breaking ties by the enumeration of the program.
+A basis of a chain multiplicity is specified by the exterior
+degree in each summand, an irreducible copy in that exterior
+power and the successive intermediate highest weights in a
+left-associated tensor product. The final highest weights
+for colour and external action are \((1,2)\) in weight nineteen
+and \((0,0)\) in weight twenty. The colour labels correspond
+to \((10,9)\) and \((10,10)\), respectively. To build a column apply the following operations.
+\begin{enumerate}
+\item Choose two exterior factors, delete one letter from each
+and bracket the deleted letters. For two letters of the same
+factor use two successive deletions and divide by two, since both
+orders give the same signed term.
+\item Insert the bracket into its summand. Each deletion or
+insertion contributes the sign for crossing the preceding exterior
+degrees. Equivalently the bracket of positions \(i<j\) in the
+original wedge is placed first with sign \((-1)^{i+j-1}\),
+then moved to its ordered place.
+\item At a change of parentheses compose the preceding embeddings
+with the projections for the new parentheses. For example the
+change from \((V_a V_b)_e V_c\) to \(V_a(V_b V_c)_f\) at fixed
+total weight \(d\) is obtained by contracting the two embeddings
+on the left with the two projections on the right. A flip
+on the \(c\)-summand of \(V_a V_b\) contributes
+\((-1)^{(a+b-c)/2}\). Sum all contributions to identical paths.
+\end{enumerate}
+The routine \src{local} in \src{coupled.cpp} implements these
+changes using successive three-factor transformations.
+
+The largest total highest weights needed before restriction
+are at most \(20\) for colour and \(40\) for the external action.
+All relevant tensor products split over the local ring at \(101\).
+Indeed the Clebsch--Gordan embeddings and projections above
+have unit denominators there, as follows also from
+\(N_{ab}^c=\binom{a+b-r+1}{r}/(\binom ar\binom br)\).
+All exterior projectors here use factorials smaller in degree
+than the characteristic.
+Alternatively, a modular highest basis on a word or exterior
+space lifts by the split highest-weight projector, followed by
+the same lowering operations. Invertibility after reduction
+makes the lifted columns a local basis. This explains why
+lower bounds calculated in the residue field apply to the
+characteristic-zero multiplicities.
+
+
+\subsection{Two triangular orderings}
+We explain the reduction that makes the larger differentials
+computable. It only needs row and column operations on a single
+differential at a time.
+
+For \(d_8,d_9\) use the pair \((m,q)\) consisting of the total
+weight of the factors of weights at most three and the number of
+the other factors. Order by decreasing \(m\), then decreasing \(q\).
+A bracket internal to the small factors with value of weight at
+most three preserves the pair. All other brackets move to a later
+pair. In particular a bracket between two large factors decreases
+\(q\) at fixed \(m\).
+
+For \(d_4,\ldots,d_7\), let \(w\) be the maximum factor weight,
+with a minimum value of four, and \(q\) the number of factors of
+weight \(w\). Order by increasing \(w\), then increasing \(q\).
+For a wedge supported in weights at most three this gives
+\((4,0)\). Merging two factors either preserves this pair, increases
+\(q\) at fixed \(w\), or increases \(w\).
+
+In either ordering the diagonal maps act on just the initial
+segment in the coupled basis. For the first ordering this is
+the CE differential of \(\g_{\le3}\), and for the second it is
+that of \(\g_{\le w-1}\), with the remaining factors unchanged.
+Here \(\g_{\le t}\) means the quotient killing weights above \(t\).
+Fixing the intermediate highest weights and the entire path on
+the unchanged factors gives repeated copies of one small matrix.
+The column rule of the previous subsection generates all other
+entries by allowing exactly the complementary brackets.
+
+\subsection{The Schur complement}
+In every local diagonal matrix \(X\) choose row and column lists
+\(R,C\) with \(X[R,C]\) invertible. Choose additional columns
+\(U\) among the unused ones, and additional rows \(V'\) among the
+unused rows. To keep their numbers small the program removes the
+pivot rows of the next local differential restricted to unused
+columns, and dually the pivot columns of the preceding differential
+on unused rows. Only the retained coordinates enter the tests.
+
+The union of the diagonal pivot minors is block triangular. Its
+order is the sum of the local pivot counts.
+For each selected free column put a one on that column and zeros on
+the other free columns. Process the diagonal blocks in order. If
+\(b\) is the contribution to the current rows from previous
+blocks and \(u\) the vector on the selected free columns here,
+set
+\begin{align*}
+ z&=-X[R,C]^{-1}\bigl(b_R+X[R,U]u\bigr),\\
+ y&=b_{V'}+X[V',U]u+X[V',C]z .
+\end{align*}
+Insert \(z\) on the pivot columns and propagate the resulting
+column to subsequent blocks. The stacked \(y\)'s form a submatrix
+of the Schur complement. It is enough to keep an initial segment
+of these output rows once the desired rank is attained.
+In weight nineteen the final pairs \((m,q)\) are \((15,1)\) for \(d_9\)
+and \((10,2)\) for \(d_8\). The final pairs \((w,q)\) for
+\(d_7,d_6,d_5,d_4\) are
+\((5,2),(7,1),(11,1),(15,1)\).
+In weight twenty the final pairs are \((12,2),(4,4)\)
+for \(d_9,d_8\) in the first ordering and
+\((6,1),(8,1),(9,2)\) for \(d_7,d_6,d_5\) in the second.
+The code stores \(w-1\) in the second ordering.
+Later diagonal pivots still count in full since their columns
+are zero on all earlier rows.
+
+For the three maps of lengths ten to twelve, send each row
+directly to one of \(b+128\) rows, multiplied by a nonzero
+residue, where \(b\) is the original number of columns.
+The choices are fixed by the routines in \src{replay.py} and
+\src{determinant.py}.
+Any such map can only decrease rank. No probability estimate
+enters the proof.
+
+\subsection{Why the weight-fifteen projection matters}
+One can quantify the effect of the last \(72\) maps in
+\eqref{eq:top}. For \(G=\g_{\le14}\) the same comparison with
+\(L\) gives \(\rank d_5(G)=1025547\).
+The diagonal calculation for \(d_4(G)\) has \(428038\) pivots.
+The Schur complement truncated just before the weight-fifteen
+rows has size \(13224\times26065\), and the elimination gives
+\(12970\) further pivots. This would yield only
+\[
+ h_4^{19}(\g)\le1466570-1025547-428038-12970=15 .
+\]
+Adding \(Z\) increases \(\dim C_4\) by \(792\).
+The increases in \(\rank d_5\) and in the diagonal pivot count
+are \(144\) and \(648\), respectively, accounting for all \(792\).
+The improvement comes from the remaining rows. They raise the
+Schur complement rank bound by \(12984-12970=14\), exactly
+the amount required to isolate the one surviving copy.
+
+
+\subsection{Verifying the binary calculations}
+For additional checks, \src{minors.json.gz} records ordered
+row and column sets of the three decisive minors. Their
+determinants in the recorded order are
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Schur complement&Order&Determinant modulo \(101\)\\ \midrule
+\(d_5(L)\)&13\,080&78\\
+\(d_4(\g_{\le14})\)&12\,970&53\\
+\(d_4(Q)\)&12\,984&73\\
+\bottomrule
+\end{tabular}
+\end{center}
+The determinants were recomputed on the selected submatrices by
+CPU elimination with a different panel size, correcting for the
+two pivot permutations.
+
+
+The five additional weight-twenty minors are recorded in
+\src{minors20.json.gz}. To rebuild the binary calculations run
+the following commands from \src{binary}, with Python assertions
+enabled and a C++20 compiler available.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\src{python replay.py --full}\\
+\src{python determinant.py --full}\\
+\src{python marking.py --full}
+\end{tabular}
+\end{center}
+The first command computes the small-weight tests and the
+bounds for \(L,Q\). The second treats \(L^+\). The third
+verifies the cycle, covector and pairing of~\eqref{eq:marktest}
+without using any Schur complement. Setting
+\src{CHECK19_MINORS} to \src{1} adds direct CPU checks of the
+recorded determinants. Omitting \src{--full} gives shorter checks
+that leave the large Schur complements untested.
+
+\Needspace{23\baselineskip}
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{Cohn} P. M. Cohn,
+On homomorphic images of special Jordan algebras,
+\emph{Canad. J. Math.} \textbf{6} (1954), 253--264.
+\href{https://doi.org/10.4153/CJM-1954-026-9}{doi:10.4153/CJM-1954-026-9}.
+\bibitem{DH} V. Dotsenko and I. R. Hentzel,
+On the conjecture of Kashuba and Mathieu about free Jordan algebras,
+\href{https://arxiv.org/abs/2507.00437v1}{arXiv:2507.00437v1}
+(2025).
+\bibitem{DK} V. Dotsenko and I. Kashuba,
+The three graces in the Tits--Kantor--Koecher category,
+\emph{Orbita Math.} \textbf{2} (2025), 83--101.
+\href{https://doi.org/10.2140/om.2025.2.83}{doi:10.2140/om.2025.2.83}.
+\bibitem{KM} I. Kashuba and O. Mathieu,
+On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://doi.org/10.1016/j.aim.2021.107690}{doi:10.1016/j.aim.2021.107690}.
+\href{https://arxiv.org/abs/1910.06841v1}{arXiv:1910.06841v1}.
+Numbering of propositions and lemmas refers to the preprint.
+\bibitem{Mac} I. G. Macdonald,
+Jordan algebras with three generators,
+\emph{Proc. London Math. Soc.} (3) \textbf{10} (1960), 395--408.
+\href{https://doi.org/10.1112/plms/s3-10.1.395}{doi:10.1112/plms/s3-10.1.395}.
+\bibitem{MS} M. Markl and S. Shnider,
+Coherence constraints for operads, categories and algebras,
+in \emph{Proceedings of the 20th Winter School on Geometry and Physics},
+Rend. Circ. Mat. Palermo (2) Suppl. \textbf{66} (2001), 29--57.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,294 @@
+% !TeX program = xelatex
+% Standalone. Compile with XeLaTeX until cross-references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,longtable,enumitem,fancyhdr,xcolor,needspace,etoolbox}
+\definecolor{ink}{RGB}{24,54,84}
+\usepackage[unicode,bookmarksnumbered,colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlist{leftmargin=1.7em,topsep=4pt,itemsep=2pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\SJ}{\mathsf{SJ}}
+\newcommand{\Ass}{\mathsf{Ass}}
+\newcommand{\Com}{\mathsf{Com}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\CEH}{H^{\mathrm{CE}}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\slie}{\mathfrak{sl}_2}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\toiso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\ms}{\textup{[MS]}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\fancyhead[L]{\small\itshape Splitting over a unital zeroth homology algebra}
+\hypersetup{pdftitle={Splitting over a unital zeroth homology algebra}}
+\title{\vspace{-2em}\bfseries Splitting over a unital zeroth homology algebra}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For a connective differential graded Jordan algebra, suppose that its
+zeroth homology has a unit and acts trivially on positive homology.
+We construct a product splitting over the zeroth homology algebra.
+The positive factor retains its own differential and multiplication.
+In the single-stage case this answers the rectification question of
+\S72 of \ms\ using only the unit acyclicity theorem of \S73.
+The general case uses product excision from \S108.
+\end{abstract}
+
+Throughout, \(k\) is a field of characteristic zero. We use the reduced
+Jordan operad \(P\), the nonunital category, and homological grading.
+Connectivity means zero chain groups in negative degrees. Write
+\(Q(X)=X/X^2\) and let \(\LL Q\) be its left derived functor.
+For a complex \(V\), let \(Z(V)\) denote the algebra with zero product.
+All equivalences over an ordinary algebra \(A\) are zigzags of
+quasi-isomorphisms commuting with the maps to \(A\).
+
+\section{A single positive homology group}
+
+\begin{proposition}\label{p:one}
+Let \(q\colon E\to A\) induce an isomorphism on \(H_0\), where \(A\)
+is ordinary and unital. Assume \(E\) is connective and the only possible
+positive homology is \(H_n(E)=M\) for some \(n\geq1\).
+If \(AM=0\), then
+\[
+ E\simeq A\times Z(M[n])\quad\text{over }A.
+\]
+One can prescribe the identification on \(M\).
+\end{proposition}
+
+\begin{proof}
+Use the normalized two-sided simplicial bar \(B_\bullet(I,P,E)\)
+for \(\LL Q(E)\), where \(I\) is the identity right module via the
+operadic augmentation. Filter the total complex by simplicial degree.
+Over the field, taking internal homology first gives the corresponding
+bar on \(H_*E\). Indeed tensor products have the K\"unneth property
+and finite symmetric-group coinvariants and normalization are exact.
+All differentials preserve the increasing filtration and the spectral
+sequence has finite diagonals.
+
+In internal degree zero the second page is \(H_*\LL Q(A)=0\)
+by Theorem 73.5 of \ms. The rows in internal degrees \(1,\ldots,n-1\)
+are zero. In bidegree \((0,n)\) the second page is
+\[
+ Q(H_*E)_n=M/(AM)=M .
+\]
+There is no outgoing differential. For \(r\geq2\) a possible incoming
+differential has source \((r,n-r+1)\). This includes the case \(r=n+1\)
+in the zero row, which is why all-degree unit acyclicity suffices.
+No other bidegree contributes in total degree \(n\). Thus the edge
+\(H_n(E)\to H_n\LL Q(E)\) is an isomorphism.
+
+Choose a connective semifree replacement \(p\colon T\to E\).
+The edge is induced by \(T\to Q(T)\) after this replacement, as
+follows by augmenting the bar on \(T\). Choose a chain map
+\(Q(T)\to M[n]\) realizing the inverse edge followed by the specified
+identification. Such a map exists by splitting complexes of vector
+spaces. The composite \(T\to Z(M[n])\) is multiplicative since it
+kills all products. Paired with \(qp\) it gives the desired zigzag
+\[
+ E\xleftarrow{\ \sim\ }T\xrightarrow{\ \sim\ }A\times Z(M[n]).
+\]
+\end{proof}
+
+\begin{remark}
+The strict idempotent lives on an equivalent model. For example,
+resolve \(k\) by a connective semifree nonunital algebra \(T\) starting
+with \(T_0=xk[x]\), \(x\mapsto1\), and a degree-one generator with
+differential \(x^2-x\). Complete the resolution by killing higher
+homology, without changing \(T_0\). The algebra \(T\times Z(M[n])\)
+has the homology of Proposition~\ref{p:one}, but its degree-zero
+algebra has no nonzero idempotent. This follows from the embedding
+\(xk[x]\subset k[x]\) and the fact that \(1\notin xk[x]\).
+\end{remark}
+
+\section{Lifting through positive truncations}
+\label{sec:lifting}
+Call an algebra \emph{positive} if its chain groups in degrees
+\(\leq0\) are zero. For such an algebra \(B\) let \(B_{\leq j}\) be its
+good truncation. The top chain group is \(B_j/dB_{j+1}\), and all
+higher groups are zero. The quotient is a dg algebra since the
+discarded part is an ideal.
+
+\begin{lemma}\label{l:extend}
+Let \(T_0\hookrightarrow T\) be a relative semifree extension of
+connective dg Jordan algebras with \(Q(T_0)\to Q(T)\) a
+quasi-isomorphism. Every dg algebra map \(T_0\to B\) to a positive
+algebra extends to \(T\).
+\end{lemma}
+\begin{proof}
+Here \(T_0\) denotes the source algebra, not a chain degree.
+A relative semifree extension is freely generated over its source
+as a graded algebra. Thus the map of indecomposables is injective
+and
+\[
+ C=Q(T)/Q(T_0)
+\]
+is an acyclic complex of vector spaces, hence contractible.
+
+The algebra \(B_{\leq0}\) is zero. For \(j\geq1\) the map
+\(B_{\leq j}\onto B_{\leq j-1}\) has kernel \(K_j\) supported in
+degrees \(j\) and \(j-1\), with terms \(B_j/dB_{j+1}\) and \(dB_j\),
+respectively. It annihilates all of \(B_{\leq j}\). The only product
+requiring a check is \((db)c\) with \(b\in B_j,\ c\in B_1\).
+Since \(dc=0\), this is \(d(bc)\) and vanishes in the top quotient.
+
+Suppose an extension to \(B_{\leq j-1}\) has been chosen. Lift it
+on free generators to a graded algebra map \(F\colon T\to B_{\leq j}\),
+retaining the prescribed map on \(T_0\). The defect
+\(\delta=dF-Fd\) lands in \(K_j\). It vanishes on \(T_0\), and its
+Leibniz formula and the annihilator property show that it vanishes
+on products. Thus it factors as a degree \(-1\) cycle in
+\(\operatorname{Hom}_k(C,K_j)\). This complex is contractible because
+\(C\) is contractible. Write \(\delta=dh-hd\) for a degree-zero map
+\(h\colon C\to K_j\), with the natural quotient and inclusion implicit.
+Then \(F-h\) is a chain map. It is still multiplicative since \(h\)
+vanishes on products and its image annihilates the target.
+It gives the required compatible lift. In each chain degree the
+inverse system of targets stabilizes, so the lifts define the
+desired map into \(B\) itself.
+\end{proof}
+
+\section{Splitting in all positive degrees}
+\begin{theorem}\label{th:all}
+Let \(E\) be connective and \(q\colon E\to A\) as above. Suppose
+that \(A\) acts by zero on \(H_{>0}E\). With \(B=\tau_{\geq1}E\)
+one has an equivalence over \(A\)
+\[
+ E\simeq A\times B .
+\]
+Here \(B_1=\ker(d\colon E_1\to E_0)\), \(B_j=E_j\) for \(j>1\),
+and \(B_j=0\) for \(j\leq0\). No finite upper bound on homology
+is required.
+\end{theorem}
+\begin{proof}
+The inclusion \(B\to E\) is a map of dg algebras. On homology it
+is the second inclusion \(H_*B\to A\times H_*B\) by the action
+hypothesis. The internal-homology spectral sequence of the bar,
+used in Proposition~\ref{p:one}, now gives an isomorphism on its
+second pages. Indeed on these graded algebras the second projection
+is a Quillen homology equivalence by Corollary 108.56 of \ms,
+and its section is the given inclusion. The equivalence holds in
+each internal degree since for graded algebras with zero differential
+the simplicial differential preserves that degree. Finite diagonals
+give \(\LL Q(B)\simeq\LL Q(E)\) via inclusion.
+
+Take a connective semifree replacement \(T_0\to B\). Factor the
+composite \(T_0\to E\) as a relative semifree extension \(T_0\to T\)
+followed by a trivial fibration \(p\colon T\to E\). Both source
+models are cofibrant, so \(Q(T_0)\to Q(T)\) is a quasi-isomorphism.
+Lemma~\ref{l:extend} supplies a dg algebra map \(r\colon T\to B\)
+extending the replacement. Now
+\[
+ E\xleftarrow{\ p\ }T\xrightarrow{\ (qp,r)\ } A\times B
+\]
+gives the required equivalence. In positive homology the map from
+\(T_0\) to \(T\) is an isomorphism, and \(r\) realizes the prescribed
+identification there. In degree zero \(qp\) is an isomorphism on
+homology. This argument uses relative semifree factorizations and
+requires no left properness.
+\end{proof}
+
+In particular, if the unit of \(A\) acts by zero on all positive
+homology, the action hypothesis follows automatically. In the Peirce
+decomposition the positive groups are then in the zero eigenspace and
+\(A\) is in the one eigenspace. Their product is zero. The factor
+\(B\) in Theorem~\ref{th:all} retains any products and higher
+homotopical information in positive degrees.
+
+\section{A consequence for the half-action}
+Let \(S(X)=\LL\Us(X)\), let \(U(X)=\LL\Um(X)\) in the
+source-derived sense and write \(\theta_X\colon U(X)\to S(X)\)
+for the half-action. Denote the homotopy fibre of multiplication
+\(S(X)\otimes^{\LL}_{U(X)}S(X)\to S(X)\) by \(\Delta_X\).
+Write \(\Us^{u}(A)\) for the ordinary special envelope representing
+\emph{unit-preserving} maps out of \(A\). The zero algebra is allowed.
+
+\begin{corollary}\label{cor:half}
+Under the hypotheses of Theorem~\ref{th:all}, \(\theta_E\) is a
+homological epimorphism precisely in the following cases.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \(H_{>0}E=0\).
+ \item \(H_{>0}E\) is one-dimensional in a single odd degree and
+       \(\Us^{u}(A)=0\).
+\end{enumerate}
+If \(d\) is the least positive homology degree and
+\(\Us^{u}(A)\ne0\), then
+\[
+ H_i(\Delta_E)=0\quad(i\leq d),\qquad
+ H_{d+1}(\Delta_E)\cong\Us^{u}(A)\otimes H_d(E).
+\]
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{th:all} and (108.73) in \ms. With \(D\) the
+derived unital special envelope of \(A\) the formula is
+\[
+ \Delta_E\simeq (D\otimes s\LL Q(B))\oplus\Delta_B .
+\]
+The connective unital algebra \(D\) is acyclic exactly when
+\(H_0D=\Us^u(A)\) is zero. In that case its unit is a boundary,
+so left multiplication by a primitive contracts the complex.
+If \(B\) has positive homology starting at \(d\), its bar gives
+\(H_{<d}\LL Q(B)=0\) and \(H_d\LL Q(B)\cong H_dB\).
+Indeed internal homology first leaves no inputs below \(d\),
+and two positive inputs have degree at least \(2d\).
+Theorem 18.8 of \ms\ gives \(H_i\Delta_B=0\) for \(i\leq 2d\)
+and states that \(\Delta_B\) is acyclic exactly when \(H_*B=0\)
+or \(H_*B\) is a single odd line. The assertions follow by
+K\"unneth, since \(d+1\leq2d\).
+\end{proof}
+
+\begin{thebibliography}{MS}\small
+\bibitem[MS]{source}
+\emph{Jordan Quillen Homology and Derived Representations:
+Envelopes, TAG--CE Comparisons, and Obstructions}. Research manuscript,
+9 December 2026, 931 pages. See Theorem 18.8, \S\S72--73,
+Corollaries 108.56 and 108.69, and the question on p.~908.
+\end{thebibliography}
+\end{document}

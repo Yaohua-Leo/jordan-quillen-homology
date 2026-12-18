@@ -1,0 +1,21 @@
+code|group|stem|pages|title
+A01|paper|papers/A/Jordan-Obstructions-and-Yoneda-Products-Koszul|90|Lie homology and Yoneda products for free Jordan algebras
+B01|paper|papers/B/01-Generators-and-Growth|13|Two and three generators in the Lie homology of free Jordan algebras
+B02|paper|papers/B/02-Left-Properness-and-PBW|7|Left properness and the PBW property for operadic algebras
+B03|paper|papers/B/03-Nilpotence-and-Two-Types|13|The nilpotence threshold for Jordan Quillen homology and central two-types
+B04|paper|papers/B/04-Minimal-Jordan-Operations|7|Successive generators in the minimal model of the Jordan operad
+B05|paper|papers/B/05-Units-and-Excision|12|Homological units and product excision in Jordan Quillen homology
+B06|paper|papers/B/06-Scalar-Representations|9|Derived scalar representations of the free Jordan plane
+B07|paper|papers/B/07-Ordinary-Descent|10|Ordinary descent for the Lie homology of Jordan algebras
+C01|paper|papers/C/Jordan-Derived-Traces|54|Derived traces of Jordan algebras and a counterexample in the Albert algebra
+N01|note|notes/Jordan-Quillen-Background|29|Jordan Quillen Homology and Derived Representations
+N02|note|notes/Jordan-DRep-Notes|30|Three Derived Representation Algebras for Jordan Algebras
+S01|supplement|supplements/First-Adjoint-Obstruction|20|An arity-thirteen obstruction for free Jordan algebras
+S02|supplement|supplements/Weight-Nineteen|9|The homological degree of the two-generator Jordan obstruction in weight nineteen
+S03|supplement|supplements/Jordan-Homology-Obstructions|34|Two homological obstructions for free Jordan algebras
+S04|supplement|supplements/Obstruction-Coproducts|6|Coproducts of the weight-nineteen Jordan obstruction
+S05|supplement|supplements/Linear-Letter-Test|3|A degree-thirteen test of the Kashuba–Mathieu character prediction
+S06|supplement|supplements/Negative-Spines|9|Two distinguished flags in the first Jordan obstruction
+S07|supplement|supplements/Zero-Action-Extensions|3|Splitting over a unital zeroth homology algebra
+S08|supplement|supplements/Principal-Cotangent|5|Principal Jordan relations and the first four cotangent groups
+S09|supplement|supplements/Independent-Checks|12|Independent computations for the first Jordan comparison obstruction

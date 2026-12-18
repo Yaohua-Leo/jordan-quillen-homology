@@ -1,0 +1,1124 @@
+﻿Number,Type,Page,Printed caption,Section,Subsection,Subsubsection,Incoming links
+1.1,Definition,6,,"1. Introduction, conventions, and main results",,,0
+1.2,Theorem,7,The square-zero line,"1. Introduction, conventions, and main results",,,1
+2.1,Theorem,15,,2. The model structure on DG Jordan algebras,,,6
+2.2,Lemma,15,,2. The model structure on DG Jordan algebras,,,2
+2.3,Proposition,16,,2. The model structure on DG Jordan algebras,,,5
+2.4,Remark,16,,2. The model structure on DG Jordan algebras,,,0
+3.1,Definition,16,,3. Representations into a fixed Jordan algebra,,,0
+3.2,Proposition,17,,3. Representations into a fixed Jordan algebra,,,3
+3.3,Theorem,17,,3. Representations into a fixed Jordan algebra,,,5
+3.4,Proposition,18,,3. Representations into a fixed Jordan algebra,,,0
+3.5,Proposition,18,,3. Representations into a fixed Jordan algebra,,,3
+3.6,Example,18,,3. Representations into a fixed Jordan algebra,,,0
+4.1,Proposition,19,,4. Matrix targets and the special associative envelope,,,0
+4.2,Theorem,19,,4. Matrix targets and the special associative envelope,,,2
+5.1,Definition,20,Jordan module,5. Jordan modules and the module envelope,,,0
+5.2,Proposition,20,,5. Jordan modules and the module envelope,,,8
+5.3,Proposition,21,Beck modules,5. Jordan modules and the module envelope,,,2
+5.4,Example,21,Neither notion implies the other,5. Jordan modules and the module envelope,,,1
+5.5,Proposition,22,,5. Jordan modules and the module envelope,5.1. The ordinary associative envelope for modules,,1
+5.6,Lemma,22,Scalar extension,5. Jordan modules and the module envelope,5.1. The ordinary associative envelope for modules,,1
+5.7,Lemma,23,Degree-zero homology of the envelope,5. Jordan modules and the module envelope,5.2. The DG operadic definition,,5
+6.1,Proposition,24,Invariance of the derived module envelope,6. Derived Jordan module representations,,,4
+6.2,Definition,24,,6. Derived Jordan module representations,,,0
+6.3,Theorem,24,,6. Derived Jordan module representations,,,1
+6.4,Remark,25,Strictly unital Jordan algebras,6. Derived Jordan module representations,6.1. Comparison with deriving only the ordinary envelope,,1
+7.1,Lemma,26,,7. The square-zero line: explicit low-degree homology,7.1. A calculation for a fixed target: the square-zero line,,17
+7.2,Lemma,27,,7. The square-zero line: explicit low-degree homology,7.1. A calculation for a fixed target: the square-zero line,,3
+7.3,Theorem,27,,7. The square-zero line: explicit low-degree homology,7.1. A calculation for a fixed target: the square-zero line,,2
+7.4,Theorem,29,,7. The square-zero line: explicit low-degree homology,7.2. One-dimensional modules: the first positive homology,,4
+7.5,Proposition,30,,7. The square-zero line: explicit low-degree homology,7.3. Module second homology in internal weight five,,5
+7.6,Corollary,32,Failure of the ordinary-envelope comparison,7. The square-zero line: explicit low-degree homology,7.3. Module second homology in internal weight five,,4
+8.1,Theorem,34,,8. The cubic truncation: a nonzero ordinary comparison class,,,3
+8.2,Lemma,34,,8. The cubic truncation: a nonzero ordinary comparison class,8.1. The ordinary envelope and the first Jordan cells,,2
+8.3,Lemma,35,,8. The cubic truncation: a nonzero ordinary comparison class,8.1. The ordinary envelope and the first Jordan cells,,1
+8.4,Lemma,35,,8. The cubic truncation: a nonzero ordinary comparison class,8.2. A finite associative model and its comparison map,,3
+9.1,Theorem,39,,9. Truncated polynomial sources and the first comparison obstruction,,,8
+9.2,Proposition,39,,9. Truncated polynomial sources and the first comparison obstruction,9.1. The ordinary envelope and a commutation-relation resolution,,5
+9.3,Lemma,39,,9. Truncated polynomial sources and the first comparison obstruction,9.1. The ordinary envelope and a commutation-relation resolution,,4
+9.4,Lemma,40,,9. Truncated polynomial sources and the first comparison obstruction,9.2. The first envelope class and its scalar image,,1
+9.5,Lemma,41,,9. Truncated polynomial sources and the first comparison obstruction,9.2. The first envelope class and its scalar image,,6
+9.6,Lemma,42,,9. Truncated polynomial sources and the first comparison obstruction,9.3. The ordinary first homology in all weights,,3
+9.7,Theorem,43,,9. Truncated polynomial sources and the first comparison obstruction,9.3. The ordinary first homology in all weights,,4
+9.8,Theorem,44,,9. Truncated polynomial sources and the first comparison obstruction,9.4. Scalar first homology of the truncated family,,11
+9.9,Theorem,47,,9. Truncated polynomial sources and the first comparison obstruction,9.5. The scalar comparison at pairs of roots,,2
+9.10,Corollary,48,,9. Truncated polynomial sources and the first comparison obstruction,9.5. The scalar comparison at pairs of roots,,1
+9.11,Theorem,49,,9. Truncated polynomial sources and the first comparison obstruction,9.6. Retained first homology for principal monogenic sources,,11
+9.12,Proposition,51,,9. Truncated polynomial sources and the first comparison obstruction,9.6. Retained first homology for principal monogenic sources,,1
+9.13,Theorem,52,,9. Truncated polynomial sources and the first comparison obstruction,9.7. Second homology of the principal half-action,,3
+9.14,Theorem,53,,9. Truncated polynomial sources and the first comparison obstruction,9.7. Second homology of the principal half-action,,1
+9.15,Theorem,55,,9. Truncated polynomial sources and the first comparison obstruction,9.8. Third homology of the principal half-action,,1
+10.1,Theorem,59,,10. The quartic truncation: the complete first comparison,,,3
+10.2,Lemma,60,,10. The quartic truncation: the complete first comparison,10.1. The source cells and the model through weight six,,0
+10.3,Lemma,60,,10. The quartic truncation: the complete first comparison,10.1. The source cells and the model through weight six,,1
+10.4,Lemma,62,,10. The quartic truncation: the complete first comparison,10.2. A further relation and the support of first homology,,1
+11.1,Proposition,63,Linearization at zero,"11. Indecomposables, zero-product targets, and finite comparison models",11.1. Indecomposables and the cotangent fiber at zero,,10
+11.2,Theorem,64,,"11. Indecomposables, zero-product targets, and finite comparison models",11.2. The entire coordinate algebra for a zero-product target,,8
+11.3,Lemma,65,,"11. Indecomposables, zero-product targets, and finite comparison models",11.4. The decomposable connecting map in weight five,,0
+13.1,Proposition,68,Linearization with coefficients,13. Cotangent fibers at arbitrary representations,"13.1. Coefficients, differentials, and linearization",,1
+13.2,Theorem,69,The arbitrary-point cotangent fiber,13. Cotangent fibers at arbitrary representations,"13.1. Coefficients, differentials, and linearization",,2
+13.3,Corollary,70,Tangent complex,13. Cotangent fibers at arbitrary representations,"13.1. Coefficients, differentials, and linearization",,0
+13.4,Lemma,70,Uniform source and completion,13. Cotangent fibers at arbitrary representations,13.2. A two-cell construction for all monogenic truncations,,3
+13.5,Theorem,71,Complete first cotangent homology,13. Cotangent fibers at arbitrary representations,13.2. A two-cell construction for all monogenic truncations,,1
+13.6,Corollary,71,Absolute homology and zero-product targets,13. Cotangent fibers at arbitrary representations,13.2. A two-cell construction for all monogenic truncations,,2
+13.7,Theorem,72,The three complete square-zero degrees,13. Cotangent fibers at arbitrary representations,13.3. Complete second cotangent homology for the square-zero line,,1
+13.8,Lemma,73,Ranks on a pair of blocks,13. Cotangent fibers at arbitrary representations,13.4. Matrix targets and block-rank formulas,,2
+13.9,Theorem,74,All nilpotent matrix types,13. Cotangent fibers at arbitrary representations,13.4. Matrix targets and block-rank formulas,,0
+13.10,Corollary,74,Square-zero matrices,13. Cotangent fibers at arbitrary representations,13.4. Matrix targets and block-rank formulas,,0
+13.11,Proposition,75,The associative first cotangent group,13. Cotangent fibers at arbitrary representations,13.5. Comparison with the ordinary special envelope,,0
+13.12,Theorem,75,The special-envelope cotangent comparison,13. Cotangent fibers at arbitrary representations,13.5. Comparison with the ordinary special envelope,,1
+13.13,Corollary,76,The derived special envelope is essential,13. Cotangent fibers at arbitrary representations,13.5. Comparison with the ordinary special envelope,,0
+14.1,Theorem,77,Unit-action decomposition,14. The unit and the two associative envelopes,,,4
+14.2,Proposition,77,The ordinary zero point,14. The unit and the two associative envelopes,,,1
+15.1,Proposition,78,The derived half-action arrow,15. Derived half-action and finite detection,,,1
+15.2,Theorem,79,Relative cotangent formula,15. Derived half-action and finite detection,,,3
+15.3,Lemma,79,Lowest-degree detection,15. Derived half-action and finite detection,,,3
+15.4,Theorem,80,A regular and dual regular detector,15. Derived half-action and finite detection,,,1
+16.1,Theorem,80,Derived ideal multiplication,16. The ideal defect and the retained ordinary factor,,,1
+16.2,Theorem,81,Retained-factor triangle,16. The ideal defect and the retained ordinary factor,16.1. Comparison after retaining a central factor,,1
+16.3,Proposition,82,A homology-factor criterion,16. The ideal defect and the retained ordinary factor,16.1. Comparison after retaining a central factor,,1
+17.1,Theorem,83,Universal conormal identity,17. The conormal and primitive comparisons,,,4
+17.2,Corollary,83,The first zero-point obstruction,17. The conormal and primitive comparisons,,,2
+17.3,Theorem,84,Primitive triangle and quadratic boundary,17. The conormal and primitive comparisons,17.1. Derived augmentation indecomposables,,4
+17.4,Proposition,85,The unital zero corner,17. The conormal and primitive comparisons,17.1. Derived augmentation indecomposables,,1
+18.1,Lemma,86,Invariant second homology,18. Unital primitive vanishing and the one-label coaction,,,10
+18.2,Lemma,86,A marked-path envelope model,18. Unital primitive vanishing and the one-label coaction,18.1. The full marked-bar comparison,,3
+18.3,Theorem,87,One marked input,18. Unital primitive vanishing and the one-label coaction,18.1. The full marked-bar comparison,,2
+18.4,Theorem,88,One-label coaction,18. Unital primitive vanishing and the one-label coaction,18.1. The full marked-bar comparison,,1
+18.5,Theorem,89,Reduced primitive comparison,18. Unital primitive vanishing and the one-label coaction,18.1. The full marked-bar comparison,,2
+18.6,Theorem,90,Kashuba–Mathieu invariant vanishing,18. Unital primitive vanishing and the one-label coaction,18.2. The remaining primitive degree,,19
+18.7,Theorem,90,The primitive second-homology cokernel,18. Unital primitive vanishing and the one-label coaction,18.2. The remaining primitive degree,,1
+18.8,Theorem,91,,18. Unital primitive vanishing and the one-label coaction,18.3. The first higher half-action defect on a positive-degree source,,3
+18.9,Corollary,92,,18. Unital primitive vanishing and the one-label coaction,18.3. The first higher half-action defect on a positive-degree source,,0
+18.10,Corollary,93,,18. Unital primitive vanishing and the one-label coaction,18.3. The first higher half-action defect on a positive-degree source,,2
+19.1,Proposition,94,,"19. TAG chains, derived indecomposables, and descent",19.1. The signed dg construction and its abelianization,,0
+19.2,Proposition,95,TAG–Tits adjunction,"19. TAG chains, derived indecomposables, and descent",19.1. The signed dg construction and its abelianization,,6
+19.3,Lemma,95,,"19. TAG chains, derived indecomposables, and descent",19.1. The signed dg construction and its abelianization,,10
+19.4,Proposition,95,Internal-degree filtration,"19. TAG chains, derived indecomposables, and descent",19.2. The chain projection and the resolved comparison,,2
+19.5,Lemma,96,Free adjoint second homology,"19. TAG chains, derived indecomposables, and descent",19.2. The chain projection and the resolved comparison,,9
+19.6,Theorem,96,Resolved low-degree comparison,"19. TAG chains, derived indecomposables, and descent",19.2. The chain projection and the resolved comparison,,15
+19.7,Definition,97,,"19. TAG chains, derived indecomposables, and descent",19.2. The chain projection and the resolved comparison,,0
+19.8,Theorem,97,,"19. TAG chains, derived indecomposables, and descent",19.2. The chain projection and the resolved comparison,,4
+19.9,Proposition,98,The cyclic cone,"19. TAG chains, derived indecomposables, and descent","19.3. Cyclic relations, symmetric syzygies, and scalar duality",,1
+19.10,Proposition,98,Symmetric syzygies,"19. TAG chains, derived indecomposables, and descent","19.3. Cyclic relations, symmetric syzygies, and scalar duality",,2
+19.11,Proposition,99,,"19. TAG chains, derived indecomposables, and descent","19.3. Cyclic relations, symmetric syzygies, and scalar duality",,0
+19.12,Lemma,99,,"19. TAG chains, derived indecomposables, and descent",19.4. Descent to an ordinary target,,8
+19.13,Lemma,100,,"19. TAG chains, derived indecomposables, and descent",19.4. Descent to an ordinary target,,5
+19.14,Theorem,100,Ordinary-target descent,"19. TAG chains, derived indecomposables, and descent",19.4. Descent to an ordinary target,,4
+19.15,Corollary,101,,"19. TAG chains, derived indecomposables, and descent",19.4. Descent to an ordinary target,,2
+19.16,Proposition,102,Central extensions,"19. TAG chains, derived indecomposables, and descent",19.4. Descent to an ordinary target,,0
+19.17,Lemma,102,Cartan–Casimir contraction,"19. TAG chains, derived indecomposables, and descent","19.5. Inner actions, the Casimir homotopy, and units",,3
+19.18,Theorem,103,Unit contraction,"19. TAG chains, derived indecomposables, and descent","19.5. Inner actions, the Casimir homotopy, and units",,10
+19.19,Corollary,103,,"19. TAG chains, derived indecomposables, and descent","19.5. Inner actions, the Casimir homotopy, and units",,4
+19.20,Corollary,103,,"19. TAG chains, derived indecomposables, and descent","19.5. Inner actions, the Casimir homotopy, and units",,0
+20.1,Lemma,104,Descent of homogeneous derivations,20. Homotopy invariance and structural descent obstructions,20.1. Derivations on the cyclic quotient,,7
+20.2,Theorem,104,Unconditional cofibrant homotopy invariance,20. Homotopy invariance and structural descent obstructions,20.1. Derivations on the cyclic quotient,,15
+20.3,Corollary,105,The derived comparison and its intrinsic defect,20. Homotopy invariance and structural descent obstructions,20.1. Derivations on the cyclic quotient,,3
+20.4,Proposition,106,A presentation formula for the first relation defect,20. Homotopy invariance and structural descent obstructions,20.2. A universal failure of ordinary descent,,4
+20.5,Theorem,106,Zero-product sources and retracts,20. Homotopy invariance and structural descent obstructions,20.2. A universal failure of ordinary descent,,11
+20.6,Remark,106,Uniform cycle representatives,20. Homotopy invariance and structural descent obstructions,20.2. A universal failure of ordinary descent,,2
+20.7,Corollary,107,Square-zero indecomposable directions,20. Homotopy invariance and structural descent obstructions,20.2. A universal failure of ordinary descent,,0
+20.8,Remark,107,,20. Homotopy invariance and structural descent obstructions,20.2. A universal failure of ordinary descent,,0
+20.9,Theorem,107,Homological units,20. Homotopy invariance and structural descent obstructions,20.3. Units in homology suffice for the CE contraction,,7
+21.1,Lemma,108,The restricted free functor,21. A model structure for restricted Lie types and the derived adjunction,,,1
+21.2,Remark,109,,21. A model structure for restricted Lie types and the derived adjunction,,,0
+21.3,Theorem,109,Restricted Lie model structures,21. A model structure for restricted Lie types and the derived adjunction,,,3
+21.4,Theorem,109,The derived TAG embedding,21. A model structure for restricted Lie types and the derived adjunction,,,1
+21.5,Corollary,110,Ordinary descent as a derived counit,21. A model structure for restricted Lie types and the derived adjunction,,,1
+21.6,Proposition,110,Restricted indecomposables,21. A model structure for restricted Lie types and the derived adjunction,,,0
+22.1,Proposition,111,Ambient reflection is Quillen,22. Ambient Lie reflection and its first higher homology,22.1. The ambient category and its reflection,,1
+22.2,Proposition,112,Derived indecomposables after reflection,22. Ambient Lie reflection and its first higher homology,22.1. The ambient category and its reflection,,1
+22.3,Theorem,112,Reflection has no first higher homology,22. Ambient Lie reflection and its first higher homology,22.2. Unconditional first exactness,,1
+22.4,Lemma,113,The first positive layer over a free base,22. Ambient Lie reflection and its first higher homology,22.3. A relative Hurewicz lemma,,2
+22.5,Theorem,113,Free third homology detects second derived reflection,22. Ambient Lie reflection and its first higher homology,22.3. A relative Hurewicz lemma,,1
+22.6,Corollary,114,Reflection and ambient CE have the same first defect,22. Ambient Lie reflection and its first higher homology,22.4. The first nonzero degree,,1
+22.7,Corollary,114,Failure of the derived ambient inclusion,22. Ambient Lie reflection and its first higher homology,22.4. The first nonzero degree,,1
+23.1,Theorem,115,Third-degree zero-product descent,23. The actual third-degree descent kernel for zero products,,,14
+23.2,Lemma,115,,23. The actual third-degree descent kernel for zero products,23.1. Two universal contraction identities,,2
+23.3,Corollary,117,Second Quillen homology of zero products,23. The actual third-degree descent kernel for zero products,23.2. The homology and the connecting map,,1
+24.1,Theorem,118,The leading first relation defect,24. Initial relations and descent for free augmentation truncations,24.1. The first relation weight,,3
+24.2,Lemma,119,Power pairs vanish in the cyclic quotient,24. Initial relations and descent for free augmentation truncations,24.2. A natural power class for every truncation,,4
+24.3,Theorem,119,All free augmentation truncations fail descent,24. Initial relations and descent for free augmentation truncations,24.2. A natural power class for every truncation,,2
+25.1,Proposition,120,The marked module,25. Free marked modules and adjoint relations,25.1. The marked free module and its two presentations,,3
+26.1,Lemma,123,,26. Universal PBW symbols and the cubic obstruction,26.1. The first relations and actual exclusion through length two,,2
+26.2,Lemma,125,Cubic coefficient calculation,26. Universal PBW symbols and the cubic obstruction,26.3. The cubic quotient and its first bracket obstruction,,1
+26.3,Proposition,126,Five inputs,26. Universal PBW symbols and the cubic obstruction,26.3. The cubic quotient and its first bracket obstruction,,1
+27.1,Proposition,128,The first cubic obstruction,27. Cyclic relations and complete cubic lifting,27.1. The full cyclic first obstruction,,1
+27.2,Proposition,128,The first cyclic kernel in a free algebra,27. Cyclic relations and complete cubic lifting,27.1. The full cyclic first obstruction,,1
+27.3,Theorem,129,Complete cubic lifting,27. Cyclic relations and complete cubic lifting,27.3. The cubic tower and uniqueness for a fixed symbol,,2
+28.1,Lemma,130,Natural symmetric families,28. Current support and the six-input exclusion,28.1. What the marked current modules eliminate,,1
+28.2,Proposition,131,Cubic elimination in marked weight six,28. Current support and the six-input exclusion,28.1. What the marked current modules eliminate,,2
+28.3,Proposition,131,Support from two marks,28. Current support and the six-input exclusion,28.1. What the marked current modules eliminate,,1
+28.4,Lemma,132,Quartic coefficient calculation,28. Current support and the six-input exclusion,28.2. The universal quartic upper bound,,2
+28.5,Lemma,133,Rank of the double-pair map,28. Current support and the six-input exclusion,28.3. The double-pair obstruction,,1
+28.6,Theorem,134,Six-input vanishing,28. Current support and the six-input exclusion,28.3. The double-pair obstruction,,7
+28.7,Corollary,135,Positive weights,28. Current support and the six-input exclusion,28.4. A strict positive-weight comparison range,,2
+29.1,Proposition,136,The full first quartic obstruction,29. General quartic lifting and the filtered coinvariant quotient,29.1. All coefficient sectors and the first two obstructions,,0
+29.2,Theorem,138,Complete quartic lifting,29. General quartic lifting and the filtered coinvariant quotient,29.3. The four complete obstructions and their exact ambiguities,,0
+29.3,Definition,139,Quartic saturation,29. General quartic lifting and the filtered coinvariant quotient,29.4. The full saturation and the new filtered contribution,,0
+29.4,Theorem,139,The filtered coinvariant sequence,29. General quartic lifting and the filtered coinvariant quotient,29.4. The full saturation and the new filtered contribution,,0
+30.1,Lemma,140,,30. The first comparison defect as a right-operadic module,30.1. The right module of free third homology,,3
+30.2,Theorem,140,The first intrinsic comparison obstruction,30. The first comparison defect as a right-operadic module,30.1. The right module of free third homology,,17
+30.3,Remark,141,,30. The first comparison defect as a right-operadic module,30.1. The right module of free third homology,,0
+30.4,Proposition,141,An all-arity detection criterion,30. The first comparison defect as a right-operadic module,30.2. Right-module indecomposables and detection on zero products,,8
+30.5,Corollary,142,A conditional generation principle,30. The first comparison defect as a right-operadic module,30.2. Right-module indecomposables and detection on zero products,,0
+31.1,Lemma,142,A least-arity obstruction to splitting,31. The free CE complex is not a projective right-module resolution,,,3
+31.2,Proposition,142,Nonprojectivity of the second CE term,31. The free CE complex is not a projective right-module resolution,,,0
+31.3,Theorem,143,Nonprojectivity in every higher CE degree,31. The free CE complex is not a projective right-module resolution,,,1
+31.4,Corollary,143,What projectivity of free third homology would imply,31. The free CE complex is not a projective right-module resolution,,,3
+32.1,Lemma,144,Actual CE chains by relative composition,32. A right-module bar model and its comparison transgression,,,3
+32.2,Proposition,144,The genuine derived relative composition,32. A right-module bar model and its comparison transgression,,,33
+32.3,Theorem,145,The comparison hyperhomology spectral sequence,32. A right-module bar model and its comparison transgression,,,9
+32.4,Corollary,146,The kernel spectral sequence and homological units,32. A right-module bar model and its comparison transgression,,,9
+33.1,Lemma,147,Root relations,33. A Jordan-operation presentation of the free third-homology obstruction,33.1. Two presentations on free algebras,,11
+33.2,Proposition,147,Positive TAG homology over an ordinary source,33. A Jordan-operation presentation of the free third-homology obstruction,33.2. The length-two contribution on a zero-product source,,10
+33.3,Lemma,148,Image of the degree-four comparison,33. A Jordan-operation presentation of the free third-homology obstruction,33.2. The length-two contribution on a zero-product source,,3
+33.4,Theorem,149,Ordinary Jordan syzygies for free adjoint third homology,33. A Jordan-operation presentation of the free third-homology obstruction,33.3. The generators of the third-homology functor,,3
+33.5,Proposition,150,The quintic generator space,33. A Jordan-operation presentation of the free third-homology obstruction,33.4. A single family of quintic identities,,4
+33.6,Lemma,150,The exceptional quintic comparison image,33. A Jordan-operation presentation of the free third-homology obstruction,33.4. A single family of quintic identities,,4
+33.7,Corollary,152,All-arity obstruction from one quintic family,33. A Jordan-operation presentation of the free third-homology obstruction,33.4. A single family of quintic identities,,6
+34.1,Lemma,152,Words with at most one distinguished input,34. Alternating inputs in free adjoint third homology,34.1. A projected root relation on an odd line,,10
+34.2,Theorem,153,Injectivity on the alternating sectors,34. Alternating inputs in free adjoint third homology,34.1. A projected root relation on an odd line,,3
+34.3,Corollary,153,Two-mark Jordan words,34. Alternating inputs in free adjoint third homology,34.1. A projected root relation on an odd line,,5
+34.4,Lemma,154,Propagation through right substitution,34. Alternating inputs in free adjoint third homology,34.1. A projected root relation on an odd line,,4
+34.5,Corollary,154,First-column support for the actual free third homology,34. Alternating inputs in free adjoint third homology,34.1. A projected root relation on an odd line,,2
+34.6,Proposition,154,Sharpness before the quintic quotient,34. Alternating inputs in free adjoint third homology,34.1. A projected root relation on an odd line,,2
+34.7,Theorem,155,One odd base and one odd mark,34. Alternating inputs in free adjoint third homology,34.2. Full external homology on the sign and its adjacent hook,,17
+34.8,Corollary,156,,34. Alternating inputs in free adjoint third homology,34.3. The resolved comparison on alternating multilinear inputs,,7
+35.1,Lemma,157,Branch decomposition,35. Quintic generation with three distinguished inputs,35.1. The two branches at the root,,3
+35.2,Lemma,158,An exact cyclic-kernel substitution,35. Quintic generation with three distinguished inputs,35.2. Elimination in the projected relation,,3
+35.3,Theorem,158,Three-label quintic generation,35. Quintic generation with three distinguished inputs,35.2. Elimination in the projected relation,,5
+35.4,Corollary,159,The surviving tensors before the quintic quotient,35. Quintic generation with three distinguished inputs,35.2. Elimination in the projected relation,,1
+35.5,Corollary,159,Simultaneous row and column bounds,35. Quintic generation with three distinguished inputs,35.2. Elimination in the projected relation,,1
+36.1,Theorem,160,Homotopy for the inner action,36. An inner-derivation homotopy for the quintic obstruction,36.1. The three-term complex and its homotopy,,4
+36.2,Theorem,161,First-power hyperplane annihilation,36. An inner-derivation homotopy for the quintic obstruction,36.2. A linear annihilator for an arbitrary number of marks,,5
+36.3,Proposition,162,Factorization and the ordinary kernel,36. An inner-derivation homotopy for the quintic obstruction,36.3. The projected root map on the hyperplane,,3
+36.4,Lemma,162,Description of the pure-root term,36. An inner-derivation homotopy for the quintic obstruction,36.3. The projected root map on the hyperplane,,3
+36.5,Corollary,162,Specialization can create projected kernel classes,36. An inner-derivation homotopy for the quintic obstruction,36.3. The projected root map on the hyperplane,,2
+37.1,Lemma,163,Descent along a split polynomial coordinate,37. Derived fibers on the odd-base parameter hyperplane,37.1. A square-zero homotopy and its normal factor,,2
+37.2,Theorem,164,Odd marked chains over the hyperplane,37. Derived fibers on the odd-base parameter hyperplane,37.1. A square-zero homotopy and its normal factor,,9
+37.3,Corollary,164,A third-homology test with one fewer parameter,37. Derived fibers on the odd-base parameter hyperplane,37.1. A square-zero homotopy and its normal factor,,1
+37.4,Proposition,164,,37. Derived fibers on the odd-base parameter hyperplane,37.2. Odd substitutions on the remaining parameters,,6
+38.1,Theorem,165,An exact sequence for the actual obstruction,38. The ordinary root kernel on the parameter hyperplane,38.1. The pure-root correction,,0
+38.2,Proposition,166,The extra summand in ordinary specialization,38. The ordinary root kernel on the parameter hyperplane,38.1. The pure-root correction,,3
+38.3,Lemma,166,Regularity of the split branches,38. The ordinary root kernel on the parameter hyperplane,38.2. Where the corrections vanish,,2
+38.4,Corollary,167,Generic rank and the exceptional Jordan term,38. The ordinary root kernel on the parameter hyperplane,38.2. Where the corrections vanish,,1
+39.1,Lemma,167,,39. The adjoint third-homology sequence at nonzero proper block sums,39.1. Removing higher coefficient homology on proper partitions,,5
+39.2,Theorem,168,The two remaining maps for third homology,39. The adjoint third-homology sequence at nonzero proper block sums,39.1. Removing higher coefficient homology on proper partitions,,4
+39.3,Proposition,169,Three terms for the adjoint coefficient,39. The adjoint third-homology sequence at nonzero proper block sums,39.2. The adjoint part of the omitted column,,13
+39.4,Corollary,169,,39. The adjoint third-homology sequence at nonzero proper block sums,39.2. The adjoint part of the omitted column,,0
+39.5,Example,170,Ordinary fiber of two nonzero blocks,39. The adjoint third-homology sequence at nonzero proper block sums,39.2. The adjoint part of the omitted column,,4
+40.1,Theorem,171,Detection including simple collisions,40. Two-generator detection on the hyperplane,40.1. Support at distinct points and at nonzero double points,,5
+40.2,Corollary,171,Joint detection in the absence of triple collisions,40. Two-generator detection on the hyperplane,40.1. Support at distinct points and at nonzero double points,,1
+40.3,Proposition,172,Multiplicity and generic rank,40. Two-generator detection on the hyperplane,40.2. Growth at fixed mark count,,3
+40.4,Corollary,172,Detection by hook multiplicities,40. Two-generator detection on the hyperplane,40.2. Growth at fixed mark count,,0
+40.5,Example,174,Both tests can miss a triple collision,40. Two-generator detection on the hyperplane,40.3. Limits of the formal vanishing argument,,0
+40.6,Proposition,174,An inner-invariant module with full hyperplane support,40. Two-generator detection on the hyperplane,40.3. Limits of the formal vanishing argument,,1
+41.1,Theorem,176,Detection on collision strata,41. Detection by repeated mark colours on collision strata,,,3
+41.2,Lemma,176,Young characters and hooks,41. Detection by repeated mark colours on collision strata,,,2
+41.3,Corollary,177,A vanishing test for every mark count,41. Detection by repeated mark colours on collision strata,,,0
+41.4,Example,177,Sharpness at the origin for equivariant Clifford modules,41. Detection by repeated mark colours on collision strata,,,0
+42.1,Theorem,178,Generic rank identity,42. The generic Euler characteristic on the odd parameter hyperplane,,,3
+42.2,Lemma,178,,42. The generic Euler characteristic on the odd parameter hyperplane,42.1. The diagonal action on a proper partition,,1
+42.3,Lemma,179,,42. The generic Euler characteristic on the odd parameter hyperplane,42.2. The single marked factor,,4
+42.4,Corollary,180,,42. The generic Euler characteristic on the odd parameter hyperplane,42.3. A rank criterion and its four-mark form,,1
+43.1,Theorem,181,,43. External types in the kernel of the top marked boundary,,,6
+43.2,Lemma,182,,43. External types in the kernel of the top marked boundary,43.1. Removing a regular singleton,,3
+43.3,Lemma,182,,43. External types in the kernel of the top marked boundary,43.2. Left and right spin actions,,3
+43.4,Lemma,183,,43. External types in the kernel of the top marked boundary,43.3. The kernel for one pair,,7
+43.5,Corollary,185,,43. External types in the kernel of the top marked boundary,43.4. The common constraints from all pairs,,4
+44.1,Lemma,185,Generator quotient,44. Odd substitution generators and the free four-mark Jordan layer,44.1. A generator quotient for any number of marks,,11
+44.2,Lemma,186,Four-mark generators,44. Odd substitution generators and the free four-mark Jordan layer,44.2. The four-mark upper bound from the Jordan identity,,6
+44.3,Theorem,187,The free four-mark word module,44. Odd substitution generators and the free four-mark Jordan layer,44.2. The four-mark upper bound from the Jordan identity,,10
+45.1,Theorem,188,Lifting a skew word basis,45. Detecting odd substitutions in associative words,45.1. A basis of the associative word space over the substitution algebra,,1
+45.2,Theorem,189,Two-sided detection,45. Detecting odd substitutions in associative words,45.1. A basis of the associative word space over the substitution algebra,,1
+45.3,Lemma,189,,45. Detecting odd substitutions in associative words,45.2. Four-mark skew evaluation,,1
+45.4,Corollary,190,Four-mark special identities,45. Detecting odd substitutions in associative words,45.2. Four-mark skew evaluation,,2
+46.1,Theorem,191,Homogeneous bases of the marked layers,46. The cyclic layer through four marks,,,15
+46.2,Lemma,191,,46. The cyclic layer through four marks,46.1. Generators of the cyclic quotient,,2
+46.3,Lemma,191,,46. The cyclic layer through four marks,46.1. Generators of the cyclic quotient,,1
+46.4,Lemma,193,,46. The cyclic layer through four marks,46.2. Positive one-block coefficient homology,,2
+46.5,Proposition,193,,46. The cyclic layer through four marks,46.2. Positive one-block coefficient homology,,3
+47.1,Theorem,194,Vanishing in all lengths on four marked inputs,47. Four-mark CE exactness before specialization,,,9
+47.2,Lemma,194,,47. Four-mark CE exactness before specialization,47.1. A module criterion and its coefficient homology,,14
+47.3,Lemma,194,,47. Four-mark CE exactness before specialization,47.2. The top filtration and its ordinary parameters,,2
+47.4,Corollary,196,Scalar change of the complete marked chains,47. Four-mark CE exactness before specialization,47.3. The graded Euler calculation,,0
+47.5,Corollary,196,,47. Four-mark CE exactness before specialization,47.4. Consequences for the resolved comparison,,32
+47.6,Corollary,197,Strict weight range in all homological degrees,47. Four-mark CE exactness before specialization,47.4. Consequences for the resolved comparison,,3
+47.7,Corollary,197,Quintic generation on the same sectors,47. Four-mark CE exactness before specialization,47.4. Consequences for the resolved comparison,,2
+47.8,Proposition,197,Excess degree in the partition comparison,47. Four-mark CE exactness before specialization,47.4. Consequences for the resolved comparison,,5
+47.9,Corollary,198,Global top-length vanishing for every mark count,47. Four-mark CE exactness before specialization,47.4. Consequences for the resolved comparison,,6
+48.1,Theorem,199,Third homology by cutting cyclic words,48. A cyclic-word presentation of third homology in every arity,,,2
+48.2,Corollary,200,A cyclic-word exactness test for free TAG,48. A cyclic-word presentation of third homology in every arity,48.1. A map from products of Lie words and relators,,2
+48.3,Proposition,201,,48. A cyclic-word presentation of third homology in every arity,48.2. Finite relator spaces in each finite generator rank,,18
+48.4,Corollary,201,Removing the linear coefficient,48. A cyclic-word presentation of third homology in every arity,48.2. Finite relator spaces in each finite generator rank,,0
+49.1,Theorem,202,Rooting at a free generator,49. Minimal TAG relators with a distinguished input,,,14
+49.2,Corollary,203,Stable radical,49. Minimal TAG relators with a distinguished input,,,1
+49.3,Theorem,203,The maximal-height constituent,49. Minimal TAG relators with a distinguished input,49.1. The multilinear relators and their largest first column,,4
+49.4,Proposition,204,,49. Minimal TAG relators with a distinguished input,49.2. A bound for one repeated ordinary input,,0
+50.1,Theorem,205,Two vertices and one relation,50. The coefficient category over the odd base,,,1
+50.2,Proposition,205,Relative projective dimension,50. The coefficient category over the odd base,,,0
+50.3,Theorem,206,Four possible blocks,50. The coefficient category over the odd base,50.1. A normal form when the central parameter acts injectively,,0
+51.1,Proposition,207,Presentation of the root bracket,51. Third homology from the proper marked partitions,51.1. The bracket into the full mark set,,2
+51.2,Lemma,208,,51. Third homology from the proper marked partitions,51.2. Resolutions at the pure odd base,,2
+51.3,Lemma,209,,51. Third homology from the proper marked partitions,51.2. Resolutions at the pure odd base,,1
+51.4,Proposition,209,,51. Third homology from the proper marked partitions,51.3. The two connecting maps,,4
+51.5,Theorem,210,All mark counts,51. Third homology from the proper marked partitions,51.4. The proper complexes for the original family,,6
+51.6,Corollary,211,Exactness before coinvariants,51. Third homology from the proper marked partitions,51.4. The proper complexes for the original family,,2
+51.7,Corollary,211,Ordinary proper partitions,51. Third homology from the proper marked partitions,51.4. The proper complexes for the original family,,3
+52.1,Lemma,212,Right Koszul cube,52. Derived primitives for the odd mark substitutions,52.1. The right resolution and its labelled model,,1
+52.2,Proposition,213,Derived and ordinary residues,52. Derived primitives for the odd mark substitutions,52.1. The right resolution and its labelled model,,1
+52.3,Theorem,214,Detection of actual third homology,52. Derived primitives for the odd mark substitutions,52.2. Third homology and the first obstruction to ordinary reduction,,2
+52.4,Theorem,215,Comparison with ordinary primitives,52. Derived primitives for the odd mark substitutions,52.2. Third homology and the first obstruction to ordinary reduction,,1
+52.5,Theorem,215,Freeness detected by marked comparisons,52. Derived primitives for the odd mark substitutions,52.2. Third homology and the first obstruction to ordinary reduction,,0
+53.1,Theorem,216,,53. Torsion-freeness in the next-to-top marked degree,,,4
+53.2,Corollary,217,The first possible marked layer,53. Torsion-freeness in the next-to-top marked degree,,,0
+54.1,Lemma,218,The marked scalar module,54. Cyclic insertion and the homology of marked partitions,54.1. Insertion in the cyclic layer,,3
+54.2,Theorem,219,Cyclic insertion,54. Cyclic insertion and the homology of marked partitions,54.1. Insertion in the cyclic layer,,2
+54.3,Proposition,220,Low homology of a marked layer,54. Cyclic insertion and the homology of marked partitions,54.2. The single coefficient column and its boundary,,8
+54.4,Corollary,220,The boundary from proper partitions,54. Cyclic insertion and the homology of marked partitions,54.2. The single coefficient column and its boundary,,1
+54.5,Proposition,221,Minimal first syzygy,54. Cyclic insertion and the homology of marked partitions,54.3. Relative resolutions and the number of blocks,,1
+54.6,Theorem,221,Coefficient homology of a partition,54. Cyclic insertion and the homology of marked partitions,54.3. Relative resolutions and the number of blocks,,4
+54.7,Corollary,222,The ordinary partition comparison,54. Cyclic insertion and the homology of marked partitions,54.3. Relative resolutions and the number of blocks,,1
+55.1,Proposition,222,One marked input,55. Marked invariant homology and free adjoint homology,55.1. The marked module over the Jordan module envelope,,8
+55.2,Proposition,223,Marked chains and the augmentation edge,55. Marked invariant homology and free adjoint homology,55.2. Specializing the marked homology,,3
+55.3,Corollary,224,The third adjoint homology,55. Marked invariant homology and free adjoint homology,55.2. Specializing the marked homology,,4
+55.4,Proposition,225,Restriction of the minimal invariant obstruction,55. Marked invariant homology and free adjoint homology,55.2. Specializing the marked homology,,14
+55.5,Theorem,226,First failure in the two external types,55. Marked invariant homology and free adjoint homology,55.3. The first nonzero homological degree,,6
+55.6,Corollary,226,,55. Marked invariant homology and free adjoint homology,55.3. The first nonzero homological degree,,0
+55.7,Theorem,226,,55. Marked invariant homology and free adjoint homology,55.4. A free adjoint counterexample on two generators,,8
+55.8,Corollary,227,Failure of the universal adjoint comparisons,55. Marked invariant homology and free adjoint homology,55.4. A free adjoint counterexample on two generators,,2
+56.1,Proposition,228,,56. Cyclic Euler identities and the weight-nineteen adjoint obstruction,56.1. Differentiation with respect to distinct marks,,1
+56.2,Theorem,228,Five-mark invariant homology and the remaining adjoint rank,56. Cyclic Euler identities and the weight-nineteen adjoint obstruction,56.1. Differentiation with respect to distinct marks,,10
+56.3,Corollary,229,The first possible marked sector,56. Cyclic Euler identities and the weight-nineteen adjoint obstruction,56.2. Third adjoint homology as a slice of fourth invariant homology,,3
+56.4,Theorem,230,The weight-nineteen class,56. Cyclic Euler identities and the weight-nineteen adjoint obstruction,56.3. An actual adjoint Euler coefficient at ordinary rank two,,3
+57.1,Proposition,231,,57. The top marked boundary and a divisorial test for third homology,57.1. Splitting the small blocks over their labelled parameters,,1
+57.2,Corollary,232,,57. The top marked boundary and a divisorial test for third homology,57.1. Splitting the small blocks over their labelled parameters,,3
+57.3,Theorem,233,,57. The top marked boundary and a divisorial test for third homology,57.2. The top bracket on the punctured hyperplane,,1
+57.4,Corollary,235,,57. The top marked boundary and a divisorial test for third homology,57.3. Reflexivity and the five-mark test,,2
+57.5,Theorem,235,Divisorial test in five marks,57. The top marked boundary and a divisorial test for third homology,57.3. Reflexivity and the five-mark test,,3
+58.1,Lemma,236,,58. Excision for an inner weight derivation,,,6
+58.2,Theorem,237,Inner Euler excision,58. Excision for an inner weight derivation,,,6
+58.3,Corollary,238,Ordinary descent for a strict inner grading,58. Excision for an inner weight derivation,,,3
+58.4,Proposition,238,A class of nonunital sources,58. Excision for an inner weight derivation,,,2
+59.1,Theorem,239,Two-type exactness and the marked obstruction,59. An ambient exactness criterion for free third homology,,,2
+59.2,Corollary,240,A conditional comparison without an input bound,59. An ambient exactness criterion for free third homology,,,1
+59.3,Example,240,Why restricted projectivity is insufficient,59. An ambient exactness criterion for free third homology,,,0
+60.1,Lemma,242,Separated-block covariants,60. Collision support for arbitrarily many marked inputs,60.1. Parameter actions and separated covariants,,6
+60.2,Proposition,242,The full pair intersection,60. Collision support for arbitrarily many marked inputs,60.1. Parameter actions and separated covariants,,1
+60.3,Proposition,243,Nondistributive pair relations,60. Collision support for arbitrarily many marked inputs,60.1. Parameter actions and separated covariants,,1
+60.4,Theorem,243,All-mark localized vanishing,60. Collision support for arbitrarily many marked inputs,60.1. Parameter actions and separated covariants,,1
+60.5,Theorem,244,Partition-localized degree bound,60. Collision support for arbitrarily many marked inputs,60.2. Separated clusters and a homological degree bound,,3
+60.6,Corollary,244,Collision-graph support,60. Collision support for arbitrarily many marked inputs,60.3. Prime support and the third-homology locus,,2
+60.7,Lemma,245,Independent current actions,60. Collision support for arbitrarily many marked inputs,60.4. Current interpolation removes the first disconnected degree,,9
+60.8,Theorem,246,Connected support for third homology,60. Collision support for arbitrarily many marked inputs,60.4. Current interpolation removes the first disconnected degree,,5
+61.1,Proposition,247,Resolution length of a marked layer,61. Marked layers and the cost of projective resolutions,,,6
+61.2,Corollary,247,Partition terms,61. Marked layers and the cost of projective resolutions,,,0
+62.1,Lemma,248,The first current homology,62. Third-homology vanishing for unital sources,62.1. A low-degree current lemma away from the zero root,,8
+62.2,Proposition,249,A nonzero-root second coefficient class,62. Third-homology vanishing for unital sources,62.1. A low-degree current lemma away from the zero root,,0
+62.3,Theorem,250,Zero-root support,62. Third-homology vanishing for unital sources,62.2. An elementwise annihilator for marked third homology,,7
+62.4,Corollary,250,Rooted connected support,62. Third-homology vanishing for unital sources,62.2. An elementwise annihilator for marked third homology,,4
+62.5,Proposition,251,Quadratic representation annihilation,62. Third-homology vanishing for unital sources,62.3. Unit substitution kills the right-module obstruction,,4
+62.6,Proposition,251,Quadratic local divisibility,62. Third-homology vanishing for unital sources,62.3. Unit substitution kills the right-module obstruction,,2
+62.7,Theorem,251,Unital vanishing of the first obstruction,62. Third-homology vanishing for unital sources,62.3. Unit substitution kills the right-module obstruction,,6
+62.8,Corollary,252,Extension to the unital operad,62. Third-homology vanishing for unital sources,62.3. Unit substitution kills the right-module obstruction,,2
+62.9,Corollary,252,Filtered colimits of unital algebras,62. Third-homology vanishing for unital sources,62.3. Unit substitution kills the right-module obstruction,,1
+62.10,Corollary,252,Comparison and Quillen third homology,62. Third-homology vanishing for unital sources,62.3. Unit substitution kills the right-module obstruction,,2
+62.11,Corollary,252,Zero-point and zero-product coordinates,62. Third-homology vanishing for unital sources,62.3. Unit substitution kills the right-module obstruction,,0
+63.1,Lemma,253,Balanced second homology,63. A second-degree current shift at a distinguished simple root,63.1. Adjoint scalar homology and balanced tensors,,1
+63.2,Lemma,254,The polynomial balanced kernel,63. A second-degree current shift at a distinguished simple root,63.1. Adjoint scalar homology and balanced tensors,,1
+63.3,Lemma,254,The distinguished-root coproduct,63. A second-degree current shift at a distinguished simple root,63.2. The root-zero part of the ideal homology,,3
+63.4,Theorem,255,The second current shift,63. A second-degree current shift at a distinguished simple root,63.3. The natural shift and its transgressions,,4
+63.5,Corollary,256,The localized fourth-degree quotient,63. A second-degree current shift at a distinguished simple root,63.3. The natural shift and its transgressions,,1
+64.1,Lemma,257,A single evaluation point,64. Unit substitution for free fourth CE homology,64.1. A third-degree lift for finite jets,,1
+64.2,Proposition,258,Finite jets at a nonzero point,64. Unit substitution for free fourth CE homology,64.1. A third-degree lift for finite jets,,1
+64.3,Lemma,258,The third cone group at the unit parameter,64. Unit substitution for free fourth CE homology,64.2. The derived fiber of the marked family,,1
+64.4,Corollary,259,Marked fourth homology near the unit,64. Unit substitution for free fourth CE homology,64.2. The derived fiber of the marked family,,1
+64.5,Theorem,259,Fourth CE unit substitution,64. Unit substitution for free fourth CE homology,64.3. Underived fourth homology after adjoining a unit,,5
+64.6,Corollary,259,The remaining fourth Quillen obstruction,64. Unit substitution for free fourth CE homology,64.3. Underived fourth homology after adjoining a unit,,2
+64.7,Theorem,260,Fourth homology is insensitive to positive unital homology,64. Unit substitution for free fourth CE homology,64.3. Underived fourth homology after adjoining a unit,,1
+65.1,Theorem,261,One-zero-root fourth homology,65. Fourth marked homology with one zero-root factor,,,6
+65.2,Lemma,261,The low external types off the zero root,65. Fourth marked homology with one zero-root factor,65.1. The derived cluster coefficient,,2
+65.3,Lemma,261,Full coefficient vanishing through degree three,65. Fourth marked homology with one zero-root factor,65.1. The derived cluster coefficient,,6
+65.4,Corollary,262,One zero-product input in fourth homology,65. Fourth marked homology with one zero-root factor,65.2. The zero-root singleton and local descent,,1
+65.5,Corollary,263,The two remaining primitive contributions,65. Fourth marked homology with one zero-root factor,65.2. The zero-root singleton and local descent,,2
+66.1,Lemma,263,A finite-rank current resolution,66. Finite generation of marked homology and derived-origin detection,,,5
+66.2,Theorem,264,Finite generation in every marked degree,66. Finite generation of marked homology and derived-origin detection,,,19
+66.3,Corollary,264,Uniform marked annihilators,66. Finite generation of marked homology and derived-origin detection,,,3
+66.4,Theorem,264,Derived-origin detection,66. Finite generation of marked homology and derived-origin detection,66.1. The first derived fiber at the parameter origin,,4
+66.5,Corollary,265,A finite thickening of the rooted locus,66. Finite generation of marked homology and derived-origin detection,66.1. The first derived fiber at the parameter origin,,0
+67.1,Lemma,266,Commuting parameter derivations,67. The derived marked origin as a semidirect Lie complex,,,3
+67.2,Theorem,266,Semidirect realization of the derived origin,67. The derived marked origin as a semidirect Lie complex,,,0
+67.3,Proposition,267,The free retract retained at the origin,67. The derived marked origin as a semidirect Lie complex,,,1
+68.1,Theorem,267,Bounded perfect retained models,68. Perfect marked models and their finite derived origins,,,1
+68.2,Proposition,268,Vanishing at the upper endpoint,68. Perfect marked models and their finite derived origins,,,0
+68.3,Corollary,268,One collision exponent for all retained degrees,68. Perfect marked models and their finite derived origins,,,0
+68.4,Proposition,269,Higher Tor is unavoidable for each marked layer,68. Perfect marked models and their finite derived origins,,,2
+69.1,Theorem,269,The universal fourth-degree coefficient,69. A universal obstruction in the fourth unital degree,,,3
+69.2,Theorem,270,Two conditions for fourth-degree unit vanishing,69. A universal obstruction in the fourth unital degree,,,2
+70.1,Proposition,270,A nonzero first derived unit extension,70. Underived unit vanishing need not be derived exactness,,,1
+71.1,Proposition,272,,"71. Representation coordinates, units, and cotangent obstructions",71.1. A coordinate map and its symmetric-algebra range,,0
+71.2,Lemma,272,Symmetric algebras in a connective range,"71. Representation coordinates, units, and cotangent obstructions",71.1. A coordinate map and its symmetric-algebra range,,2
+71.3,Remark,273,,"71. Representation coordinates, units, and cotangent obstructions",71.1. A coordinate map and its symmetric-algebra range,,0
+71.4,Theorem,273,,"71. Representation coordinates, units, and cotangent obstructions",71.2. The monogenic comparison and its entire first kernel,,0
+71.5,Proposition,274,,"71. Representation coordinates, units, and cotangent obstructions",71.2. The monogenic comparison and its entire first kernel,,0
+71.6,Corollary,275,,"71. Representation coordinates, units, and cotangent obstructions",71.2. The monogenic comparison and its entire first kernel,,0
+71.7,Proposition,275,,"71. Representation coordinates, units, and cotangent obstructions",71.3. Ordinary units and the shift of the first defect,,1
+71.8,Proposition,276,The unit criterion,"71. Representation coordinates, units, and cotangent obstructions",71.3. Ordinary units and the shift of the first defect,,2
+71.9,Theorem,276,,"71. Representation coordinates, units, and cotangent obstructions",71.3. Ordinary units and the shift of the first defect,,1
+71.10,Proposition,277,,"71. Representation coordinates, units, and cotangent obstructions",71.4. A fixed principal-relation prefix,,3
+71.11,Theorem,278,,"71. Representation coordinates, units, and cotangent obstructions",71.5. The full internal edge and its signed selectors,,1
+71.12,Proposition,280,Signed selectors,"71. Representation coordinates, units, and cotangent obstructions",71.5. The full internal edge and its signed selectors,,0
+71.13,Proposition,281,,"71. Representation coordinates, units, and cotangent obstructions",71.6. A published invariant nonvanishing implication,,6
+71.14,Lemma,281,,"71. Representation coordinates, units, and cotangent obstructions",71.7. The cotangent obstruction to invariant CE generators,,1
+71.15,Theorem,282,Invariant tangent obstruction,"71. Representation coordinates, units, and cotangent obstructions",71.7. The cotangent obstruction to invariant CE generators,,0
+71.16,Corollary,282,,"71. Representation coordinates, units, and cotangent obstructions",71.7. The cotangent obstruction to invariant CE generators,,0
+71.17,Proposition,283,,"71. Representation coordinates, units, and cotangent obstructions",71.8. An exact criterion for the adjoint coordinate model,,3
+71.18,Corollary,283,,"71. Representation coordinates, units, and cotangent obstructions",71.8. An exact criterion for the adjoint coordinate model,,0
+72.1,Theorem,284,Strict-idempotent splitting,72. Strict idempotents and zero-action Postnikov extensions,,,7
+72.2,Corollary,284,The strict-idempotent rectification obstruction,72. Strict idempotents and zero-action Postnikov extensions,,,1
+72.3,Proposition,285,A nilpotent strict sufficient condition,72. Strict idempotents and zero-action Postnikov extensions,,,0
+73.1,Lemma,285,Exact constant extension,73. Homotopes and all-degree unit acyclicity,73.1. Adjoining a constant is an exact extension,,3
+73.2,Lemma,286,A polynomial homotope map,73. Homotopes and all-degree unit acyclicity,73.2. The homotope intertwiner,,5
+73.3,Lemma,287,The actual prism and comparison,73. Homotopes and all-degree unit acyclicity,73.3. The change-of-operad bar prism,,3
+73.4,Theorem,287,Quadratically nilpotent right modules,73. Homotopes and all-degree unit acyclicity,73.3. The change-of-operad bar prism,,6
+73.5,Theorem,288,Universal unit acyclicity,73. Homotopes and all-degree unit acyclicity,73.4. The augmentation module and all-degree acyclicity,,18
+73.6,Corollary,288,Homological units and filtered colimits,73. Homotopes and all-degree unit acyclicity,73.4. The augmentation module and all-degree acyclicity,,5
+73.7,Corollary,288,Resolved comparison and the monogenic unit cokernel,73. Homotopes and all-degree unit acyclicity,73.4. The augmentation module and all-degree acyclicity,,3
+73.8,Corollary,288,Zero representations,73. Homotopes and all-degree unit acyclicity,73.4. The augmentation module and all-degree acyclicity,,0
+74.1,Theorem,289,Nullity of quadratic homotope maps,74. Quadratic homotope maps on derived indecomposables,,,4
+74.2,Corollary,290,Quadratic equivalences and powers,74. Quadratic homotope maps on derived indecomposables,,,0
+74.3,Corollary,290,Filtered homotope towers,74. Quadratic homotope maps on derived indecomposables,,,0
+74.4,Corollary,290,Zero-point cotangent maps,74. Quadratic homotope maps on derived indecomposables,,,0
+75.1,Proposition,290,Arbitrarily high-arity modules killed by units,75. Derived unit extension is not conservative,,,2
+76.1,Theorem,292,First derived annihilator-extension obstruction,76. An annihilator constant creates first derived extension classes,,,1
+77.1,Theorem,293,Nonexact complementary extension,77. A defect of complementary homotope extension,,,1
+78.1,Theorem,295,Unital-factor excision,78. Excision of a unital factor from the first comparison defect,,,7
+78.2,Corollary,296,Connective first-kernel comparison,78. Excision of a unital factor from the first comparison defect,,,0
+78.3,Corollary,296,Primitive second-homology vanishing,78. Excision of a unital factor from the first comparison defect,,,1
+79.1,Lemma,296,Separated low coefficient homology,79. Excision of a unital factor from free fourth-homology evaluation,79.1. A nonzero-root singleton with zero-root coefficients,,7
+79.2,Corollary,298,Complex coefficients,79. Excision of a unital factor from free fourth-homology evaluation,79.1. A nonzero-root singleton with zero-root coefficients,,1
+79.3,Theorem,298,One unit-root factor,79. Excision of a unital factor from free fourth-homology evaluation,79.2. The reverse separated singleton,,4
+79.4,Theorem,298,Fourth-defect unital-factor excision,79. Excision of a unital factor from free fourth-homology evaluation,79.3. Fourth-homology evaluation of a direct product,,3
+79.5,Corollary,299,The first relative derived defect,79. Excision of a unital factor from free fourth-homology evaluation,79.3. Fourth-homology evaluation of a direct product,,1
+80.1,Lemma,300,,80. Second coefficient homology at separated roots,80.1. The full second homology of the adjoint evaluation module,,1
+80.2,Lemma,301,,80. Second coefficient homology at separated roots,80.2. The third connecting map is surjective,,1
+80.3,Theorem,301,Separated coefficient vanishing through degree two,80. Second coefficient homology at separated roots,80.2. The third connecting map is surjective,,1
+80.4,Theorem,302,A singleton unit-root fifth-degree theorem,80. Second coefficient homology at separated roots,80.3. One nonzero-root mark in fifth homology,,2
+80.5,Proposition,302,Two nonsingleton clusters,80. Second coefficient homology at separated roots,80.3. One nonzero-root mark in fifth homology,,1
+80.6,Corollary,303,Fifth-degree mixed representatives,80. Second coefficient homology at separated roots,80.3. One nonzero-root mark in fifth homology,,2
+80.7,Corollary,303,At least two zero-product labels,80. Second coefficient homology at separated roots,80.3. One nonzero-root mark in fifth homology,,1
+81.1,Lemma,304,Finiteness over all current shifts,81. Global Weyl homology has support only at the parameter origin,81.1. Finite total graded Ext and full homology,,2
+81.2,Theorem,304,"Finite, externally pure Weyl homology",81. Global Weyl homology has support only at the parameter origin,81.1. Finite total graded Ext and full homology,,7
+81.3,Theorem,305,Non-origin coefficient acyclicity,81. Global Weyl homology has support only at the parameter origin,81.2. Every non-origin Weyl fiber is acyclic,,2
+81.4,Corollary,305,Zero-root jets and complex coefficients,81. Global Weyl homology has support only at the parameter origin,81.2. Every non-origin Weyl fiber is acyclic,,1
+81.5,Corollary,306,All adjoint-evaluation coefficient groups,81. Global Weyl homology has support only at the parameter origin,81.2. Every non-origin Weyl fiber is acyclic,,0
+81.6,Theorem,306,"One nonzero-root mark, all other roots zero",81. Global Weyl homology has support only at the parameter origin,81.3. An all-degree marked singleton theorem,,1
+81.7,Corollary,307,All-degree vanishing of single-factor representatives,81. Global Weyl homology has support only at the parameter origin,81.3. An all-degree marked singleton theorem,,0
+82.1,Theorem,307,All-degree graded multiplicities,82. The graded Betti formula for global Weyl coefficients,,,3
+82.2,Corollary,309,Explicit parameter annihilation,82. The graded Betti formula for global Weyl coefficients,,,0
+82.3,Corollary,309,Minimal current-module Betti numbers,82. The graded Betti formula for global Weyl coefficients,,,0
+83.1,Theorem,309,Finite Weyl constructions,83. Finite Weyl constructions and separated clusters,,,4
+83.2,Corollary,310,Tensoring a separated zero-root complex,83. Finite Weyl constructions and separated clusters,,,1
+83.3,Proposition,310,A separated marked-cluster application,83. Finite Weyl constructions and separated clusters,,,1
+83.4,Proposition,311,Actual finite Weyl constructions,83. Finite Weyl constructions and separated clusters,,,1
+83.5,Corollary,311,Multilinear representatives,83. Finite Weyl constructions and separated clusters,,,0
+83.6,Proposition,312,A marked layer is not current-finitely generated,83. Finite Weyl constructions and separated clusters,,,1
+84.1,Proposition,312,Finite coefficient modules are finite Weyl constructions,84. Finite Weyl constructions and a positive-weight obstruction,,,1
+84.2,Proposition,313,Invariants vanish on the positive Weyl class,84. Finite Weyl constructions and a positive-weight obstruction,,,1
+84.3,Theorem,313,An actual marked obstruction,84. Finite Weyl constructions and a positive-weight obstruction,,,1
+85.1,Lemma,314,,85. The ordinary CE coproduct and unital-factor Quillen excision through degree three,85.1. Two low transgressions and the descent boundary,,6
+85.2,Theorem,315,An ordinary formula for the actual descent kernel,85. The ordinary CE coproduct and unital-factor Quillen excision through degree three,85.1. Two low transgressions and the descent boundary,,3
+85.3,Proposition,315,Kernel classes for all free augmentation truncations,85. The ordinary CE coproduct and unital-factor Quillen excision through degree three,85.2. A family of classes surviving the preceding boundary,,1
+85.4,Theorem,316,Derived Quillen excision in degrees at most three,85. The ordinary CE coproduct and unital-factor Quillen excision through degree three,85.3. The projection of an ordinary direct product,,8
+85.5,Proposition,317,The first possible relative Quillen group,85. The ordinary CE coproduct and unital-factor Quillen excision through degree three,85.3. The projection of an ordinary direct product,,3
+85.6,Theorem,318,Removal of the mixed invariant cokernel,85. The ordinary CE coproduct and unital-factor Quillen excision through degree three,85.3. The projection of an ordinary direct product,,7
+86.1,Lemma,319,Transfer from ordinary free pairs,86. The first relative Quillen group for connective products,,,7
+86.2,Theorem,320,Connective product excision,86. The first relative Quillen group for connective products,,,3
+87.1,Theorem,321,Homotopy abelian Lie fiber,87. The Lie fiber of ordinary TAG descent is homotopy abelian,,,5
+87.2,Proposition,322,Hochschild–Serre filtration for ordinary descent,87. The Lie fiber of ordinary TAG descent is homotopy abelian,,,0
+88.1,Lemma,324,Primary transgression and chain lifts,88. The secondary cyclic transgression in invariant descent,88.1. Cartan insertion and the first transgression,,3
+88.2,Theorem,324,Secondary cyclic transgression,88. The secondary cyclic transgression in invariant descent,88.2. The differential into length one,,1
+88.3,Lemma,325,The two indecomposable classes,88. The secondary cyclic transgression in invariant descent,88.3. Detection on algebras with zero product,,3
+88.4,Theorem,326,Split injection for zero products,88. The secondary cyclic transgression in invariant descent,88.3. Detection on algebras with zero product,,3
+89.1,Lemma,327,Relative primitives,89. A dg Lie classifier for ordinary TAG descent,89.1. Vertical derivations and the strict extension,,4
+89.2,Theorem,328,The strict classifier,89. A dg Lie classifier for ordinary TAG descent,89.1. Vertical derivations and the strict extension,,1
+89.3,Proposition,328,Bracket of two suspended classes,89. A dg Lie classifier for ordinary TAG descent,89.2. The homology bracket and its naturality,,0
+89.4,Proposition,329,,89. A dg Lie classifier for ordinary TAG descent,89.3. Actions on CE chains and indecomposables,,2
+89.5,Theorem,330,All-degree model over the base,89. A dg Lie classifier for ordinary TAG descent,89.4. Twisted models over the ordinary CE base,,1
+89.6,Corollary,331,A twist on the ordinary base,89. A dg Lie classifier for ordinary TAG descent,89.4. Twisted models over the ordinary CE base,,0
+90.1,Theorem,332,,90. Tensor obstructions for zero-product sources,,,5
+90.2,Lemma,334,,90. Tensor obstructions for zero-product sources,90.2. A resolution with binary and ternary decorations,,0
+90.3,Lemma,335,,90. Tensor obstructions for zero-product sources,90.3. A tensor-valued map on decorated combs,,1
+90.4,Lemma,336,,90. Tensor obstructions for zero-product sources,90.3. A tensor-valued map on decorated combs,,1
+90.5,Proposition,336,,90. Tensor obstructions for zero-product sources,90.3. A tensor-valued map on decorated combs,,2
+90.6,Corollary,337,,90. Tensor obstructions for zero-product sources,90.4. Free Lie classes in the suspended cyclic homology,,2
+90.7,Corollary,338,A nonzero fourth differential in invariant descent,90. Tensor obstructions for zero-product sources,90.4. Free Lie classes in the suspended cyclic homology,,0
+91.1,Proposition,339,,91. Cubic and periodic detection for ordinary sources,91.1. Cubics that lift to the source,,1
+91.2,Example,340,A cubic in the associated graded that does not lift,91. Cubic and periodic detection for ordinary sources,91.1. Cubics that lift to the source,,0
+91.3,Theorem,340,Cubic detection,91. Cubic and periodic detection for ordinary sources,91.1. Cubics that lift to the source,,2
+91.4,Lemma,340,,91. Cubic and periodic detection for ordinary sources,91.2. A periodic detector for a power relation,,2
+91.5,Lemma,341,,91. Cubic and periodic detection for ordinary sources,91.2. A periodic detector for a power relation,,1
+91.6,Theorem,341,Detection by a power relation,91. Cubic and periodic detection for ordinary sources,91.2. A periodic detector for a power relation,,1
+91.7,Corollary,342,,91. Cubic and periodic detection for ordinary sources,91.3. Testing maps to a truncated polynomial algebra,,3
+91.8,Example,343,Reduced sources and a triangle of zero products,91. Cubic and periodic detection for ordinary sources,91.3. Testing maps to a truncated polynomial algebra,,0
+91.9,Corollary,343,Monogenic dichotomy,91. Cubic and periodic detection for ordinary sources,91.3. Testing maps to a truncated polynomial algebra,,2
+92.1,Theorem,344,Ordinary product tests,92. Square-zero tests for a product projection,,,6
+92.2,Corollary,345,Initial ranges for connective pairs,92. Square-zero tests for a product projection,,,5
+92.3,Lemma,345,The unary calculation,92. Square-zero tests for a product projection,92.1. One input from a square-zero ideal,,10
+92.4,Lemma,346,Reversal of Jordan module operators,92. Square-zero tests for a product projection,92.1. One input from a square-zero ideal,,4
+92.5,Theorem,346,A single label in the unital factor,92. Square-zero tests for a product projection,92.1. One input from a square-zero ideal,,8
+92.6,Corollary,347,Exchange of two types of radical labels,92. Square-zero tests for a product projection,92.1. One input from a square-zero ideal,,0
+93.1,Theorem,348,,93. Unital-factor excision in fourth Quillen homology,,,14
+93.2,Lemma,349,,93. Unital-factor excision in fourth Quillen homology,93.2. Polarized Koszul complexes,,3
+93.3,Lemma,350,,93. Unital-factor excision in fourth Quillen homology,93.3. The positive-label part on the zero side,,2
+93.4,Lemma,350,,93. Unital-factor excision in fourth Quillen homology,93.3. The positive-label part on the zero side,,1
+93.5,Proposition,351,,93. Unital-factor excision in fourth Quillen homology,93.4. Completion and transfer,,2
+93.6,Remark,352,,93. Unital-factor excision in fourth Quillen homology,93.4. Completion and transfer,,0
+94.1,Proposition,352,,94. Zero-product transgression and generators of the cyclic syzygies,94.1. A marked input with zero product,,5
+94.2,Theorem,353,,94. Zero-product transgression and generators of the cyclic syzygies,94.1. A marked input with zero product,,5
+94.3,Theorem,353,,94. Zero-product transgression and generators of the cyclic syzygies,94.2. The quintic generator of the cyclic kernel,,5
+94.4,Proposition,354,,94. Zero-product transgression and generators of the cyclic syzygies,94.2. The quintic generator of the cyclic kernel,,1
+94.5,Corollary,354,The first ordinary cyclic defect,94. Zero-product transgression and generators of the cyclic syzygies,94.2. The quintic generator of the cyclic kernel,,0
+94.6,Theorem,355,,94. Zero-product transgression and generators of the cyclic syzygies,94.3. Third bar homology and the free adjoint obstruction,,30
+95.1,Lemma,357,,95. Identities among the quartic Jordan relations,95.2. The transgression in the full operadic bar construction,,5
+95.2,Theorem,358,Third bar homology of the quartic presentation,95. Identities among the quartic Jordan relations,95.2. The transgression in the full operadic bar construction,,5
+95.3,Proposition,358,,95. Identities among the quartic Jordan relations,95.3. Separating the two branches at the root,,0
+95.4,Theorem,359,Generation in arities five and six,95. Identities among the quartic Jordan relations,95.4. The generator arities for free adjoint third homology,,9
+95.5,Corollary,360,Minimal sextic identities,95. Identities among the quartic Jordan relations,95.4. The generator arities for free adjoint third homology,,8
+95.6,Corollary,360,Two families of identities,95. Identities among the quartic Jordan relations,95.4. The generator arities for free adjoint third homology,,4
+96.1,Lemma,361,The mixed cyclic quotient,96. The marked cotangent module and the resolved adjoint comparison,96.1. The cyclic symbol with one module input,,1
+96.2,Theorem,362,Derived specialization of one mark,96. The marked cotangent module and the resolved adjoint comparison,96.2. The marked complex and derived specialization,,4
+96.3,Theorem,364,The resolved marked triangles,96. The marked cotangent module and the resolved adjoint comparison,96.3. The two triangles and the coproduct,,6
+96.4,Corollary,364,The third comparison group,96. The marked cotangent module and the resolved adjoint comparison,96.4. The first defect and ordinary descent,,1
+96.5,Corollary,365,First defect in positive Adams weights,96. The marked cotangent module and the resolved adjoint comparison,96.4. The first defect and ordinary descent,,0
+96.6,Corollary,365,The ordinary one-mark cokernel in degree three,96. The marked cotangent module and the resolved adjoint comparison,96.4. The first defect and ordinary descent,,0
+97.1,Proposition,366,,97. Minimal Beck relations and the marked adjoint edge,97.1. The adjoint coefficient sequence,,16
+97.2,Theorem,367,,97. Minimal Beck relations and the marked adjoint edge,97.2. Finite presentations in each rank and unbounded relations across ranks,,18
+98.1,Proposition,368,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.1. The marked word algebra and its two corners,,27
+98.2,Lemma,369,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.1. The marked word algebra and its two corners,,2
+98.3,Lemma,369,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.2. The sign corner after augmentation,,1
+98.4,Proposition,370,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.2. The sign corner after augmentation,,5
+98.5,Theorem,371,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.3. The augmentation self-Tor,,32
+98.6,Proposition,372,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.4. The marked adjoint coefficient sequence,,0
+98.7,Lemma,373,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.5. The rank-two restriction in arity eight,,1
+98.8,Theorem,373,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.5. The rank-two restriction in arity eight,,7
+98.9,Proposition,373,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.6. Two-row right indecomposables in large arity,,4
+98.10,Theorem,374,,98. The rank-two Beck envelope and minimal adjoint obstructions,98.6. Two-row right indecomposables in large arity,,3
+99.1,Theorem,375,One-mark derived specialization,99. One-mark specialization and exactness of invariant partition quotients,99.1. Specialization in one marked input,,1
+99.2,Proposition,376,The even slice,99. One-mark specialization and exactness of invariant partition quotients,99.2. Primitive summands and the even parameter,,0
+99.3,Corollary,377,Five old marks,99. One-mark specialization and exactness of invariant partition quotients,99.2. Primitive summands and the even parameter,,0
+99.4,Lemma,378,Removing a regular block,99. One-mark specialization and exactness of invariant partition quotients,99.3. Two blocks and the first failure of ordinary coinvariants,,1
+99.5,Proposition,378,The invariant coefficient of two blocks,99. One-mark specialization and exactness of invariant partition quotients,99.3. Two blocks and the first failure of ordinary coinvariants,,1
+99.6,Theorem,379,First failure of the invariant proper augmentation,99. One-mark specialization and exactness of invariant partition quotients,99.3. Two blocks and the first failure of ordinary coinvariants,,1
+100.1,Theorem,380,,100. A Beck envelope test for unital-factor excision,,,8
+100.2,Lemma,381,,100. A Beck envelope test for unital-factor excision,,,4
+100.3,Proposition,382,,100. A Beck envelope test for unital-factor excision,100.1. Localization at the zero Peirce projector,,10
+100.4,Corollary,383,The first failure,100. A Beck envelope test for unital-factor excision,100.1. Localization at the zero Peirce projector,,3
+101.1,Theorem,383,Cyclic symbols with one marked coefficient,101. Marking the derived cyclic symbol,,,1
+101.2,Corollary,384,All-degree restriction,101. Marking the derived cyclic symbol,,,2
+101.3,Proposition,384,,101. Marking the derived cyclic symbol,101.1. The comparison at the first free adjoint obstruction,,2
+102.1,Lemma,385,The cyclic coefficient at a vertex,102. The cyclic symbol and the unrooted Jordan bar construction,,,3
+102.2,Theorem,385,Unrooted bar comparison,102. The cyclic symbol and the unrooted Jordan bar construction,,,9
+103.1,Proposition,387,Sam’s decomposition in external dimension three,103. Ordinary square-zero homology and the image of descent,103.1. The orthogonal nilradical in three external dimensions,,1
+103.2,Corollary,389,,103. Ordinary square-zero homology and the image of descent,103.2. Frobenius coordinates for the scalar and adjoint parts,,0
+103.3,Theorem,389,Hook generators and adjoint module generators,103. Ordinary square-zero homology and the image of descent,103.3. Cup products of row volumes,,4
+103.4,Proposition,391,,103. Ordinary square-zero homology and the image of descent,103.4. One marked input,,0
+103.5,Theorem,392,,103. Ordinary square-zero homology and the image of descent,103.5. Summands missed by ordinary descent,,1
+103.6,Corollary,392,,103. Ordinary square-zero homology and the image of descent,103.5. Summands missed by ordinary descent,,0
+104.1,Proposition,393,,104. Third cyclic homology and the first relations of the cyclic quintic,104.1. A resolution and the right presentation,,2
+104.2,Theorem,394,Third cyclic homology in every arity,104. Third cyclic homology and the first relations of the cyclic quintic,104.2. The invariant descent sequence,,3
+104.3,Proposition,395,Compatibility of the two edges,104. Third cyclic homology and the first relations of the cyclic quintic,104.3. The comparison after designating an output,,0
+104.4,Corollary,396,The action of all flags,104. Third cyclic homology and the first relations of the cyclic quintic,104.3. The comparison after designating an output,,2
+104.5,Corollary,396,,104. Third cyclic homology and the first relations of the cyclic quintic,104.4. Generation of the right relations,,2
+105.1,Theorem,397,,105. A weight bound for the first possible free comparison defect,,,7
+105.2,Corollary,398,The output action in the first surviving degree,105. A weight bound for the first possible free comparison defect,,,0
+105.3,Corollary,399,,105. A weight bound for the first possible free comparison defect,,,0
+106.1,Lemma,400,,106. A matching presentation and the first possible adjoint obstruction,106.2. Matching homology on a set of flags,,5
+106.2,Theorem,400,The all-arity matching presentation,106. A matching presentation and the first possible adjoint obstruction,106.2. Matching homology on a set of flags,,3
+106.3,Proposition,401,,106. A matching presentation and the first possible adjoint obstruction,106.3. The image of a path in bounded representation height,,5
+106.4,Lemma,402,,106. A matching presentation and the first possible adjoint obstruction,106.4. The nine-flag coefficient of cyclic words,,2
+106.5,Lemma,405,,106. A matching presentation and the first possible adjoint obstruction,106.5. A five-form detecting the boundary of missing cyclic words,,1
+106.6,Theorem,406,Arity-eight exclusion,106. A matching presentation and the first possible adjoint obstruction,106.5. A five-form detecting the boundary of missing cyclic words,,29
+106.7,Corollary,406,The resolved degree-three range,106. A matching presentation and the first possible adjoint obstruction,106.5. A five-form detecting the boundary of missing cyclic words,,1
+107.1,Theorem,406,Components of marked support,107. Derivations of an even generator and support of free homology,,,8
+107.2,Theorem,407,Even multiplicity of nonzero roots,107. Derivations of an even generator and support of free homology,,,6
+107.3,Corollary,408,Binary substitutions and persistence,107. Derivations of an even generator and support of free homology,,,2
+107.4,Corollary,409,The first nonzero even-base sector,107. Derivations of an even generator and support of free homology,,,0
+107.5,Theorem,409,,107. Derivations of an even generator and support of free homology,107.1. A derivation on highest-weight vectors with fixed lower rows,,3
+107.6,Lemma,410,,107. Derivations of an even generator and support of free homology,107.1. A derivation on highest-weight vectors with fixed lower rows,,1
+107.7,Corollary,411,,107. Derivations of an even generator and support of free homology,107.1. A derivation on highest-weight vectors with fixed lower rows,,1
+107.8,Proposition,412,,107. Derivations of an even generator and support of free homology,107.1. A derivation on highest-weight vectors with fixed lower rows,,3
+107.9,Corollary,413,,107. Derivations of an even generator and support of free homology,107.1. A derivation on highest-weight vectors with fixed lower rows,,3
+108.1,Theorem,414,Excision by inner translations,108. Product excision for commuting inner translations,,,4
+108.2,Lemma,415,,108. Product excision for commuting inner translations,,,2
+108.3,Lemma,415,,108. Product excision for commuting inner translations,,,4
+108.4,Corollary,416,Resolved comparison maps,108. Product excision for commuting inner translations,,,0
+108.5,Proposition,416,,108. Product excision for commuting inner translations,108.1. Weyl factors,,1
+108.6,Proposition,417,,108. Product excision for commuting inner translations,108.2. A finitely generated unital factor,,0
+108.7,Theorem,418,,108. Product excision for commuting inner translations,108.3. Character shifts of commuting inner derivations,,2
+108.8,Proposition,419,,108. Product excision for commuting inner translations,108.3. Character shifts of commuting inner derivations,,0
+108.9,Proposition,421,,108. Product excision for commuting inner translations,108.3. Character shifts of commuting inner derivations,,0
+108.10,Corollary,422,,108. Product excision for commuting inner translations,108.3. Character shifts of commuting inner derivations,,0
+108.11,Theorem,422,,108. Product excision for commuting inner translations,108.4. Monogenic factors and the fourth primitive group,,4
+108.12,Proposition,424,Dependence on the multiplicity at zero,108. Product excision for commuting inner translations,108.4. Monogenic factors and the fourth primitive group,,1
+108.13,Corollary,425,,108. Product excision for commuting inner translations,108.4. Monogenic factors and the fourth primitive group,,0
+108.14,Corollary,426,,108. Product excision for commuting inner translations,108.4. Monogenic factors and the fourth primitive group,,0
+108.15,Corollary,426,,108. Product excision for commuting inner translations,108.4. Monogenic factors and the fourth primitive group,,0
+108.16,Proposition,426,,108. Product excision for commuting inner translations,108.4. Monogenic factors and the fourth primitive group,,0
+108.17,Lemma,428,,108. Product excision for commuting inner translations,108.5. Product excision from the operations on a fixed factor,,4
+108.18,Theorem,428,,108. Product excision for commuting inner translations,108.5. Product excision from the operations on a fixed factor,,6
+108.19,Proposition,430,,108. Product excision for commuting inner translations,108.5. Product excision from the operations on a fixed factor,,4
+108.20,Theorem,431,The first positive degree on zero Peirce inputs,108. Product excision for commuting inner translations,108.5. Product excision from the operations on a fixed factor,,2
+108.21,Corollary,432,,108. Product excision for commuting inner translations,108.5. Product excision from the operations on a fixed factor,,0
+108.22,Corollary,432,Two and three complementary inputs,108. Product excision for commuting inner translations,108.5. Product excision from the operations on a fixed factor,,0
+108.23,Example,432,,108. Product excision for commuting inner translations,108.5. Product excision from the operations on a fixed factor,,1
+108.24,Proposition,433,,108. Product excision for commuting inner translations,108.6. Algebraic lifts of the product idempotent,,4
+108.25,Proposition,434,Reduction of finite étale factors to the scalar,108. Product excision for commuting inner translations,108.6. Algebraic lifts of the product idempotent,,1
+108.26,Theorem,436,,108. Product excision for commuting inner translations,108.6. Algebraic lifts of the product idempotent,,1
+108.27,Corollary,436,Homology surviving arbitrarily high ideal powers,108. Product excision for commuting inner translations,108.6. Algebraic lifts of the product idempotent,,0
+108.28,Proposition,437,A mixed class in each strict polynomial quotient,108. Product excision for commuting inner translations,108.6. Algebraic lifts of the product idempotent,,0
+108.29,Theorem,438,,108. Product excision for commuting inner translations,108.6. Algebraic lifts of the product idempotent,,3
+108.30,Theorem,439,A two-relation algebra for the completed resolution,108. Product excision for commuting inner translations,108.6. Algebraic lifts of the product idempotent,,1
+108.31,Corollary,440,,108. Product excision for commuting inner translations,108.6. Algebraic lifts of the product idempotent,,0
+108.32,Corollary,440,A finite-chain test at the first completion defect,108. Product excision for commuting inner translations,108.6. Algebraic lifts of the product idempotent,,0
+108.33,Theorem,441,,108. Product excision for commuting inner translations,108.7. Two cells killing the product idempotent,,5
+108.34,Theorem,442,,108. Product excision for commuting inner translations,108.7. Two cells killing the product idempotent,,0
+108.35,Theorem,443,,108. Product excision for commuting inner translations,108.8. Peirce reflection on derived operations,,7
+108.36,Corollary,445,Three factors of the full derived Beck envelope,108. Product excision for commuting inner translations,108.8. Peirce reflection on derived operations,,8
+108.37,Corollary,445,All character factors for a split étale algebra,108. Product excision for commuting inner translations,108.8. Peirce reflection on derived operations,,4
+108.38,Proposition,446,,108. Product excision for commuting inner translations,108.8. Peirce reflection on derived operations,,2
+108.39,Proposition,446,The surviving operations for a scalar factor,108. Product excision for commuting inner translations,108.8. Peirce reflection on derived operations,,5
+108.40,Theorem,448,,108. Product excision for commuting inner translations,108.9. Scalar excision in fifth Quillen homology,,1
+108.41,Lemma,448,,108. Product excision for commuting inner translations,108.9. Scalar excision in fifth Quillen homology,,3
+108.42,Corollary,450,The fifth tests on arbitrary split radical pairs,108. Product excision for commuting inner translations,108.9. Scalar excision in fifth Quillen homology,,0
+108.43,Theorem,450,An isolated flag of the other diagonal type,108. Product excision for commuting inner translations,108.9. Scalar excision in fifth Quillen homology,,0
+108.44,Lemma,451,,108. Product excision for commuting inner translations,108.9. Scalar excision in fifth Quillen homology,,0
+108.45,Proposition,452,The next scalar boundary,108. Product excision for commuting inner translations,108.9. Scalar excision in fifth Quillen homology,,0
+108.46,Corollary,453,The first universal failure is absent on scalar factors,108. Product excision for commuting inner translations,108.9. Scalar excision in fifth Quillen homology,,0
+108.47,Theorem,453,,108. Product excision for commuting inner translations,108.10. The two factors of the derived half-action fiber,,11
+108.48,Corollary,454,,108. Product excision for commuting inner translations,108.10. The two factors of the derived half-action fiber,,0
+108.49,Theorem,455,,108. Product excision for commuting inner translations,108.11. Finite étale sources and two scalar tests in all degrees,,3
+108.50,Theorem,456,,108. Product excision for commuting inner translations,108.12. Euler trails for genuine operations over a free generator,,5
+108.51,Theorem,458,,108. Product excision for commuting inner translations,108.13. Removing nonzero roots at the augmentation,,2
+108.52,Lemma,458,,108. Product excision for commuting inner translations,108.13. Removing nonzero roots at the augmentation,,7
+108.53,Theorem,459,,108. Product excision for commuting inner translations,108.13. Removing nonzero roots at the augmentation,,10
+108.54,Theorem,461,,108. Product excision for commuting inner translations,108.13. Removing nonzero roots at the augmentation,,7
+108.55,Theorem,462,Localization of a central scalar,108. Product excision for commuting inner translations,108.14. Localization of central scalars and product excision,,6
+108.56,Corollary,464,All-degree unital-factor excision,108. Product excision for commuting inner translations,108.14. Localization of central scalars and product excision,,18
+108.57,Theorem,465,The first degree beyond a partial homology unit,108. Product excision for commuting inner translations,108.14. Localization of central scalars and product excision,,0
+108.58,Theorem,465,,108. Product excision for commuting inner translations,108.15. The distinct-root factors of the derived Beck envelope,,5
+108.59,Lemma,466,,108. Product excision for commuting inner translations,108.15. The distinct-root factors of the derived Beck envelope,,2
+108.60,Corollary,470,,108. Product excision for commuting inner translations,108.15. The distinct-root factors of the derived Beck envelope,,2
+108.61,Theorem,470,,108. Product excision for commuting inner translations,108.16. Primary decomposition of the principal derived envelopes,,2
+108.62,Theorem,472,,108. Product excision for commuting inner translations,108.17. Half-action for homologically unital sources,,6
+108.63,Lemma,472,,108. Product excision for commuting inner translations,108.17. Half-action for homologically unital sources,,2
+108.64,Corollary,474,Local units in homology,108. Product excision for commuting inner translations,108.17. Half-action for homologically unital sources,,5
+108.65,Theorem,474,,108. Product excision for commuting inner translations,108.18. Local units and the complete matrix coordinate comparison,,1
+108.66,Theorem,476,Finite products of strictly unital sources,108. Product excision for commuting inner translations,108.19. Derived envelopes of products with a homological unit,,2
+108.67,Lemma,477,Detection by several augmentations,108. Product excision for commuting inner translations,108.19. Derived envelopes of products with a homological unit,,3
+108.68,Theorem,479,A unit on the graded homology of one factor,108. Product excision for commuting inner translations,108.19. Derived envelopes of products with a homological unit,,4
+108.69,Corollary,480,Half-action and support at special points,108. Product excision for commuting inner translations,108.19. Derived envelopes of products with a homological unit,,3
+108.70,Example,481,Limits of the hypotheses,108. Product excision for commuting inner translations,108.19. Derived envelopes of products with a homological unit,,0
+108.71,Lemma,481,,108. Product excision for commuting inner translations,108.20. All matrix coordinates of an idempotent and an odd line,,2
+108.72,Theorem,482,,108. Product excision for commuting inner translations,108.20. All matrix coordinates of an idempotent and an odd line,,0
+108.73,Corollary,483,,108. Product excision for commuting inner translations,108.20. All matrix coordinates of an idempotent and an odd line,,0
+108.74,Corollary,483,,108. Product excision for commuting inner translations,108.20. All matrix coordinates of an idempotent and an odd line,,0
+108.75,Theorem,483,,108. Product excision for commuting inner translations,108.21. Central localization of the derived free third coefficient,,3
+108.76,Corollary,484,,108. Product excision for commuting inner translations,108.21. Central localization of the derived free third coefficient,,4
+108.77,Corollary,485,Excision detected on homology at the augmentation,108. Product excision for commuting inner translations,108.21. Central localization of the derived free third coefficient,,0
+109.1,Proposition,486,Face ideals in a simplicial free resolution,109. A face-ideal formula for the third comparison obstruction,109.1. The product denominator,,1
+109.2,Theorem,487,,109. A face-ideal formula for the third comparison obstruction,109.2. An explicit three-face presentation,,3
+110.1,Theorem,489,,110. The first rooted matching coefficient,,,25
+111.1,Theorem,495,Second-stage exact sequence,111. The rooted second stage and the minimal adjoint obstruction,,,4
+111.2,Corollary,496,Separation of the two relation spaces,111. The rooted second stage and the minimal adjoint obstruction,,,11
+111.3,Corollary,497,,111. The rooted second stage and the minimal adjoint obstruction,,,2
+111.4,Proposition,497,The one-sided operator homology,111. The rooted second stage and the minimal adjoint obstruction,,,1
+111.5,Lemma,498,,111. The rooted second stage and the minimal adjoint obstruction,111.1. The operator corrections in all ranks,,1
+111.6,Corollary,499,A uniform restriction on the residual term,111. The rooted second stage and the minimal adjoint obstruction,111.1. The operator corrections in all ranks,,2
+112.1,Lemma,500,,112. A two-stage Whitehead sequence for minimal adjoint third homology,112.1. The quartic attaching maps,,4
+112.2,Theorem,501,Relative Whitehead sequence,112. A two-stage Whitehead sequence for minimal adjoint third homology,112.2. The relative homology and its connecting map,,1
+112.3,Corollary,502,The full-flag model,112. A two-stage Whitehead sequence for minimal adjoint third homology,112.2. The relative homology and its connecting map,,0
+112.4,Proposition,502,,112. A two-stage Whitehead sequence for minimal adjoint third homology,112.3. The cone at a fixed external flag,,5
+112.5,Corollary,502,,112. A two-stage Whitehead sequence for minimal adjoint third homology,112.3. The cone at a fixed external flag,,0
+112.6,Theorem,503,,112. A two-stage Whitehead sequence for minimal adjoint third homology,112.4. The fully derived invariant pairing,,1
+113.1,Theorem,504,The conormal comparison,113. The operadic bar obstruction for special Jordan identities,113.1. The kernel of the tree bar,,0
+113.2,Proposition,506,The first two arities,113. The operadic bar obstruction for special Jordan identities,113.1. The kernel of the tree bar,,1
+113.3,Proposition,506,Minimal identities on three generators,113. The operadic bar obstruction for special Jordan identities,113.2. The first special Jordan obstruction,,5
+113.4,Theorem,507,The nine-input special bar quotient,113. The operadic bar obstruction for special Jordan identities,113.2. The first special Jordan obstruction,,10
+113.5,Corollary,508,The matching source of exceptional classes,113. The operadic bar obstruction for special Jordan identities,113.2. The first special Jordan obstruction,,1
+113.6,Proposition,508,Two-colour tests in all arities,113. The operadic bar obstruction for special Jordan identities,113.2. The first special Jordan obstruction,,0
+114.1,Theorem,509,,114. Which paths are lost under specialization,,,3
+114.2,Corollary,510,,114. Which paths are lost under specialization,,,14
+115.1,Theorem,511,First word homology,115. Exterior words and the range of reversible matching homology,115.1. The exterior bimodule of first word homology,,6
+115.2,Proposition,512,,115. Exterior words and the range of reversible matching homology,115.2. The trace comparison and Schur support,,5
+115.3,Lemma,513,,115. Exterior words and the range of reversible matching homology,115.3. Even weights and the last nonzero coefficient,,5
+115.4,Theorem,514,Exact even weights and sharp range,115. Exterior words and the range of reversible matching homology,115.3. Even weights and the last nonzero coefficient,,9
+115.5,Proposition,515,Pointing a matched block,115. Exterior words and the range of reversible matching homology,115.4. The two Jordan obstructions and full-flag pointing,,1
+115.6,Corollary,516,,115. Exterior words and the range of reversible matching homology,115.4. The two Jordan obstructions and full-flag pointing,,1
+116.1,Theorem,517,,116. Paths and cycles in the split root support,,,2
+117.1,Proposition,519,,117. An ordinary fiber with surviving adjoint homology,,,3
+118.1,Theorem,520,Retained Peirce splitting,118. The two retained Peirce factors of the derived Beck envelope,,,8
+118.2,Lemma,520,The ordinary Peirce factors,118. The two retained Peirce factors of the derived Beck envelope,,,1
+118.3,Lemma,521,Mixed unary tensors,118. The two retained Peirce factors of the derived Beck envelope,,,0
+118.4,Lemma,521,The first mixed homology group,118. The two retained Peirce factors of the derived Beck envelope,,,1
+118.5,Example,522,The scalar source,118. The two retained Peirce factors of the derived Beck envelope,,,1
+119.1,Theorem,523,Second Beck syzygies,119. Second Beck syzygies of the rooted matching coefficient,,,7
+119.2,Lemma,525,Exchanges with a symmetric pair,119. Second Beck syzygies of the rooted matching coefficient,119.2. Minimal generators of the second kernel,,1
+119.3,Corollary,526,,119. Second Beck syzygies of the rooted matching coefficient,119.3. The genuine obstruction above weight eight,,1
+119.4,Corollary,526,Generation criterion,119. Second Beck syzygies of the rooted matching coefficient,119.3. The genuine obstruction above weight eight,,0
+120.1,Theorem,527,,120. The weights of the higher Beck syzygies,,,3
+121.1,Theorem,531,,121. Positive Beck operators and products in the rooted complex,,,4
+121.2,Lemma,531,,121. Positive Beck operators and products in the rooted complex,,,3
+121.3,Proposition,532,,121. Positive Beck operators and products in the rooted complex,121.1. The two positions of an even mark,,0
+121.4,Corollary,533,,121. Positive Beck operators and products in the rooted complex,121.1. The two positions of an even mark,,0
+122.1,Lemma,534,,122. Products of rooted matching cycles survive Beck indecomposables,,,7
+122.2,Theorem,535,Detection on disjoint generator spaces,122. Products of rooted matching cycles survive Beck indecomposables,,,2
+122.3,Corollary,535,,122. Products of rooted matching cycles survive Beck indecomposables,,,3
+123.1,Theorem,536,,123. Ordinary Jordan indecomposables of the matching homology,,,8
+123.2,Proposition,537,,123. Ordinary Jordan indecomposables of the matching homology,,,0
+123.3,Corollary,537,,123. Ordinary Jordan indecomposables of the matching homology,,,2
+123.4,Corollary,537,A test on actual Jordan cycles,123. Ordinary Jordan indecomposables of the matching homology,,,0
+124.1,Theorem,538,,124. A commutator homotopy and the residual Beck action,,,3
+124.2,Proposition,538,,124. A commutator homotopy and the residual Beck action,,,0
+124.3,Corollary,539,,124. A commutator homotopy and the residual Beck action,,,1
+125.1,Theorem,539,Finite column support at fixed deficit,125. An odd line and the column support of minimal third homology,,,1
+125.2,Proposition,542,,125. An odd line and the column support of minimal third homology,125.3. Four marks before the operator quotient,,4
+126.1,Theorem,543,,126. Substitutions on pair generators and periodicity on an odd line,,,6
+126.2,Corollary,544,,126. Substitutions on pair generators and periodicity on an odd line,,,0
+127.1,Theorem,544,,127. Asymptotic row and column restrictions on minimal free classes,,,6
+127.2,Corollary,545,,127. Asymptotic row and column restrictions on minimal free classes,,,0
+128.1,Theorem,546,,128. The quartic lifting obstruction for a square-zero family,,,6
+128.2,Proposition,546,,128. The quartic lifting obstruction for a square-zero family,,,2
+128.3,Example,547,,128. The quartic lifting obstruction for a square-zero family,,,0
+129.1,Theorem,547,,129. Rank tests and Peirce symmetries for the first resolved defect,,,6
+129.2,Corollary,548,,129. Rank tests and Peirce symmetries for the first resolved defect,,,0
+129.3,Theorem,548,,129. Rank tests and Peirce symmetries for the first resolved defect,,,0
+129.4,Corollary,549,,129. Rank tests and Peirce symmetries for the first resolved defect,,,1
+130.1,Proposition,549,,130. Two free slots over a zero-product Jordan algebra,130.1. The presentation by two transfers,,5
+130.2,Theorem,550,Two-slot normal form,130. Two free slots over a zero-product Jordan algebra,130.2. Oriented exterior powers and exchange of slots,,5
+130.3,Proposition,551,Exchange of the two labels,130. Two free slots over a zero-product Jordan algebra,130.2. Oriented exterior powers and exchange of slots,,6
+130.4,Corollary,552,,130. Two free slots over a zero-product Jordan algebra,130.3. Two decorations of one colour,,9
+130.5,Proposition,552,,130. Two free slots over a zero-product Jordan algebra,130.4. Insertion at a labelled slot over an odd line,,0
+131.1,Theorem,553,,131. The highest weight of the actual rooted product,,,1
+132.1,Theorem,555,,132. The product subspace in odd weights,,,5
+133.1,Lemma,557,,133. Products of two rooted classes in even weight,133.1. Two Koszul differentials in one set of variables,,5
+133.2,Lemma,558,,133. Products of two rooted classes in even weight,133.1. Two Koszul differentials in one set of variables,,2
+133.3,Theorem,558,,133. Products of two rooted classes in even weight,133.2. The two parity sectors,,3
+133.4,Theorem,560,,133. Products of two rooted classes in even weight,133.4. Weight eight,,1
+134.1,Theorem,562,,134. A pointed cyclic detector in weight eight,,,3
+134.2,Lemma,562,,134. A pointed cyclic detector in weight eight,134.1. The symbol on the quartic generators,,1
+134.3,Lemma,563,,134. A pointed cyclic detector in weight eight,134.2. A nine-flag trace detecting the symmetric sixth power,,1
+135.1,Lemma,566,,135. Localization of the two-pair matching symbol,135.1. Projection and substitution on actual cycles,,1
+135.2,Theorem,567,Localization at the square-cell parameter,135. Localization of the two-pair matching symbol,135.2. Localization and column support,,3
+135.3,Corollary,568,,135. Localization of the two-pair matching symbol,135.2. Localization and column support,,1
+136.1,Theorem,569,Global two-cell kernel,136. The kernel of the global two-cell symbol,,,6
+136.2,Lemma,569,,136. The kernel of the global two-cell symbol,136.1. Second homology of the associative word complex,,1
+136.3,Lemma,570,,136. The kernel of the global two-cell symbol,136.2. The two cubic transfers in the ordered detector,,2
+136.4,Proposition,570,,136. The kernel of the global two-cell symbol,136.3. The universal two-slot space inside the detector,,2
+136.5,Corollary,572,,136. The kernel of the global two-cell symbol,136.4. Identification of the intersection with genuine products,,0
+136.6,Corollary,572,,136. The kernel of the global two-cell symbol,136.4. Identification of the intersection with genuine products,,0
+137.1,Proposition,573,The conormal of the square-zero presentation,137. The ideal of old products and the residual symbol kernel,,,1
+137.2,Theorem,574,,137. The ideal of old products and the residual symbol kernel,,,2
+138.1,Theorem,574,The even-flag trace image,138. The associative trace on an even number of flags,,,5
+138.2,Lemma,576,,138. The associative trace on an even number of flags,138.2. Detecting a cyclic word with two matched pairs,,2
+138.3,Corollary,577,,138. The associative trace on an even number of flags,138.3. The obstruction after choosing an output,,0
+138.4,Corollary,577,Nine inputs,138. The associative trace on an even number of flags,138.3. The obstruction after choosing an output,,4
+139.1,Theorem,578,,139. Pointing the exterior symbol and the genuine comparison kernel,,,3
+139.2,Theorem,579,,139. Pointing the exterior symbol and the genuine comparison kernel,139.1. The difference between the exterior symbol and actual trace homology,,4
+140.1,Lemma,580,,140. Balanced alternating forms and the binary nine-input comparison,,,0
+140.2,Theorem,581,,140. Balanced alternating forms and the binary nine-input comparison,,,11
+140.3,Corollary,581,,140. Balanced alternating forms and the binary nine-input comparison,,,0
+140.4,Corollary,582,,140. Balanced alternating forms and the binary nine-input comparison,,,4
+141.1,Theorem,582,,141. Stable characters of products at fixed column deficit,,,2
+141.2,Proposition,584,,141. Stable characters of products at fixed column deficit,141.1. Two pair cycles with labelled even inputs,,2
+141.3,Remark,584,A symbolic check on four labels,141. Stable characters of products at fixed column deficit,141.1. Two pair cycles with labelled even inputs,,0
+141.4,Lemma,584,,141. Stable characters of products at fixed column deficit,141.2. Recovering the ordinary Specht multiplicities,,2
+142.1,Definition,586,,142. Framed Jordan two-types and the ordinary product obstruction,,,1
+142.2,Theorem,586,,142. Framed Jordan two-types and the ordinary product obstruction,142.1. A representative for each map on top cycles,,10
+142.3,Proposition,587,,142. Framed Jordan two-types and the ordinary product obstruction,142.2. The cohomology class of the extension,,3
+142.4,Theorem,589,,142. Framed Jordan two-types and the ordinary product obstruction,142.3. Prescribing the product of degree-one classes,,0
+142.5,Corollary,589,,142. Framed Jordan two-types and the ordinary product obstruction,142.3. Prescribing the product of degree-one classes,,2
+142.6,Corollary,589,A preferred realization of each admissible product,142. Framed Jordan two-types and the ordinary product obstruction,142.3. Prescribing the product of degree-one classes,,0
+142.7,Example,590,Changing the first Postnikov type,142. Framed Jordan two-types and the ordinary product obstruction,142.3. Prescribing the product of degree-one classes,,0
+143.1,Theorem,591,Ordered associative matching homology,143. Ordered exterior detection for associative matching homology,,,7
+143.2,Lemma,591,,143. Ordered exterior detection for associative matching homology,143.1. The image of the cubic products,,1
+143.3,Lemma,592,,143. Ordered exterior detection for associative matching homology,143.2. A free resolution for the truncated symmetric algebra,,2
+143.4,Proposition,592,,143. Ordered exterior detection for associative matching homology,143.2. A free resolution for the truncated symmetric algebra,,0
+143.5,Lemma,593,,143. Ordered exterior detection for associative matching homology,143.3. The word differential and the dual bar differential,,1
+143.6,Corollary,594,The associative old-product ideal,143. Ordered exterior detection for associative matching homology,143.3. The word differential and the dual bar differential,,0
+144.1,Theorem,595,Kernel after closing,144. Closing the ordered associative detector,,,2
+144.2,Lemma,596,,144. Closing the ordered associative detector,144.1. The incoming root and the exterior syzygy,,1
+144.3,Theorem,597,Associative comparison above weight eight,144. Closing the ordered associative detector,144.2. Reversal and the genuine two-mark comparison,,3
+145.1,Theorem,598,,145. Associative homology detects the same genuine kernel in all remaining arities,,,2
+145.2,Corollary,598,Actual trace on all flags,145. Associative homology detects the same genuine kernel in all remaining arities,,,17
+146.1,Theorem,599,,146. The two-cell Beck module before root reduction,,,0
+146.2,Corollary,600,,146. The two-cell Beck module before root reduction,,,0
+147.1,Theorem,600,,147. Where the old-root lifting term can occur,,,3
+147.2,Theorem,601,,147. Where the old-root lifting term can occur,,,2
+148.1,Theorem,602,,148. The three-pair boundary on binary full flags,,,8
+148.2,Lemma,602,,148. The three-pair boundary on binary full flags,148.1. Three distinguished flags,,7
+148.3,Corollary,604,,148. The three-pair boundary on binary full flags,148.2. Four-pair boundaries,,2
+148.4,Corollary,605,,148. The three-pair boundary on binary full flags,148.2. Four-pair boundaries,,4
+149.1,Theorem,605,The derived pushout,149. Derived base change for the old-product quotient,,,2
+149.2,Proposition,607,,149. Derived base change for the old-product quotient,149.1. The second homology of the comparison,,0
+149.3,Theorem,607,The positive Beck coefficient,149. Derived base change for the old-product quotient,149.1. The second homology of the comparison,,1
+149.4,Theorem,608,,149. Derived base change for the old-product quotient,149.2. Scalar Quillen homology and relative cotangent base change,,2
+149.5,Corollary,608,Relative cotangent comparison,149. Derived base change for the old-product quotient,149.2. Scalar Quillen homology and relative cotangent base change,,0
+150.1,Theorem,609,,150. Enveloping modules and left properness of free extensions,,,2
+150.2,Corollary,610,,150. Enveloping modules and left properness of free extensions,,,2
+151.1,Theorem,612,The first Postnikov class,151. Conormal descent for framed Jordan two-types,151.1. The coefficient of a relator in a cycle,,0
+151.2,Theorem,612,Third cohomology with Beck coefficients,151. Conormal descent for framed Jordan two-types,151.1. The coefficient of a relator in a cycle,,1
+151.3,Theorem,613,Conormal obstruction to descent,151. Conormal descent for framed Jordan two-types,151.2. Restriction to the first stage,,0
+151.4,Proposition,613,Framed two-types over the zero-product algebra,151. Conormal descent for framed Jordan two-types,151.2. Restriction to the first stage,,3
+151.5,Corollary,614,Descent with nontrivial old actions,151. Conormal descent for framed Jordan two-types,151.3. Coefficients with a gap in weights five through eight,,4
+152.1,Theorem,615,,152. A homotopy-pushout test for the residual free class,,,3
+152.2,Corollary,616,,152. A homotopy-pushout test for the residual free class,,,0
+152.3,Example,617,A framed class with no lift at weight eight,152. A homotopy-pushout test for the residual free class,,,0
+152.4,Lemma,617,,152. A homotopy-pushout test for the residual free class,152.1. Central higher Jordan operations and framed two-types,152.1.1. The attaching cycles,6
+152.5,Theorem,618,,152. A homotopy-pushout test for the residual free class,152.1. Central higher Jordan operations and framed two-types,152.1.2. Operations and framed changes of coordinates,9
+152.6,Corollary,619,,152. A homotopy-pushout test for the residual free class,152.1. Central higher Jordan operations and framed two-types,152.1.2. Operations and framed changes of coordinates,1
+152.7,Theorem,620,,152. A homotopy-pushout test for the residual free class,152.1. Central higher Jordan operations and framed two-types,152.1.3. Strict realization and restriction,2
+152.8,Corollary,621,Evaluating the operation on a strict two-type,152. A homotopy-pushout test for the residual free class,152.1. Central higher Jordan operations and framed two-types,152.1.3. Strict realization and restriction,0
+152.9,Example,622,,152. A homotopy-pushout test for the residual free class,152.1. Central higher Jordan operations and framed two-types,152.1.3. Strict realization and restriction,0
+152.10,Corollary,622,,152. A homotopy-pushout test for the residual free class,152.1. Central higher Jordan operations and framed two-types,152.1.3. Strict realization and restriction,1
+152.11,Proposition,623,,152. A homotopy-pushout test for the residual free class,152.2. The linear part of an attaching differential at marked inputs,,4
+152.12,Theorem,623,,152. A homotopy-pushout test for the residual free class,152.2. The linear part of an attaching differential at marked inputs,,8
+152.13,Corollary,625,,152. A homotopy-pushout test for the residual free class,152.2. The linear part of an attaching differential at marked inputs,,2
+152.14,Theorem,626,Four or more distinguished flags,152. A homotopy-pushout test for the residual free class,152.2. The linear part of an attaching differential at marked inputs,,5
+152.15,Proposition,627,,152. A homotopy-pushout test for the residual free class,152.3. Successive arities of minimal Jordan operations,,0
+152.16,Lemma,627,The cubic boundary,152. A homotopy-pushout test for the residual free class,152.3. Successive arities of minimal Jordan operations,,1
+152.17,Proposition,628,,152. A homotopy-pushout test for the residual free class,152.3. Successive arities of minimal Jordan operations,,0
+152.18,Theorem,628,Successors of a minimal generator,152. A homotopy-pushout test for the residual free class,152.3. Successive arities of minimal Jordan operations,,3
+152.19,Corollary,629,,152. A homotopy-pushout test for the residual free class,152.3. Successive arities of minimal Jordan operations,,3
+152.20,Corollary,630,,152. A homotopy-pushout test for the residual free class,152.3. Successive arities of minimal Jordan operations,,0
+153.1,Proposition,630,,153. The first resolved comparison on locally nilpotent sources,,,1
+153.2,Theorem,631,,153. The first resolved comparison on locally nilpotent sources,,,0
+154.1,Theorem,632,,154. Local inner derivations and excision of a column module,,,1
+154.2,Corollary,632,,154. Local inner derivations and excision of a column module,,,0
+155.1,Lemma,633,,155. A partial cyclic derivative for balanced alternating forms,,,3
+155.2,Theorem,634,Balanced integrability criterion,155. A partial cyclic derivative for balanced alternating forms,,,0
+155.3,Corollary,634,,155. A partial cyclic derivative for balanced alternating forms,,,0
+156.1,Theorem,635,,156. Reversal identities for the binary balanced pairing,,,7
+156.2,Corollary,635,,156. Reversal identities for the binary balanced pairing,,,4
+157.1,Theorem,636,,157. A determinant functional on binary Jordan words,,,3
+158.1,Proposition,638,,158. Binary quartic words and the two-row adjoint comparison,158.1. A presentation by decreasing word reductions,,5
+158.2,Proposition,640,,158. Binary quartic words and the two-row adjoint comparison,158.2. The last balanced relations,,13
+158.3,Theorem,642,,158. Binary quartic words and the two-row adjoint comparison,158.3. Rooted diagrams and the first comparison fiber,,24
+159.1,Theorem,642,Failure in homological degree three,159. A free adjoint third class detected by a balanced form,,,23
+159.2,Corollary,644,The first minimal defect,159. A free adjoint third class detected by a balanced form,,,13
+159.3,Corollary,644,,159. A free adjoint third class detected by a balanced form,,,2
+159.4,Theorem,645,,159. A free adjoint third class detected by a balanced form,159.1. Persistence under changes in high weight,,5
+159.5,Corollary,645,,159. A free adjoint third class detected by a balanced form,159.1. Persistence under changes in high weight,,1
+159.6,Theorem,646,,159. A free adjoint third class detected by a balanced form,159.2. The first change under a homogeneous relation ideal,,4
+159.7,Proposition,646,,159. A free adjoint third class detected by a balanced form,159.2. The first change under a homogeneous relation ideal,,18
+159.8,Proposition,647,Two occurrences of an ideal,159. A free adjoint third class detected by a balanced form,159.2. The first change under a homogeneous relation ideal,,0
+159.9,Theorem,648,,159. A free adjoint third class detected by a balanced form,159.2. The first change under a homogeneous relation ideal,,5
+159.10,Corollary,649,,159. A free adjoint third class detected by a balanced form,159.2. The first change under a homogeneous relation ideal,,0
+160.1,Proposition,650,,160. An explicit adjoint cohomology class dual to the obstruction,,,5
+161.1,Theorem,651,,161. Old substitutions and syzygies of the Beck relation module,,,8
+161.2,Corollary,651,,161. Old substitutions and syzygies of the Beck relation module,,,5
+161.3,Theorem,652,The image of the marked spine,161. Old substitutions and syzygies of the Beck relation module,161.1. The marked spine and the first Beck arrow,,6
+161.4,Lemma,654,Exchange of the two distinguished flags,161. Old substitutions and syzygies of the Beck relation module,161.1. The marked spine and the first Beck arrow,,17
+161.5,Corollary,654,,161. Old substitutions and syzygies of the Beck relation module,161.1. The marked spine and the first Beck arrow,,15
+161.6,Theorem,656,,161. Old substitutions and syzygies of the Beck relation module,161.2. Nonlinear substitutions in the binary Beck bar,,7
+161.7,Corollary,657,,161. Old substitutions and syzygies of the Beck relation module,161.2. Nonlinear substitutions in the binary Beck bar,,13
+161.8,Proposition,658,,161. Old substitutions and syzygies of the Beck relation module,161.3. The relation cycle and a single old product,,15
+161.9,Theorem,658,,161. Old substitutions and syzygies of the Beck relation module,161.3. The relation cycle and a single old product,,3
+161.10,Corollary,659,,161. Old substitutions and syzygies of the Beck relation module,161.3. The relation cycle and a single old product,,28
+161.11,Corollary,660,,161. Old substitutions and syzygies of the Beck relation module,161.3. The relation cycle and a single old product,,3
+161.12,Theorem,660,Substitutions over a binary base,161. Old substitutions and syzygies of the Beck relation module,161.3. The relation cycle and a single old product,,3
+161.13,Theorem,661,,161. Old substitutions and syzygies of the Beck relation module,161.4. The determinant survives old substitutions,,11
+161.14,Corollary,662,One fresh old letter over two ordinary generators,161. Old substitutions and syzygies of the Beck relation module,161.4. The determinant survives old substitutions,,3
+161.15,Theorem,663,,161. Old substitutions and syzygies of the Beck relation module,161.5. The ten-flag kernel and the nine-input coefficient,,12
+161.16,Proposition,666,,161. Old substitutions and syzygies of the Beck relation module,161.5. The ten-flag kernel and the nine-input coefficient,,3
+161.17,Theorem,667,,161. Old substitutions and syzygies of the Beck relation module,161.6. Special boundaries on eleven flags,,8
+161.18,Lemma,668,,161. Old substitutions and syzygies of the Beck relation module,161.6. Special boundaries on eleven flags,,1
+161.19,Corollary,669,,161. Old substitutions and syzygies of the Beck relation module,161.6. Special boundaries on eleven flags,,3
+161.20,Theorem,671,,161. Old substitutions and syzygies of the Beck relation module,161.7. The genuine ten-input coefficient,,21
+161.21,Proposition,673,,161. Old substitutions and syzygies of the Beck relation module,161.8. The three-column range on twelve flags,,6
+161.22,Proposition,674,The triangle lift,161. Old substitutions and syzygies of the Beck relation module,161.9. Oriented sextics and the height of the twelve-flag obstruction,,4
+161.23,Lemma,675,Compression on a Specht multiplicity space,161. Old substitutions and syzygies of the Beck relation module,161.9. Oriented sextics and the height of the twelve-flag obstruction,,4
+161.24,Theorem,676,Six-row exclusion and four-generator detection,161. Old substitutions and syzygies of the Beck relation module,161.9. Oriented sextics and the height of the twelve-flag obstruction,,0
+161.25,Theorem,677,,161. Old substitutions and syzygies of the Beck relation module,161.10. The exceptional-identity matching homology on twelve flags,,28
+161.26,Corollary,679,,161. Old substitutions and syzygies of the Beck relation module,161.10. The exceptional-identity matching homology on twelve flags,,2
+161.27,Proposition,679,,161. Old substitutions and syzygies of the Beck relation module,161.10. The exceptional-identity matching homology on twelve flags,,6
+161.28,Theorem,680,,161. Old substitutions and syzygies of the Beck relation module,161.10. The exceptional-identity matching homology on twelve flags,,1
+161.29,Theorem,682,,161. Old substitutions and syzygies of the Beck relation module,161.10. The exceptional-identity matching homology on twelve flags,,6
+161.30,Corollary,683,,161. Old substitutions and syzygies of the Beck relation module,161.10. The exceptional-identity matching homology on twelve flags,,7
+161.31,Theorem,684,,161. Old substitutions and syzygies of the Beck relation module,161.11. Vanishing of the genuine eleven-input coefficient,,5
+161.32,Theorem,685,,161. Old substitutions and syzygies of the Beck relation module,161.12. Generation of twelve-flag identities and the character in arity eleven,,11
+161.33,Theorem,687,,161. Old substitutions and syzygies of the Beck relation module,161.13. Binary substitution through the associator ideal,,20
+161.34,Corollary,687,,161. Old substitutions and syzygies of the Beck relation module,161.13. Binary substitution through the associator ideal,,0
+161.35,Theorem,688,Triangular substitutions at the determinant,161. Old substitutions and syzygies of the Beck relation module,161.13. Binary substitution through the associator ideal,,6
+161.36,Corollary,688,,161. Old substitutions and syzygies of the Beck relation module,161.13. Binary substitution through the associator ideal,,1
+161.37,Corollary,689,,161. Old substitutions and syzygies of the Beck relation module,161.13. Binary substitution through the associator ideal,,1
+161.38,Corollary,689,,161. Old substitutions and syzygies of the Beck relation module,161.13. Binary substitution through the associator ideal,,1
+161.39,Theorem,689,,161. Old substitutions and syzygies of the Beck relation module,161.13. Binary substitution through the associator ideal,,5
+161.40,Theorem,690,,161. Old substitutions and syzygies of the Beck relation module,161.14. Excision by associative multipliers on the first fiber,,6
+161.41,Corollary,691,,161. Old substitutions and syzygies of the Beck relation module,161.14. Excision by associative multipliers on the first fiber,,0
+161.42,Example,691,,161. Old substitutions and syzygies of the Beck relation module,161.14. Excision by associative multipliers on the first fiber,,0
+161.43,Theorem,692,,161. Old substitutions and syzygies of the Beck relation module,161.15. Translation constants of the marked Beck algebra,,3
+161.44,Proposition,694,Simultaneous marked insertions,161. Old substitutions and syzygies of the Beck relation module,161.15. Translation constants of the marked Beck algebra,,0
+161.45,Theorem,695,,161. Old substitutions and syzygies of the Beck relation module,161.15. Translation constants of the marked Beck algebra,,0
+161.46,Corollary,697,,161. Old substitutions and syzygies of the Beck relation module,161.15. Translation constants of the marked Beck algebra,,0
+161.47,Proposition,698,,161. Old substitutions and syzygies of the Beck relation module,161.16. Three distinguished flags and the alternating Beck syzygies,,5
+161.48,Theorem,699,,161. Old substitutions and syzygies of the Beck relation module,161.16. Three distinguished flags and the alternating Beck syzygies,,11
+161.49,Corollary,700,,161. Old substitutions and syzygies of the Beck relation module,161.16. Three distinguished flags and the alternating Beck syzygies,,0
+161.50,Proposition,700,All three-arm Tor groups on an old line,161. Old substitutions and syzygies of the Beck relation module,161.16. Three distinguished flags and the alternating Beck syzygies,,3
+161.51,Corollary,701,,161. Old substitutions and syzygies of the Beck relation module,161.16. Three distinguished flags and the alternating Beck syzygies,,0
+161.52,Theorem,702,,161. Old substitutions and syzygies of the Beck relation module,161.17. The complete three-flag Beck edge in high old arity,,4
+161.53,Corollary,703,,161. Old substitutions and syzygies of the Beck relation module,161.17. The complete three-flag Beck edge in high old arity,,1
+161.54,Theorem,704,,161. Old substitutions and syzygies of the Beck relation module,161.18. Three-arm secondary syzygies with one linear old letter,,5
+161.55,Corollary,706,The first three-flag transgression,161. Old substitutions and syzygies of the Beck relation module,161.18. Three-arm secondary syzygies with one linear old letter,,1
+161.56,Proposition,707,,161. Old substitutions and syzygies of the Beck relation module,161.19. Thirteen flags and two odd generators,,0
+161.57,Corollary,708,One four-generator test for the least arity,161. Old substitutions and syzygies of the Beck relation module,161.19. Thirteen flags and two odd generators,,0
+161.58,Theorem,708,,161. Old substitutions and syzygies of the Beck relation module,161.20. Two old occurrences and the width of the thirteen-flag obstruction,,0
+161.59,Corollary,710,,161. Old substitutions and syzygies of the Beck relation module,161.20. Two old occurrences and the width of the thirteen-flag obstruction,,0
+161.60,Theorem,711,,161. Old substitutions and syzygies of the Beck relation module,161.21. The three-row comparison on thirteen flags,,9
+161.61,Corollary,713,,161. Old substitutions and syzygies of the Beck relation module,161.21. The three-row comparison on thirteen flags,,0
+161.62,Theorem,713,,161. Old substitutions and syzygies of the Beck relation module,161.22. Thirteen flags and the first nonzero rooted arity,,32
+161.63,Theorem,715,,161. Old substitutions and syzygies of the Beck relation module,161.23. Binary sectors and reconstruction of the first nonzero character,,1
+161.64,Corollary,716,Reconstructing the rooted character,161. Old substitutions and syzygies of the Beck relation module,161.23. Binary sectors and reconstruction of the first nonzero character,,3
+161.65,Theorem,717,,161. Old substitutions and syzygies of the Beck relation module,161.24. The exceptional-identity source of the first determinant,,8
+161.66,Corollary,718,,161. Old substitutions and syzygies of the Beck relation module,161.24. The exceptional-identity source of the first determinant,,0
+161.67,Lemma,719,,161. Old substitutions and syzygies of the Beck relation module,161.25. Odd trace lifting and the first determinant kernel,,4
+161.68,Lemma,720,,161. Old substitutions and syzygies of the Beck relation module,161.25. Odd trace lifting and the first determinant kernel,,6
+161.69,Theorem,720,,161. Old substitutions and syzygies of the Beck relation module,161.25. Odd trace lifting and the first determinant kernel,,10
+161.70,Proposition,721,,161. Old substitutions and syzygies of the Beck relation module,161.26. Odd trace lifting offhooks and the thirteen-flag ideal,,1
+161.71,Corollary,722,,161. Old substitutions and syzygies of the Beck relation module,161.26. Odd trace lifting offhooks and the thirteen-flag ideal,,2
+161.72,Theorem,723,,161. Old substitutions and syzygies of the Beck relation module,161.27. The three-row part of the first full-flag character,,6
+161.73,Theorem,724,,161. Old substitutions and syzygies of the Beck relation module,161.28. The first rank-three character from a single weight,,0
+161.74,Corollary,725,,161. Old substitutions and syzygies of the Beck relation module,161.28. The first rank-three character from a single weight,,3
+161.75,Theorem,726,,161. Old substitutions and syzygies of the Beck relation module,161.29. Higher cubic traces and the remaining ternary multiplicities,,4
+161.76,Proposition,727,,161. Old substitutions and syzygies of the Beck relation module,161.29. Higher cubic traces and the remaining ternary multiplicities,,1
+161.77,Corollary,728,,161. Old substitutions and syzygies of the Beck relation module,161.29. Higher cubic traces and the remaining ternary multiplicities,,0
+161.78,Corollary,728,,161. Old substitutions and syzygies of the Beck relation module,161.29. Higher cubic traces and the remaining ternary multiplicities,,3
+161.79,Corollary,729,,161. Old substitutions and syzygies of the Beck relation module,161.29. Higher cubic traces and the remaining ternary multiplicities,,4
+161.80,Theorem,729,,161. Old substitutions and syzygies of the Beck relation module,161.30. The first layer of the weighted comparison,,0
+161.81,Corollary,730,,161. Old substitutions and syzygies of the Beck relation module,161.30. The first layer of the weighted comparison,,13
+161.82,Theorem,730,,161. Old substitutions and syzygies of the Beck relation module,161.31. Realizing every possible preceding connecting image,,11
+161.83,Theorem,731,,161. Old substitutions and syzygies of the Beck relation module,161.31. Realizing every possible preceding connecting image,,7
+161.84,Corollary,732,,161. Old substitutions and syzygies of the Beck relation module,161.31. Realizing every possible preceding connecting image,,0
+161.85,Theorem,733,,161. Old substitutions and syzygies of the Beck relation module,161.31. Realizing every possible preceding connecting image,,3
+161.86,Corollary,734,,161. Old substitutions and syzygies of the Beck relation module,161.31. Realizing every possible preceding connecting image,,1
+161.87,Theorem,734,,161. Old substitutions and syzygies of the Beck relation module,161.31. Realizing every possible preceding connecting image,,1
+161.88,Proposition,735,,161. Old substitutions and syzygies of the Beck relation module,161.32. The actual connecting image on an ordinary nilpotent source,,3
+161.89,Proposition,736,,161. Old substitutions and syzygies of the Beck relation module,161.32. The actual connecting image on an ordinary nilpotent source,,2
+161.90,Theorem,736,,161. Old substitutions and syzygies of the Beck relation module,161.32. The actual connecting image on an ordinary nilpotent source,,1
+161.91,Theorem,737,,161. Old substitutions and syzygies of the Beck relation module,161.33. A finite complex for the third comparison on every ordinary source,,10
+161.92,Corollary,739,,161. Old substitutions and syzygies of the Beck relation module,161.33. A finite complex for the third comparison on every ordinary source,,0
+161.93,Theorem,740,,161. Old substitutions and syzygies of the Beck relation module,161.34. Nilpotent quotients of the actual third comparison kernel,,4
+161.94,Corollary,740,,161. Old substitutions and syzygies of the Beck relation module,161.34. Nilpotent quotients of the actual third comparison kernel,,0
+161.95,Lemma,741,,161. Old substitutions and syzygies of the Beck relation module,161.35. Which truncation retains the ternary class?,,3
+161.96,Lemma,742,,161. Old substitutions and syzygies of the Beck relation module,161.35. Which truncation retains the ternary class?,,1
+161.97,Proposition,743,,161. Old substitutions and syzygies of the Beck relation module,161.35. Which truncation retains the ternary class?,,1
+161.98,Theorem,743,Exact cutoff for the ternary class,161. Old substitutions and syzygies of the Beck relation module,161.35. Which truncation retains the ternary class?,,9
+161.99,Corollary,744,,161. Old substitutions and syzygies of the Beck relation module,161.35. Which truncation retains the ternary class?,,1
+161.100,Theorem,744,,161. Old substitutions and syzygies of the Beck relation module,161.36. The two residual root types at nilpotence class five,,5
+161.101,Proposition,746,Tests on the genuine free source,161. Old substitutions and syzygies of the Beck relation module,161.36. The two residual root types at nilpotence class five,,1
+161.102,Theorem,747,Sharp nilpotence class for failure in degree three,161. Old substitutions and syzygies of the Beck relation module,161.36. The two residual root types at nilpotence class five,,7
+161.103,Theorem,748,,161. Old substitutions and syzygies of the Beck relation module,161.37. Injectivity on every ordinary commutative associative input,,7
+161.104,Lemma,748,Propagation of a marked relation under commutative substitutions,161. Old substitutions and syzygies of the Beck relation module,161.37. Injectivity on every ordinary commutative associative input,,1
+161.105,Corollary,749,,161. Old substitutions and syzygies of the Beck relation module,161.37. Injectivity on every ordinary commutative associative input,,3
+161.106,Lemma,750,,161. Old substitutions and syzygies of the Beck relation module,161.38. The associator filtration and third Quillen homology on polynomial inputs,,1
+161.107,Theorem,751,,161. Old substitutions and syzygies of the Beck relation module,161.38. The associator filtration and third Quillen homology on polynomial inputs,,3
+161.108,Corollary,751,,161. Old substitutions and syzygies of the Beck relation module,161.38. The associator filtration and third Quillen homology on polynomial inputs,,0
+161.109,Theorem,751,,161. Old substitutions and syzygies of the Beck relation module,161.38. The associator filtration and third Quillen homology on polynomial inputs,,1
+161.110,Corollary,752,,161. Old substitutions and syzygies of the Beck relation module,161.38. The associator filtration and third Quillen homology on polynomial inputs,,0
+161.111,Proposition,753,,161. Old substitutions and syzygies of the Beck relation module,161.39. The first two Jordan Quillen groups of polynomial algebras,,3
+161.112,Lemma,753,,161. Old substitutions and syzygies of the Beck relation module,161.39. The first two Jordan Quillen groups of polynomial algebras,,1
+161.113,Theorem,754,,161. Old substitutions and syzygies of the Beck relation module,161.39. The first two Jordan Quillen groups of polynomial algebras,,1
+161.114,Theorem,756,,161. Old substitutions and syzygies of the Beck relation module,161.39. The first two Jordan Quillen groups of polynomial algebras,,2
+161.115,Theorem,757,,161. Old substitutions and syzygies of the Beck relation module,161.40. The two kernels before the first Beck arrow,,4
+161.116,Theorem,758,,161. Old substitutions and syzygies of the Beck relation module,161.41. Detection by the symmetric part of the third Beck Tor,,9
+161.117,Corollary,758,,161. Old substitutions and syzygies of the Beck relation module,161.41. Detection by the symmetric part of the third Beck Tor,,3
+161.118,Proposition,759,,161. Old substitutions and syzygies of the Beck relation module,161.42. Scalar characters and base change in the third Beck Tor,,7
+161.119,Corollary,760,,161. Old substitutions and syzygies of the Beck relation module,161.42. Scalar characters and base change in the third Beck Tor,,5
+161.120,Theorem,760,,161. Old substitutions and syzygies of the Beck relation module,161.42. Scalar characters and base change in the third Beck Tor,,4
+161.121,Corollary,761,,161. Old substitutions and syzygies of the Beck relation module,161.42. Scalar characters and base change in the third Beck Tor,,8
+161.122,Theorem,762,,161. Old substitutions and syzygies of the Beck relation module,161.43. Self-Tor at every scalar character of a free Jordan plane,,12
+161.123,Proposition,764,,161. Old substitutions and syzygies of the Beck relation module,161.43. Self-Tor at every scalar character of a free Jordan plane,,4
+161.124,Theorem,764,,161. Old substitutions and syzygies of the Beck relation module,161.43. Self-Tor at every scalar character of a free Jordan plane,,4
+161.125,Theorem,765,,161. Old substitutions and syzygies of the Beck relation module,161.44. Quadratic jets and Yoneda products at a scalar Beck character,,4
+161.126,Corollary,766,,161. Old substitutions and syzygies of the Beck relation module,161.44. Quadratic jets and Yoneda products at a scalar Beck character,,0
+161.127,Corollary,766,,161. Old substitutions and syzygies of the Beck relation module,161.44. Quadratic jets and Yoneda products at a scalar Beck character,,2
+161.128,Theorem,767,,161. Old substitutions and syzygies of the Beck relation module,161.45. The complete Beck relation edge on an ordinary plane,,3
+161.129,Corollary,769,,161. Old substitutions and syzygies of the Beck relation module,161.45. The complete Beck relation edge on an ordinary plane,,3
+161.130,Corollary,769,,161. Old substitutions and syzygies of the Beck relation module,161.45. The complete Beck relation edge on an ordinary plane,,0
+161.131,Theorem,770,,161. Old substitutions and syzygies of the Beck relation module,161.45. The complete Beck relation edge on an ordinary plane,,5
+161.132,Corollary,771,,161. Old substitutions and syzygies of the Beck relation module,161.45. The complete Beck relation edge on an ordinary plane,,0
+161.133,Theorem,772,,161. Old substitutions and syzygies of the Beck relation module,161.46. The first genuine third Beck syzygy in all generator ranks,,15
+161.134,Corollary,773,,161. Old substitutions and syzygies of the Beck relation module,161.46. The first genuine third Beck syzygy in all generator ranks,,4
+161.135,Theorem,774,,161. Old substitutions and syzygies of the Beck relation module,161.47. The first product substitution on the third Beck Tor,,8
+161.136,Corollary,776,,161. Old substitutions and syzygies of the Beck relation module,161.47. The first product substitution on the third Beck Tor,,0
+161.137,Theorem,777,,161. Old substitutions and syzygies of the Beck relation module,161.48. Nonlinear substitution into a free Jordan plane,,6
+161.138,Theorem,779,,161. Old substitutions and syzygies of the Beck relation module,161.49. The quotient detected on planes and its substitution relations,,2
+161.139,Proposition,779,,161. Old substitutions and syzygies of the Beck relation module,161.49. The quotient detected on planes and its substitution relations,,1
+161.140,Theorem,780,,161. Old substitutions and syzygies of the Beck relation module,161.49. The quotient detected on planes and its substitution relations,,4
+161.141,Theorem,781,,161. Old substitutions and syzygies of the Beck relation module,161.50. A finite right presentation of the quotient detected on planes,,2
+161.142,Lemma,782,,161. Old substitutions and syzygies of the Beck relation module,161.50. A finite right presentation of the quotient detected on planes,,1
+161.143,Theorem,783,,161. Old substitutions and syzygies of the Beck relation module,161.51. Infinite three-row families generated by a single Beck syzygy,,1
+161.144,Theorem,785,,161. Old substitutions and syzygies of the Beck relation module,161.52. Genuine Beck homology on one even and one odd generator,,3
+161.145,Proposition,786,,161. Old substitutions and syzygies of the Beck relation module,161.52. Genuine Beck homology on one even and one odd generator,,1
+161.146,Corollary,787,,161. Old substitutions and syzygies of the Beck relation module,161.52. Genuine Beck homology on one even and one odd generator,,1
+161.147,Theorem,787,,161. Old substitutions and syzygies of the Beck relation module,161.52. Genuine Beck homology on one even and one odd generator,,2
+161.148,Theorem,788,,161. Old substitutions and syzygies of the Beck relation module,161.53. Complete scalar module representations on the free Jordan plane,,6
+161.149,Theorem,789,,161. Old substitutions and syzygies of the Beck relation module,161.53. Complete scalar module representations on the free Jordan plane,,0
+161.150,Theorem,790,,161. Old substitutions and syzygies of the Beck relation module,161.53. Complete scalar module representations on the free Jordan plane,,1
+161.151,Corollary,791,,161. Old substitutions and syzygies of the Beck relation module,161.53. Complete scalar module representations on the free Jordan plane,,0
+161.152,Theorem,791,,161. Old substitutions and syzygies of the Beck relation module,161.54. Beck extensions between two distinct scalar characters,,7
+161.153,Corollary,793,,161. Old substitutions and syzygies of the Beck relation module,161.54. Beck extensions between two distinct scalar characters,,2
+161.154,Corollary,793,,161. Old substitutions and syzygies of the Beck relation module,161.54. Beck extensions between two distinct scalar characters,,0
+161.155,Corollary,793,,161. Old substitutions and syzygies of the Beck relation module,161.54. Beck extensions between two distinct scalar characters,,0
+161.156,Theorem,794,,161. Old substitutions and syzygies of the Beck relation module,161.55. Recovering unordered endpoints from actual Beck extensions,,0
+161.157,Theorem,794,,161. Old substitutions and syzygies of the Beck relation module,161.55. Recovering unordered endpoints from actual Beck extensions,,0
+161.158,Theorem,795,,161. Old substitutions and syzygies of the Beck relation module,161.56. Relations among symmetric Beck spines with fixed output,,4
+161.159,Corollary,796,,161. Old substitutions and syzygies of the Beck relation module,161.56. Relations among symmetric Beck spines with fixed output,,3
+161.160,Theorem,796,,161. Old substitutions and syzygies of the Beck relation module,161.57. The exceptional origin of the entire first layer,,16
+161.161,Corollary,798,,161. Old substitutions and syzygies of the Beck relation module,161.57. The exceptional origin of the entire first layer,,1
+161.162,Theorem,798,,161. Old substitutions and syzygies of the Beck relation module,161.58. Rational exceptional homology on the fourteen-flag type [644],,8
+161.163,Theorem,801,,161. Old substitutions and syzygies of the Beck relation module,161.59. A genuine lift of the reversible three-cycle on [644],,1
+161.164,Corollary,802,,161. Old substitutions and syzygies of the Beck relation module,161.59. A genuine lift of the reversible three-cycle on [644],,1
+161.165,Theorem,802,,161. Old substitutions and syzygies of the Beck relation module,161.59. A genuine lift of the reversible three-cycle on [644],,16
+161.166,Corollary,804,,161. Old substitutions and syzygies of the Beck relation module,161.59. A genuine lift of the reversible three-cycle on [644],,0
+161.167,Corollary,804,,161. Old substitutions and syzygies of the Beck relation module,161.59. A genuine lift of the reversible three-cycle on [644],,4
+161.168,Corollary,805,,161. Old substitutions and syzygies of the Beck relation module,161.59. A genuine lift of the reversible three-cycle on [644],,2
+161.169,Corollary,805,,161. Old substitutions and syzygies of the Beck relation module,161.59. A genuine lift of the reversible three-cycle on [644],,1
+161.170,Corollary,806,,161. Old substitutions and syzygies of the Beck relation module,161.59. A genuine lift of the reversible three-cycle on [644],,0
+161.171,Proposition,807,,161. Old substitutions and syzygies of the Beck relation module,161.60. Centroids and the two differentials at the first cyclic obstruction,,1
+161.172,Proposition,808,,161. Old substitutions and syzygies of the Beck relation module,161.61. Genuine boundaries from gluing a rooted exceptional cycle,,0
+161.173,Theorem,809,,161. Old substitutions and syzygies of the Beck relation module,161.61. Genuine boundaries from gluing a rooted exceptional cycle,,12
+161.174,Corollary,810,,161. Old substitutions and syzygies of the Beck relation module,161.61. Genuine boundaries from gluing a rooted exceptional cycle,,5
+161.175,Corollary,811,,161. Old substitutions and syzygies of the Beck relation module,161.61. Genuine boundaries from gluing a rooted exceptional cycle,,1
+161.176,Theorem,812,,161. Old substitutions and syzygies of the Beck relation module,161.62. Rooting the kernel of the true Beck relation map,,3
+161.177,Theorem,812,,161. Old substitutions and syzygies of the Beck relation module,161.62. Rooting the kernel of the true Beck relation map,,6
+161.178,Proposition,813,,161. Old substitutions and syzygies of the Beck relation module,161.62. Rooting the kernel of the true Beck relation map,,2
+161.179,Theorem,814,,161. Old substitutions and syzygies of the Beck relation module,161.63. Negative spines on the first determinant,,0
+161.180,Theorem,816,,161. Old substitutions and syzygies of the Beck relation module,161.64. Two positive marks and one negative spine type,,1
+161.181,Proposition,817,,161. Old substitutions and syzygies of the Beck relation module,161.64. Two positive marks and one negative spine type,,0
+161.182,Proposition,819,,161. Old substitutions and syzygies of the Beck relation module,161.65. A two-flag projection of quartic attaching cycles,,2
+161.183,Corollary,819,,161. Old substitutions and syzygies of the Beck relation module,161.65. A two-flag projection of quartic attaching cycles,,0
+161.184,Proposition,820,,161. Old substitutions and syzygies of the Beck relation module,161.65. A two-flag projection of quartic attaching cycles,,0
+161.185,Theorem,821,,161. Old substitutions and syzygies of the Beck relation module,161.66. Separating two old inputs in the Beck bar,,8
+161.186,Corollary,824,,161. Old substitutions and syzygies of the Beck relation module,161.66. Separating two old inputs in the Beck bar,,0
+161.187,Lemma,825,,161. Old substitutions and syzygies of the Beck relation module,161.67. The joint quotient of the second Beck Tor by separated old inputs,,1
+161.188,Lemma,826,,161. Old substitutions and syzygies of the Beck relation module,161.67. The joint quotient of the second Beck Tor by separated old inputs,,2
+161.189,Lemma,827,,161. Old substitutions and syzygies of the Beck relation module,161.67. The joint quotient of the second Beck Tor by separated old inputs,,2
+161.190,Theorem,827,,161. Old substitutions and syzygies of the Beck relation module,161.67. The joint quotient of the second Beck Tor by separated old inputs,,3
+161.191,Corollary,829,,161. Old substitutions and syzygies of the Beck relation module,161.67. The joint quotient of the second Beck Tor by separated old inputs,,0
+161.192,Proposition,829,,161. Old substitutions and syzygies of the Beck relation module,161.67. The joint quotient of the second Beck Tor by separated old inputs,,3
+161.193,Corollary,829,,161. Old substitutions and syzygies of the Beck relation module,161.67. The joint quotient of the second Beck Tor by separated old inputs,,0
+161.194,Corollary,830,,161. Old substitutions and syzygies of the Beck relation module,161.67. The joint quotient of the second Beck Tor by separated old inputs,,0
+161.195,Theorem,830,,161. Old substitutions and syzygies of the Beck relation module,161.68. Associative word coordinates for the joint cuts,,1
+161.196,Theorem,832,,161. Old substitutions and syzygies of the Beck relation module,161.69. Annihilator extensions detected by the rooted Beck quotient,,0
+161.197,Proposition,832,,161. Old substitutions and syzygies of the Beck relation module,161.69. Annihilator extensions detected by the rooted Beck quotient,,4
+161.198,Corollary,833,,161. Old substitutions and syzygies of the Beck relation module,161.69. Annihilator extensions detected by the rooted Beck quotient,,0
+161.199,Proposition,833,,161. Old substitutions and syzygies of the Beck relation module,161.69. Annihilator extensions detected by the rooted Beck quotient,,0
+161.200,Proposition,834,,161. Old substitutions and syzygies of the Beck relation module,161.70. The full ternary third comparison kernel at cutoff nine,,6
+161.201,Theorem,836,,161. Old substitutions and syzygies of the Beck relation module,161.70. The full ternary third comparison kernel at cutoff nine,,1
+161.202,Theorem,836,,161. Old substitutions and syzygies of the Beck relation module,161.71. Unit translation and the first two relation weights,,5
+161.203,Corollary,837,,161. Old substitutions and syzygies of the Beck relation module,161.71. Unit translation and the first two relation weights,,0
+161.204,Theorem,837,,161. Old substitutions and syzygies of the Beck relation module,161.72. The ternary comparison kernel at cutoff eight,,12
+161.205,Lemma,839,,161. Old substitutions and syzygies of the Beck relation module,161.73. The eight-step first kernel in arbitrary generator rank,,2
+161.206,Theorem,840,,161. Old substitutions and syzygies of the Beck relation module,161.73. The eight-step first kernel in arbitrary generator rank,,5
+161.207,Theorem,841,,161. Old substitutions and syzygies of the Beck relation module,161.74. Stability of the comparison under a first layer of relations,,2
+161.208,Theorem,842,,161. Old substitutions and syzygies of the Beck relation module,161.75. A nonzero preceding Quillen group at cutoff seven,,8
+161.209,Corollary,844,,161. Old substitutions and syzygies of the Beck relation module,161.75. A nonzero preceding Quillen group at cutoff seven,,1
+161.210,Theorem,845,,161. Old substitutions and syzygies of the Beck relation module,161.76. The sharp six-step cutoff for every ternary first class,,13
+161.211,Corollary,847,,161. Old substitutions and syzygies of the Beck relation module,161.76. The sharp six-step cutoff for every ternary first class,,2
+161.212,Proposition,847,,161. Old substitutions and syzygies of the Beck relation module,161.76. The sharp six-step cutoff for every ternary first class,,0
+161.213,Theorem,848,,161. Old substitutions and syzygies of the Beck relation module,161.77. The four-row first obstruction at cutoffs six and seven,,3
+161.214,Corollary,849,,161. Old substitutions and syzygies of the Beck relation module,161.77. The four-row first obstruction at cutoffs six and seven,,0
+161.215,Proposition,850,,161. Old substitutions and syzygies of the Beck relation module,161.77. The four-row first obstruction at cutoffs six and seven,,5
+161.216,Lemma,851,,161. Old substitutions and syzygies of the Beck relation module,161.77. The four-row first obstruction at cutoffs six and seven,,4
+161.217,Proposition,851,,161. Old substitutions and syzygies of the Beck relation module,161.77. The four-row first obstruction at cutoffs six and seven,,3
+161.218,Corollary,852,,161. Old substitutions and syzygies of the Beck relation module,161.77. The four-row first obstruction at cutoffs six and seven,,3
+161.219,Theorem,853,,161. Old substitutions and syzygies of the Beck relation module,161.78. Homological degrees of free special sources over a plane,,2
+161.220,Corollary,854,,161. Old substitutions and syzygies of the Beck relation module,161.78. Homological degrees of free special sources over a plane,,0
+161.221,Corollary,855,,161. Old substitutions and syzygies of the Beck relation module,161.78. Homological degrees of free special sources over a plane,,0
+161.222,Proposition,855,,161. Old substitutions and syzygies of the Beck relation module,161.79. A binary coefficient test for the four-row cutoff,,1
+161.223,Theorem,856,,161. Old substitutions and syzygies of the Beck relation module,161.79. A binary coefficient test for the four-row cutoff,,1
+161.224,Corollary,857,,161. Old substitutions and syzygies of the Beck relation module,161.79. A binary coefficient test for the four-row cutoff,,3
+161.225,Corollary,858,,161. Old substitutions and syzygies of the Beck relation module,161.79. A binary coefficient test for the four-row cutoff,,0
+161.226,Theorem,859,,161. Old substitutions and syzygies of the Beck relation module,161.80. The sharp six-step first kernel in all generator ranks,,7
+161.227,Corollary,861,,161. Old substitutions and syzygies of the Beck relation module,161.80. The sharp six-step first kernel in all generator ranks,,1
+161.228,Theorem,862,,161. Old substitutions and syzygies of the Beck relation module,161.81. Intersections of the symmetric Beck images,,0
+161.229,Corollary,863,,161. Old substitutions and syzygies of the Beck relation module,161.81. Intersections of the symmetric Beck images,,0
+161.230,Theorem,864,,161. Old substitutions and syzygies of the Beck relation module,161.81. Intersections of the symmetric Beck images,,2
+161.231,Corollary,864,,161. Old substitutions and syzygies of the Beck relation module,161.81. Intersections of the symmetric Beck images,,0
+161.232,Theorem,865,First quadratic variation of the marked determinant,161. Old substitutions and syzygies of the Beck relation module,161.82. Unit translations and substitutions in binary homology,,10
+161.233,Corollary,866,,161. Old substitutions and syzygies of the Beck relation module,161.82. Unit translations and substitutions in binary homology,,1
+161.234,Proposition,866,Weighted gap insertions,161. Old substitutions and syzygies of the Beck relation module,161.82. Unit translations and substitutions in binary homology,,3
+161.235,Corollary,867,Endpoint transfers,161. Old substitutions and syzygies of the Beck relation module,161.82. Unit translations and substitutions in binary homology,,0
+161.236,Theorem,867,Vanishing with two or three remaining letters,161. Old substitutions and syzygies of the Beck relation module,161.82. Unit translations and substitutions in binary homology,,1
+161.237,Corollary,868,,161. Old substitutions and syzygies of the Beck relation module,161.82. Unit translations and substitutions in binary homology,,0
+161.238,Theorem,868,,161. Old substitutions and syzygies of the Beck relation module,161.83. Unit-translation primitives in actual invariant homology,,1
+161.239,Corollary,870,,161. Old substitutions and syzygies of the Beck relation module,161.83. Unit-translation primitives in actual invariant homology,,0
+161.240,Proposition,871,,161. Old substitutions and syzygies of the Beck relation module,161.83. Unit-translation primitives in actual invariant homology,,2
+161.241,Corollary,872,,161. Old substitutions and syzygies of the Beck relation module,161.83. Unit-translation primitives in actual invariant homology,,0
+161.242,Theorem,872,,161. Old substitutions and syzygies of the Beck relation module,161.84. Quadratic variations in odd binary weights,,5
+161.243,Lemma,872,,161. Old substitutions and syzygies of the Beck relation module,161.84. Quadratic variations in odd binary weights,,1
+161.244,Lemma,873,,161. Old substitutions and syzygies of the Beck relation module,161.84. Quadratic variations in odd binary weights,,3
+161.245,Corollary,874,,161. Old substitutions and syzygies of the Beck relation module,161.84. Quadratic variations in odd binary weights,,2
+161.246,Lemma,875,,161. Old substitutions and syzygies of the Beck relation module,161.85. Vanishing of the actual binary adjoint third homology,,2
+161.247,Theorem,875,,161. Old substitutions and syzygies of the Beck relation module,161.85. Vanishing of the actual binary adjoint third homology,,25
+161.248,Corollary,876,,161. Old substitutions and syzygies of the Beck relation module,161.85. Vanishing of the actual binary adjoint third homology,,7
+161.249,Corollary,877,,161. Old substitutions and syzygies of the Beck relation module,161.85. Vanishing of the actual binary adjoint third homology,,2
+161.250,Proposition,877,,161. Old substitutions and syzygies of the Beck relation module,161.86. Splitting the marked comparison over a binary free base,,0
+161.251,Theorem,878,,161. Old substitutions and syzygies of the Beck relation module,161.86. Splitting the marked comparison over a binary free base,,4
+161.252,Corollary,879,,161. Old substitutions and syzygies of the Beck relation module,161.86. Splitting the marked comparison over a binary free base,,0
+161.253,Theorem,879,,161. Old substitutions and syzygies of the Beck relation module,161.87. A fifth comparison cokernel on two zero-product generators,,4
+161.254,Corollary,880,,161. Old substitutions and syzygies of the Beck relation module,161.87. A fifth comparison cokernel on two zero-product generators,,1
+161.255,Corollary,880,,161. Old substitutions and syzygies of the Beck relation module,161.87. A fifth comparison cokernel on two zero-product generators,,2
+161.256,Proposition,881,,161. Old substitutions and syzygies of the Beck relation module,161.88. Two marked relations and the complete first derived evaluation on the plane,,0
+161.257,Theorem,881,,161. Old substitutions and syzygies of the Beck relation module,161.88. Two marked relations and the complete first derived evaluation on the plane,,0
+161.258,Lemma,882,,161. Old substitutions and syzygies of the Beck relation module,161.89. Higher right syzygies of the free homology coefficient,,1
+161.259,Theorem,882,,161. Old substitutions and syzygies of the Beck relation module,161.89. Higher right syzygies of the free homology coefficient,,1
+161.260,Theorem,883,,161. Old substitutions and syzygies of the Beck relation module,161.90. Propagation of a marked class with prescribed first variation,,1
+161.261,Theorem,884,,161. Old substitutions and syzygies of the Beck relation module,161.91. Consecutive old weights and the two marked flags,,3
+161.262,Corollary,885,,161. Old substitutions and syzygies of the Beck relation module,161.91. Consecutive old weights and the two marked flags,,8
+161.263,Corollary,886,,161. Old substitutions and syzygies of the Beck relation module,161.91. Consecutive old weights and the two marked flags,,0
+161.264,Theorem,886,,161. Old substitutions and syzygies of the Beck relation module,161.92. Detection of the first marked determinant insertion,,0
+161.265,Theorem,888,,161. Old substitutions and syzygies of the Beck relation module,161.92. Detection of the first marked determinant insertion,,7
+161.266,Corollary,889,,161. Old substitutions and syzygies of the Beck relation module,161.92. Detection of the first marked determinant insertion,,0
+161.267,Proposition,890,Highest-current criterion for the ordinary character,161. Old substitutions and syzygies of the Beck relation module,161.92. Detection of the first marked determinant insertion,,5
+161.268,Proposition,891,Two character tests for a fixed marked input,161. Old substitutions and syzygies of the Beck relation module,161.92. Detection of the first marked determinant insertion,,1
+161.269,Theorem,893,,161. Old substitutions and syzygies of the Beck relation module,161.93. Four scalar points and all powers of a marked multiplication,,2
+161.270,Lemma,893,,161. Old substitutions and syzygies of the Beck relation module,161.93. Four scalar points and all powers of a marked multiplication,161.93.1. The path functional,2
+161.271,Corollary,895,,161. Old substitutions and syzygies of the Beck relation module,161.93. Four scalar points and all powers of a marked multiplication,161.93.1. The path functional,1
+161.272,Theorem,896,,161. Old substitutions and syzygies of the Beck relation module,161.94. Unordered scalar pairs and the Jacobian of a binary substitution,,4
+161.273,Theorem,897,,161. Old substitutions and syzygies of the Beck relation module,161.94. Unordered scalar pairs and the Jacobian of a binary substitution,,2
+161.274,Corollary,898,,161. Old substitutions and syzygies of the Beck relation module,161.95. Comparison with a commutative module on the binary free base,,1
+161.275,Theorem,899,,161. Old substitutions and syzygies of the Beck relation module,161.96. Polynomial substitutions on actual free homology,,1
+161.276,Proposition,900,,161. Old substitutions and syzygies of the Beck relation module,161.96. Polynomial substitutions on actual free homology,,4
+161.277,Corollary,900,,161. Old substitutions and syzygies of the Beck relation module,161.96. Polynomial substitutions on actual free homology,,0
+161.278,Corollary,900,,161. Old substitutions and syzygies of the Beck relation module,161.96. Polynomial substitutions on actual free homology,,0
+161.279,Corollary,900,,161. Old substitutions and syzygies of the Beck relation module,161.96. Polynomial substitutions on actual free homology,,1
+161.280,Proposition,901,,161. Old substitutions and syzygies of the Beck relation module,161.97. Simultaneous quadratic substitution on all old inputs,,1
+161.281,Theorem,901,,161. Old substitutions and syzygies of the Beck relation module,161.97. Simultaneous quadratic substitution on all old inputs,,0
+A.1,Lemma,911,,Appendix A. Complete signed relations for Jordan modules,,,1
+A.2,Theorem,911,,Appendix A. Complete signed relations for Jordan modules,,,3
+A.3,Lemma,911,,Appendix A. Complete signed relations for Jordan modules,,,1
+A.4,Corollary,912,,Appendix A. Complete signed relations for Jordan modules,,,4
+B.1,Lemma,913,,Appendix B. Relative completion and preservation of a weight range,,,5
+B.2,Theorem,913,,Appendix B. Relative completion and preservation of a weight range,,,21
+B.3,Proposition,914,,Appendix B. Relative completion and preservation of a weight range,,,6
+B.4,Lemma,914,,Appendix B. Relative completion and preservation of a weight range,,,3
+B.5,Remark,914,,Appendix B. Relative completion and preservation of a weight range,,,0
+B.6,Corollary,915,,Appendix B. Relative completion and preservation of a weight range,,,4
+C.1,Lemma,915,,Appendix C. Finite certification of the module envelope,,,1
+C.2,Lemma,916,,Appendix C. Finite certification of the module envelope,,,0
+C.3,Proposition,916,,Appendix C. Finite certification of the module envelope,,,1
+D.1,Proposition,919,One marked input,Appendix D. Marked current modules and their Chevalley–Eilenberg homology,D.1. The one-mark coefficient,,5
+D.2,Lemma,921,,Appendix D. Marked current modules and their Chevalley–Eilenberg homology,D.2. The higher orthogonality input,,7
+D.3,Lemma,921,,Appendix D. Marked current modules and their Chevalley–Eilenberg homology,D.3. Two marks and covariant base change,,0
+D.4,Lemma,922,Covariant base change,Appendix D. Marked current modules and their Chevalley–Eilenberg homology,D.3. Two marks and covariant base change,,9
+D.5,Proposition,922,Two marked inputs,Appendix D. Marked current modules and their Chevalley–Eilenberg homology,D.3. Two marks and covariant base change,,7
+D.6,Lemma,923,The triple overlap,Appendix D. Marked current modules and their Chevalley–Eilenberg homology,D.4. The three-marked Jacobi complex and its overlap,,2
+D.7,Lemma,924,,Appendix D. Marked current modules and their Chevalley–Eilenberg homology,D.5. A common-root contraction and Jacobi strictness,,2
+D.8,Theorem,925,The highest-weight cover and strictness,Appendix D. Marked current modules and their Chevalley–Eilenberg homology,D.5. A common-root contraction and Jacobi strictness,,1
+D.9,Theorem,926,Three marked inputs,Appendix D. Marked current modules and their Chevalley–Eilenberg homology,D.5. A common-root contraction and Jacobi strictness,,3
+E.1,Theorem,927,Support of the homology coefficients,"Appendix E. Polarization, support, and the monogenic total comparison",E.1. Signed evaluation and Schur support,,9
+E.2,Theorem,928,The monogenic comparison kernel,"Appendix E. Polarization, support, and the monogenic total comparison",E.2. One degree-zero generator and the comparison kernel,,6

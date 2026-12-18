@@ -1,0 +1,713 @@
+% !TeX program = xelatex
+% Standalone. Compile with XeLaTeX until cross-references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,longtable,enumitem,fancyhdr,xcolor,needspace,etoolbox}
+\definecolor{ink}{RGB}{24,54,84}
+\usepackage[unicode,bookmarksnumbered,colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlist{leftmargin=1.7em,topsep=4pt,itemsep=2pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\SJ}{\mathsf{SJ}}
+\newcommand{\Ass}{\mathsf{Ass}}
+\newcommand{\Com}{\mathsf{Com}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\CEH}{H^{\mathrm{CE}}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\slie}{\mathfrak{sl}_2}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\toiso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\ms}{\textup{[MS]}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\fancyhead[L]{\small\itshape Two distinguished flags in the first Jordan obstruction}
+\hypersetup{pdftitle={Two distinguished flags in the first Jordan obstruction}}
+\title{\bfseries Two distinguished flags in the first\\ Jordan obstruction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+We compute the exchange-negative part of the first marked-spine image
+in the setting of the research manuscript \ms. On twelve old letters
+the map from balanced pairings to the second Beck Tor group loses precisely
+one copy of each of \([66]\), \([5511]\) and \([633]\).
+The negative \([543]\) survives as a pure spine. The proof uses a
+two-flag map on one-relator trees, modular rank bounds for its nonzero
+components and a rational extension on the full space of trees for its
+zero component. In particular two marked inputs suffice to span the
+entire first obstruction, with the output held fixed.
+\end{abstract}
+
+\section{The question and the answer}\label{sec:answer}
+Let \(k\) be a field of characteristic zero, \(P=\J\) the reduced
+operad of Jordan algebras and \(F_P(V)\) its free algebra on an ordinary
+vector space. Put \(E(V)=\Um(F_P(V))\) and let \(R_i(j)\) be the multilinear
+coefficient on \(j\) letters of \(\Tor_i^{E(V)}(k,k)\), using the
+zero-action augmentation at each end. We write \([\lambda]\) for a
+Specht module. Strings of digits denote partitions with single-digit parts.
+
+Let \(M(j)\) be the multilinear part of the alternating pairing
+\(\omega\) on the free algebra, subject to balance
+\[
+ \omega(ab,c)=\omega(bc,a)=\omega(ca,b).
+\]
+In particular \(\tau(a,b,c)=\omega(ab,c)\) is symmetric and
+\(\omega(ab,c)=-\omega(a,bc)\).
+The map \(\rho\colon M(j)\onto R_2(j)\), \(j\geq3\), is the marked
+coefficient edge of \ms, Propositions 97.1 and 161.8. Denote its kernel by
+\(D(j)\). The pair of distinguished flags consists of the output \(o\)
+and one input \(u\). The other flags are called old letters.
+A pure spine is a bar tree all of whose vertices belong to the path
+from \(o\) to \(u\). The signs \(+\) and \(-\) on the marked space refer
+to exchange of these two flags.
+
+We use the following comparison statements from \ms. In the first arity
+the cyclic coefficient \(\cK_{14}\) has types \([6611]\) and \([644]\),
+each once. Fixing the output gives the thirteen-input coefficient \(G(13)\).
+By Theorems 161.3 and 161.115, Corollary 161.174 and
+Proposition 161.182, the positive marked space consists of pure-spine
+classes. The negative space maps onto \(D(12)\), with kernel the negative
+pure-spine image. The argument below gives an additional way to prove
+both nonzero multiplicities of \(\cK_{14}\). The exclusion of other types
+is needed for completeness of the table.
+
+\begin{theorem}\label{th:answer}
+Under these comparisons, the full set of decisions at a given pair
+of flags is as follows. The last column concerns the negative copy of
+the indicated type.
+\begin{center}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Parent & Old type & \(M(12)\) & \(D(12)\) & \(R_2(12)\) & Pure spine\\
+\midrule
+\([6611]\)&\([66]\)&1&1&0&no\\
+ &\([651]\)&0&0&0&yes\\
+ &\([5511]\)&4&1&3&no\\
+\([644]\)&\([633]\)&4&1&3&no\\
+ &\([543]\)&2&0&2&yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently
+\[
+ D(12)=[66]\oplus[5511]\oplus[633],\qquad
+ \im(\text{negative spines})=[651]\oplus[543].
+\]
+\end{theorem}
+
+The two spaces have the same dimension \(3267\).
+The negative \([651]\) and the absence of a negative \([66]\) spine
+are already in Theorem 161.177 of \ms. The three further decisions answer
+the question on pp.~813--821 and 903. The distinction between a class
+in \(R_2\) and one in the spine image matters. A nonzero projection
+to \(D\) excludes a pure spine for that negative class.
+
+\begin{corollary}\label{cor:marks}
+A single marked input supplies a space of dimension \(12749\).
+Any two different marked inputs, with both signs available, give all
+\(16016\) dimensions. Their images meet in dimension \(9482\).
+In the alternating collision calculation of Proposition 161.181 of \ms,
+the parameter \(q\) equals \(3\).
+\end{corollary}
+\begin{proof}
+The positive dimension is \(9482\), and
+\(\dim[651]+\dim[543]=1155+2112\).
+For two marks, the positive images together with the negative \([651]\)
+leave \([533]\) on the eleven untouched inputs. Its projection to
+the negative \([543]\) has squared norm \(4/9\) by the last row of the
+table on p.~817 of \ms. In particular it is nonzero, which is the condition in Theorem 161.180
+of \ms. Thus the new negative image fills this \(660\)-dimensional
+complement. The intersection has dimension \(2\cdot12749-16016\).
+Finally \(q=[R_2(12):5511]\).
+\end{proof}
+
+\section{A test on ordinary trees}\label{sec:tree}
+Let \(C_0\) have basis the non-plane trivalent trees with fourteen
+labelled external flags. In \(C_1\) one vertex has five incident flags.
+Its decoration is a vector \((a_i)_{i=1}^5\) of sum zero. Write \(J_i\)
+for the sum of the three trivalent resolutions with branch \(i\)
+at the middle and the other four branches paired at the two ends.
+The map
+\[
+ d\colon C_1\longrightarrow C_0,\qquad
+ d(a)=\sum_i a_iJ_i
+\]
+is the cyclic polarized Jordan relation. A bare branch is a single
+external flag. For two ordered bare branches set
+\begin{equation}\label{eq:twoflag}
+ b_{ou}(a)=(a_o-a_u)\,\tau(A,B,C),
+\end{equation}
+where \(A,B,C\) are the remaining branches evaluated in \(P\).
+Set the value to zero if either distinguished branch is not bare.
+This is twice the normalization of (161.70) in \ms.
+
+\begin{lemma}\label{lem:descent}
+The maps \(b_{ou}\) on \(\ker d\) vanish on two-relator boundaries and
+on all substitutions of the quintic and sextic attaching cycles.
+\end{lemma}
+\begin{proof}
+In a surviving term from a two-relator boundary the other relator
+is evaluated inside one of the three old branches, so its image in
+\(P\) vanishes. For the two local cycles it suffices to test the
+pairs of original bare flags. Any substituted tree of size greater
+than one at a chosen flag precludes a contribution. All other
+substitutions act on old inputs of a balanced identity. Equivalently
+one can use the marked root argument of Proposition 161.182 and
+\(D(j)=0\) for \(3\leq j<12\).
+
+Here is a direct finite check of the local step. On six flags split
+them into triples \(X,Y\). Use the sum over cyclic orders
+\((a,b,c)\) of \(X\) of the difference between the pointing at
+\(bc\) and that at \(a\), on branches \(bc,a,Y\), and subtract the
+same expression with \(X,Y\) exchanged. On seven flags use a lift
+alternating on three flags and symmetric on the other four, as
+constructed in \src{local_cycles.py}. It is a cycle on expansion
+and adds fifteen dimensions to the \(210\) old ones. After deleting
+the marked pair, orient a tree by changing sign on crossing each
+internal edge. On four old flags the signed coefficients cancel on
+each split. On five old flags, for each middle label the coefficients
+on its three pairings are equal. Their sum is the corresponding
+\(J_i\), zero in \(M(5)\) by Theorem 161.1 of \ms.
+The calculation in \src{projection_boundaries.py} checks the
+\(15\) and \(21\) possible pairs over the integers.
+\end{proof}
+
+Fix a parent \(\lambda\) and one of its old types \(\mu\). By vertical
+Pieri there is, up to scale, an inclusion
+\[
+ \iota\colon [\mu]\boxtimes\sgn_2\longrightarrow
+ \Res^{S_{14}}_{S_{12}\times S_2}[\lambda].
+\]
+For an equivariant \(f\colon M(12)\to[\mu]\), induce \(\iota f b\) by
+summing over the unordered pairs, giving \(g_f\colon C_1\to[\lambda]\).
+At each pair choose either order. Reversing it changes both signs.
+In terms of a single pointing \(i\) the formula is
+\begin{equation}\label{eq:gpoint}
+ g_f(i)=\sum_{\substack{j\neq i\\ i,j\ {\rm bare}}}
+       \rho_\lambda(\sigma_{ij})\,
+       \iota f\big(\tau(A,B,C)\big).
+\end{equation}
+Here the remaining labels have been put in the first twelve slots,
+and \(\sigma_{ij}\) returns them and \(i,j\) to their given positions.
+Only differences of pointings are used.
+
+\begin{lemma}\label{lem:criterion}
+On a parent occurring once, the negative \(\mu\) is absent from the
+pure-spine image if and only if for some \(f\),
+\[
+ g_f\notin d^*\Hom_{S_{14}}(C_0,[\lambda]).
+\]
+\end{lemma}
+\begin{proof}
+A form kills \(\ker d\) precisely when it extends across \(d\).
+One may average an extension. By Lemma~\ref{lem:descent}, restriction
+to cycles only tests the new relation space at the first arity.
+The identification with the marked obstruction is (161.71)--(161.72)
+in \ms. Induction detects the component in question by multiplicity one.
+Indeed, on a copy of \([\lambda]\), composition of a nonzero projection
+to \([\mu]\boxtimes\sgn_2\) with \(\iota\) is a nonzero scalar multiple
+of an idempotent of rank \(\dim[\mu]\). Summing its conjugates has
+nonzero trace. The equivalence follows from exactness of the marked
+sequence.
+\end{proof}
+
+\section{Two calculations of the old multiplicities}
+\label{sec:old}
+We give details of the rational and finite-field calculations since lifting
+a kernel requires a dimension argument. Write \(Q=P/(x^4)\).
+Rooting at one flag identifies the restriction of \(M(n)\) with
+\(Q(n-1)\), by Theorem 49.1 of \ms. One way to see the extra identity
+is to pair the polarized Jordan relation with a new letter.
+With the middle vertex taken as reference, this gives \(J_i+J_j\) on
+five flags. Such pair sums span the individual \(J_i\) since 2 is
+invertible. In the opposite direction their vanishing enforces every
+polarized relation, including the ones rooted within a branch.
+
+\subsection{Rational computation by multiplication tables}
+In a finite downset of multidegrees, take as possible basis words in
+each new degree the unordered products of basis words of smaller degrees.
+For each unordered quartet impose
+\[
+ (ab)(cd)+(ac)(bd)+(ad)(bc)=0,\qquad
+ c((ab)d)+b((ac)d)+a((bc)d)=0
+\]
+using every distinct choice of \(d\) in the second expression.
+Internal products are already reduced. These are exactly the relations
+needed at the root, since a relation strictly within one factor has
+already been imposed. Rational elimination thus gives an upper bound.
+The computed multiplication table attains it. Every proposed basis
+product evaluates to its own basis vector, every displayed equation
+vanishes and all weights outside the downset can be set to zero.
+
+For content \((a,b,c-1)\), root at a further letter \(t\).
+Fold \(t\) to \(z\) by \(f_0\) and polarize one occurrence of \(z\)
+back to \(t\) by \(p_0\). Since \(f_0p_0=c\,\id\), the balanced
+weight multiplicity is \(\operatorname{tr}(p_0f_0)/c\).
+The term coming from the original root contributes one copy of the
+input. A \(z\) at depth \(l\) with sibling branches \(v_1,\ldots,v_l\)
+in order from the root contributes
+\((-1)^{l+1}L_{v_l}\cdots L_{v_1}z\).
+The calculation in \src{fourth_fold.py} uses exact rational arithmetic,
+including a check of \((p_0f_0)^2=c\,p_0f_0\).
+\begin{center}
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+Rooted content&542&632&551&641&731&821&650&740&830\\
+\midrule
+Dimension&68&35&16&10&3&0&1&0&0\\
+Trace&42&27&10&8&2&0&1&0&0\\
+Balanced multiplicity&14&9&5&4&1&0&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two downsets contain \(1121\) and \(409\) basis words, respectively,
+with the first two and last seven targets grouped as in this table.
+The common denominators in the chosen bases are \(12\) and \(4\).
+The Weyl alternant now gives \(m_{543}=14-5-9+1+1=2\),
+\(m_{633}=9-4-1=4\), and \(m_{552}=5-1-4+1=1\).
+On a plane \(M(12)\) is \(\det^6\), which can also be checked by
+\src{balanced.py}. Restricting to eleven labels gives only \([65]\)
+on that plane, already accounted for by \([66]\). Thus \(m_{651}=0\).
+The rooted \([551]\) has multiplicity \(16-1-10=5\), whence
+\(m_{5511}=5-m_{552}-m_{651}=4\).
+
+\subsection{Signed trivalent coordinates over a prime field}
+The centroid of a tree is its unique vertex with all branches
+smaller than half the number of flags, or the midpoint of the unique
+edge splitting the flags into equal halves. Moving a trivalent origin
+across one edge negates a balanced value. In a bisection use
+\(\omega(A,B)\), with its orientation. For twelve flags keep the
+symmetric \(\tau\) values on triples of sizes at most six, together
+with the pairings of sizes \(6+6\) and \(5+7\). The latter pair is
+convenient for evaluating a pruned bisection later. Impose the
+fourth-power ideal in every branch and
+\(\tau(A,B,C)=\omega(AB,C)\) whenever the indicated pairing is stored.
+For a five-valent center impose \(J_i=0\) for each possible middle
+label. If a paired branch \(xy\) has more than six leaves, recenter
+using
+\[
+ \tau(A,B,xy)=-\tau(AB,x,y).
+\]
+In particular restriction to these coordinates is injective on
+balanced functionals.
+
+Here and below we use the following convention for modular calculations.
+For a standard tableau \(T\), let \(r\) be the content of the box of
+\(i+1\) minus that of \(i\), where content is column minus row.
+In Young's rational seminormal basis,
+\[
+ s_i e_T=r^{-1}e_T+(1+r^{-1})e_{s_iT}
+\]
+with a nonstandard term omitted. Work over \(\Z_{(p)}\), \(p=101\)
+or \(103\). All denominators in this formula and in the finite
+group averages are units. A branch of size at most seven can be
+evaluated in ordinary words. On consecutive letters write \(b_T\)
+for the sum of the words of a binary tree \(T\) with the factor
+\(1/2\) at each product. Equivariant functionals on this branch are
+represented by a vector \(v\) in the ambient Specht module, with
+values \(b_Tv\). Indeed the Jordan branch is the left submodule
+of the regular representation generated by these word sums.
+Restriction of functionals is onto by semisimplicity. Two vectors
+give the same values precisely when their difference lies in the
+common kernel. The simultaneous row reductions for the straight
+shapes in \src{low_arms.py} have the same ranks over \(\Q\) and
+modulo \(101\), and the same calculation works at \(103\).
+Restriction to a consecutive interval decomposes into these
+representations. Thus the coordinate modules can be chosen free
+over the local ring, with reduction equal to the word charts used
+by the calculation.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Old type & Rows after branch constraints & Columns & Nullity modulo \(101\)\\
+\midrule
+\([66]\)&995&48&1\\
+\([651]\)&7006&441&0\\
+\([5511]\)&6664&693&4\\
+\([633]\)&8371&779&4\\
+\([543]\)&10176&1111&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the reduced systems in \src{signed_centroid.py}. Equivalently
+one can impose all the indicated equations simultaneously on the
+ordinary branch coordinates. Eliminating some of them first does
+not change the solution space. The nullities equal the rational
+dimensions just proved. Consequently every solution used modulo
+\(101\) lifts to a balanced functional over \(\Z_{(101)}\).
+Indeed a saturated kernel of a system over a discrete valuation
+ring reduces injectively into the residual kernel, and equal
+dimensions imply surjectivity. The same argument applies at \(103\).
+
+\section{The two nonzero decisions}\label{sec:nonzero}
+We explain how to test the class of \(g_f\) on the smaller centroid
+matrices. The correction of a cochain at a branch is essential. Simply
+discarding the terms with the five-valent vertex away from the center
+need not preserve its class.
+
+\subsection{Removing relations inside a branch}
+In a rooted binary arm with \(r\leq7\) leaves define a linear map \(H_r\)
+into the induced space of an oriented pair and a \(Q(r-2)\) word on
+the other labels. Use zero for \(r<4\). Prescribe its values on the
+rooted Jordan relations as follows. The output is one of the five
+flags. For \(J_d-J_{\rm out}\) with input branches \(a,b,c,d\)
+use zero unless \(d\) is bare. Otherwise, for each bare \(i\) among
+\(a,b,c\), take the pair \((d,i)\) and the product of the two
+remaining branches. A further outer multiplication by \(v\)
+multiplies this word by \(v\) and changes its sign. This rule is just
+\eqref{eq:twoflag} rooted outside the arm, using
+\(\omega(A,vB)=-\omega(vA,B)\).
+
+These prescriptions are consistent. A relation among the prescribed
+rows is a one-relator cycle on at most eight flags. On marking the
+chosen two flags its balanced value belongs to \(D(r-1)=0\) by the
+root projection argument in \ms, Proposition 161.182. For the lowest
+arities one can use directly the local checks of
+Lemma~\ref{lem:descent}. An independent way to obtain the maps is
+to put one unknown on each rooted binary shape, impose its tree
+automorphisms, and use every tree with one formal four-input vertex
+and each choice of \(d\). For \(r=4,5,6,7\) this gives \(4,8,20,48\)
+patterns. The homogeneous space of extensions is the dual ordinary
+Jordan branch. In every straight shape its dimension modulo \(101\)
+is exactly the known rational multiplicity. This is also checked
+in \src{local_prune.py}. The inhomogeneous equations on valid
+functionals therefore admit reductions of rational solutions and
+the choice of their free entries is immaterial.
+
+For a trivalent tree \(T\) let \(\ell_f(T)\) be the sum over its
+centroid branches of the following correction. Apply \(H_r\) in
+the branch, writing \(h\) for the pruned word. At a vertex with
+other branches \(A,B\) apply \(f\) to
+\(\omega(h,AB)=-\tau(h,A,B)\). At an equal edge with other side
+\(A\) apply \(f\) to \(\omega(h,A)\). Insert the oriented pair
+by \(\iota\) and restore the original label order as in
+\eqref{eq:gpoint}. These definitions are independent of an ordering
+of the centroid branches.
+
+If the formal relator is off the centroid, it lies inside one
+centroid branch. The correction for that branch gives its full
+two-flag contribution. All other corrections evaluate a Jordan
+identity in an ordinary branch. Hence \(g_f-\ell_fd\) is zero
+off the centroid. On a central relator its value factors through
+ordinary Jordan operations on all arms. Indeed a change by a branch
+relation is exchanged for an off-center term by a two-relator
+boundary, on which the corrected cochain is zero. The resulting
+class is independent of the extension chosen for \(H_r\), since
+the difference of corrections vanishes on all off-center relations
+and so factors through the degree-zero centroid coordinates.
+
+\subsection{The ranks and their direction}
+Let \(B=\sum_{j=1}^6\operatorname{ch}P(j)\) and write plethysm
+using square brackets. At fourteen flags the zero and one terms
+of the centroid complex have characters
+\[
+ h_3[B]+h_2[\operatorname{ch}P(7)],\qquad s_{41}[B].
+\]
+Write \(M_1\) for the dual first differential and \(G_f\) for the
+column of \(g_f-\ell_fd\). Its rank test is
+\[
+ \rank[\,M_1\mid G_f\,]>\rank M_1.
+\]
+Indeed any primitive of the corrected form must vanish on off-center
+relations and hence descend to the zero term. All dimensions below
+are on multiplicity spaces.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Parent&Vertex&Edge&One&\(\rank M_1\)&\(\dim H_0\)\\
+\midrule
+\([6611]\)&2438&831&16292&3045&224\\
+\([644]\)&3343&1179&20834&4155&367\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To see that the primary ranks are exact in characteristic zero,
+first reduce modulo \(101\) to obtain the displayed lower bounds.
+The dihedral word representation on fourteen flags contains the two
+types with multiplicities \(224\) and \(363\), obtained by averaging
+their characters over the dihedral group. Both multiplicities are
+attained by the special Jordan image. After fixing one flag, the
+quotient of reversible words by special Jordan words vanishes on
+three generators by Cohn's theorem. The two parents have the
+three-row removals \([661]\) and \([643]\), respectively, so neither
+can occur in this quotient. The genuine space also contains four
+independent exceptional copies on \([644]\). Apply the four
+variations of \ms, p.~799, to the nine-flag alternating identity.
+Each variation belongs to the kernel of associative expansion and
+has type \((\det V)^4\otimes\Sym^2 V\) on a three-plane.
+Using a new set of four integer triples in the Albert algebra gives
+the matrix
+\[
+ \begin{pmatrix}
+468&721&651&134\\609&628&387&645\\310&473&565&500\\40&755&251&40
+ \end{pmatrix}\pmod {1009},\qquad \det\equiv755\pmod {1009}.
+\]
+The multiplication table, its integral Jordan identities, the trace
+pairing and the substitutions are in \src{albert.py}.
+This proves the two lower bounds on \(H_0\), hence the matching
+upper bounds on the ranks of \(M_1\).
+
+The following entries are the pairings of a single vector \(v_\lambda\)
+in each middle space with the indicated columns \(G_f\), in the
+basis supplied by the signed calculation. The vector satisfies
+\(M_1^{\mathsf T}v_\lambda=0\) over the prime field.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Parent&Old type&\(p=101\)&\(p=103\)\\
+\midrule
+\([6611]\)&\([66]\)&\(67\)&\(10\)\\
+ &\([5511]\)&\((0,81,5,0)\)&\((0,93,68,0)\)\\
+\([644]\)&\([633]\)&\((34,23,13,53)\)&\((4,41,27,60)\)\\
+ &\([543]\)&\((0,0)\)&\((0,0)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The vectors have \(2385,3343\) nonzero entries at \(101\), and
+\(2386,3339\) at \(103\), respectively. They are supplied as
+sparse integer lists. The checker \src{spine_witness.py} rebuilds
+the cochains and the entire first differential before taking the
+pairings. A nonzero entry gives an additional independent column.
+Since the old forms lift and the original rank equals its rational
+upper bound, the increase holds over \(\Q\). Lemma~\ref{lem:criterion}
+proves the two new nonzero decisions and recovers the \([66]\) case.
+It also supplies independent nonvanishing tests for the two parents.
+The zero entries in the last row require a different argument.
+
+\section{A rational extension for the negative \texorpdfstring{\([543]\)}{[543]}}
+\label{sec:exact}
+We now work on all trivalent trees, including the trees with a
+relator outside the centroid. This permits direct verification of
+a zero class. The recipe is \src{spine-543-rational.json}.
+The proof uses only the two pairs of maps it specifies and the
+identities below.
+
+For each isomorphism type of unlabelled trivalent tree on twelve
+flags take a pair of vectors in \([543]\), representing two maps
+\(F_1,F_2\). Orient by the balanced sign. For each type on fourteen
+flags take a pair of vectors in \([644]\), representing two ordinary
+maps \(Y_1,Y_2\). Use increasing leaf labels on the chosen drawings.
+The stabilizer of a type is generated by internal interchanges of
+isomorphic subtrees, including exchanges of equal branches at a center.
+At a balanced bisection, interchange of the two halves carries sign
+\(-1\). The vectors satisfy all these stabilizers, so they define
+equivariant maps on labelled trees.
+
+For a five-valent tree \(T\), denote its three resolutions with
+middle branch \(i\) by \(T_{i,1},T_{i,2},T_{i,3}\).
+For both columns the tests are
+\begin{align}
+ \sum_{j=1}^3 F_a(T_{i,j})&=0
+   &&\text{on twelve flags, with balanced transport},
+ \label{eq:oldcheck}\\
+ \sum_{j=1}^3 Y_a(T_{i,j})-g_{F_a}(i)&\
+   \text{is independent of \(i\)}
+   &&\text{on fourteen flags}.
+ \label{eq:newcheck}
+\end{align}
+In the first line the orientation starts at the middle vertex of
+the resolution and changes sign on each step to the center.
+For the second line append the two removed boxes in rows one and
+three, in that order, to every tableau of \([543]\). Then apply
+\(1-s_{13}\). This gives the required nonzero \(\iota\).
+Formula~\eqref{eq:gpoint} returns the resulting vectors to the
+original labels.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Flags&Trivalent types&Stabilizer tests&Five-valent types&Pointed sums\\
+\midrule
+12&37&204&69&345\\
+14&135&809&321&1605\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numbers are for pairs of columns. Here are explicit enumeration
+and verification rules. Form unordered rooted binary trees recursively
+by combining two smaller trees, identifying their interchange.
+For the trivalent list use unordered triples with each size strictly
+below one half, and unordered pairs of half size. For the five-valent
+list take \emph{all} unordered quintuples of the given total size.
+There is no size cutoff in that list. Sort by size and then by the
+recursive tree spelling. When carrying an oriented value across a
+bisection respect the order in \(\omega\). At a five-valent tree
+enumerate the three perfect matchings of the four unchosen branches.
+In each term pass to its representative and apply the permutation
+taking its leaves to the specified order.
+
+To verify these computations, run \src{rational_spine.py}. It
+decodes the two maps from the rational recipe, tests a nonzero
+two-rowed minor for the old pair and performs every test in the
+table. The auxiliary local maps enter only in decoding. Their
+construction is unnecessary for the validity of the tests.
+The checker clears common denominators. On a standard swapped
+pair \(T,T'\), a simple transposition sends the two coordinates
+\(A,B\) to
+\[
+ B+(A-B)/r,\qquad A+(A-B)/r,
+\]
+where \(r\) is computed at \(T\). Otherwise the coordinate is
+multiplied by \(1\) or \(-1\). The checker verifies each division
+in integer arithmetic.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:answer}]
+Equation~\eqref{eq:oldcheck} and the stabilizers show that
+\(F_1,F_2\) descend to \(M(12)\). By Section~\ref{sec:old}
+they form a basis of the required two-dimensional space.
+Subtracting any two instances of \eqref{eq:newcheck} gives
+\(Y_a d=g_{F_a}\). Thus every negative \([543]\) test kills
+every one-relator cycle. Lemma~\ref{lem:criterion} places the
+negative copy in the pure-spine image. The old target \([651]\)
+in \(M(12)\) is zero. Together with Section~\ref{sec:nonzero}
+this exhausts the vertical two-strip removals. Exactness of
+\(0\to D(12)\to M(12)\to R_2(12)\to0\) gives the last numerical
+column. All claims over \(\Q\) extend to \(k\).
+\end{proof}
+
+\section{How the rational certificate was found}
+\label{sec:gauge}
+This section concerns construction. The identities in
+Section~\ref{sec:exact} provide a shorter acceptance test.
+Solving \(M_1 y=G_f\) leaves \(367\) parameters. Arbitrary choices
+of a complement can introduce large denominators. Here is a
+normalization adapted to the reversible word quotient.
+
+Let \(c\) be the rotation of the fourteen positions, numbered from
+\(0\), and let \(R_j\) reverse the seven successive positions
+starting at \(j\), with indices modulo \(14\). For a dihedrally
+fixed \(z\in[644]\), the bisection value, extended to ordinary
+words and averaged over both half reversals, is
+\((1+R_0)z/2\). Indeed both halves have at most three rows
+on restriction, so their Jordan word spaces are the reversible
+spaces. Simultaneous reversal is dihedral.
+Put \(u=(1+R_0)z\), so \((1+R_j)z=c^ju\).
+An explicit product for the transposition \((0\ 2)\) has successive
+factors \(R_j\) with indices
+\[
+ 1,3,1,2,3,0,1,0,1,3,2
+\]
+in written order, the rightmost factor acting first.
+Telescoping gives \((1+(0\ 2))z\) from \(u\).
+Conjugate by \(c^2,c^4\) to obtain the next two exchanges on
+\(0,2,4,6\). The signed average on these four positions is zero
+in \([644]\). Thus averaging the telescoping expressions
+\((1-\sgn(\sigma)\sigma)z\) over this \(S_4\) recovers \(z\).
+A final dihedral average defines a retraction onto the \(363\)
+reversible directions. Subtract them, then use four independent
+coordinates to normalize the remaining exceptional kernel.
+
+The files \src{solve_projection.py} and \src{dihedral_gauge.py}
+implement this normalization. Congruences in large prime fields
+give rational candidates by the Chinese remainder algorithm and
+rational reconstruction. The data for the five trivalent and eight
+balanced layouts have a common denominator of bit length \(109\).
+In the compact recipe a key starting with \src{t} or \src{s} stores
+a denominator, indices of standard tableaux and pairs of integer
+numerators. A key starting with \src{h} stores a small auxiliary
+matrix for one ordered arm shape. The checker combines the vectors
+with normalized word sums, adding the local correction to the
+trivalent vectors as described in Section~\ref{sec:nonzero}.
+It then checks the decoded values directly.
+
+\section{Replaying the certificates}
+Run the commands below in the accompanying \src{checks} directory.
+Keep Python assertions enabled. The verification path uses NumPy,
+SciPy, SymPy, python-flint and threadpoolctl. It needs no external
+data folder or accelerator.
+\begin{small}
+\begin{verbatim}
+python fourth_fold.py
+python signed_centroid.py
+python local_cycles.py
+python projection_boundaries.py
+python local_prune.py
+python low_arms.py
+python albert.py
+python spine_witness.py --boundary
+python rational_spine.py
+\end{verbatim}
+\end{small}
+The first seven commands check the old dimensions, the local
+identities, the arm coordinates and the exceptional lower bound.
+The eighth re-creates both first boundaries, checks the saved
+vectors on all their columns and tests the cochains on the next
+boundary. The prime defaults to \(101\). Set the environment
+variable \src{JORDAN_PRIME} to \(103\) for the second set of
+vectors. The last command performs the integer checks of
+Section~\ref{sec:exact}. It uses neither prime.
+
+For a direct rank calculation in addition to checking the vectors,
+the rows with labels \src{6-6-1-1} and \src{6-4-4} in
+\src{flags14-first.csv} give the orientation, dimensions and rank
+targets. The two degree-one widths are \(16292\) and \(20834\).
+The relevant ranks on the next boundary are \(13246\) and
+\(16678\). Each leaves a one-dimensional quotient after the first
+rank is subtracted. This last step bounds the multiplicities from
+above. The two-flag pairings provide the lower bounds independently
+of the exceptional matching differential on fourteen flags.
+
+\begin{thebibliography}{MS}\small\raggedright
+\bibitem[MS]{ms} \emph{Jordan Quillen Homology and Derived Representations:
+Envelopes, TAG--CE Comparisons, and Obstructions}. Research manuscript,
+9 December 2026, 931 pages. The relevant comparison statements are
+in \S\S49, 94--97, 106, 152 and 161. All program names refer to the
+independent verification package accompanying this note.
+\bibitem[KM]{km} I. Kashuba and O. Mathieu, On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://arxiv.org/abs/1910.06841}{arXiv:1910.06841}.
+See \S2 for the reversible-word results used here.
+\bibitem[DH]{dh} V. Dotsenko and I. R. Hentzel,
+On the conjecture of Kashuba and Mathieu about free Jordan algebras,
+\href{https://arxiv.org/abs/2507.00437}{arXiv:2507.00437} (2025),
+Proposition 4.2.
+\end{thebibliography}
+\end{document}

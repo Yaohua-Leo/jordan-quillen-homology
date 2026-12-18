@@ -1,0 +1,3 @@
+Rows, nonzero rows, rational rank, rank mod 1009 312 264 65 65
+Idempotent and positive commutator tests 1248 324
+Vandermonde monomials, value 24 -12

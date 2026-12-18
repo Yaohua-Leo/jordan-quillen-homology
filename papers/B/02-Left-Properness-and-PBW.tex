@@ -1,0 +1,564 @@
+% !TeX program = xelatex
+% Standalone source. Compile with XeLaTeX until references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,enumitem,fancyhdr,needspace,etoolbox,xcolor}
+\definecolor{ink}{RGB}{25,54,78}
+\usepackage[colorlinks,allcolors=ink,unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=2pt}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sch}{\mathbb S}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+
+\newcommand{\Perm}{\mathsf{Perm}}
+\newcommand{\Qr}{Q_{\mathrm r}}
+\newcommand{\Ch}{\mathsf{Ch}}
+\newcommand{\Alg}{\mathsf{Alg}}
+\newcommand{\Free}{\mathcal F}
+\newcommand{\rk}{\mathrm{wt}}
+
+\fancyhead[L]{\small\itshape Left properness and the PBW property}
+\hypersetup{pdftitle={Left properness and the PBW property for operadic algebras},pdfauthor={}}
+\title{\vspace{-1.5em}\bfseries Left properness and the PBW property\\ for operadic algebras}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+Let $P$ be an ordinary connected symmetric operad over a field of
+characteristic zero. We prove that the transferred model category
+of connective differential graded $P$-algebras is left proper exactly
+when the associative enveloping functor for modules has the
+Poincar\'e--Birkhoff--Witt property. It suffices to test first
+derived enveloping homology on finite-dimensional vector spaces
+with zero products. The same criterion decides left properness for
+unbounded complexes. For right permutative algebras the first
+obstruction in weight two is the exterior square. For Jordan
+algebras it occurs in weight three and is the symmetric cube.
+We exhibit a pushout of Jordan algebras on which relative cotangent
+base change fails, even with one old generator.
+\end{abstract}
+
+\section{Free extensions and the main criterion}
+Suppose that $A\to B$ is a quasi-isomorphism of differential graded
+algebras over an operad. Does it remain one after adjoining a new
+generator to both algebras? The part of the extension linear in the
+new letter is the ordinary enveloping algebra for modules. A priori
+one must control every number of occurrences of the letter, as well
+as extensions with a nonzero attaching differential.
+
+We work over a field $k$ of characteristic zero. An ordinary symmetric
+operad $P$ will be called connected if $P(0)=0$ and $P(1)=k$ via the
+unit. We place $P$ in degree zero and use homological grading.
+Write $F_P$ for the free algebra functor and $Z_P(V)$ for the algebra
+on $V$ in which all operations of arity greater than one vanish.
+The associative algebra $U_P(A)$ represents modules in the sense of
+split null extensions $A\ltimes M$. It has a unit. Derivation of $U_P$
+in this paper takes place in its algebra argument.
+
+We use the transferred model structures on $\Alg_P(\Ch_{\geq0}(k))$
+and $\Alg_P(\Ch(k))$ with quasi-isomorphisms as weak equivalences
+\cite{Hin,BM}. Cofibrations are retracts of relative cell extensions.
+In a single stage of such an extension one adjoins free graded
+generators with differential in the old algebra. Left properness means
+that pushout along every cofibration preserves weak equivalences.
+
+\begin{theorem}\label{th:criterion}
+For a connected ordinary symmetric operad $P$ the following conditions
+are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:connect} The category of connective dg $P$-algebras is left proper.
+\item\label{it:inv} $U_P$ preserves all quasi-isomorphisms of connective dg
+$P$-algebras.
+\item\label{it:test} For every finite-dimensional ordinary $V$ one has
+$H_1((\LL U_P)(Z_P(V)))=0$.
+\item\label{it:free} The derivative $\partial P$, with its unmarked inputs,
+is a free right $P$-module.
+\item\label{it:unbd} The category of unbounded dg $P$-algebras is left proper.
+\end{enumerate}
+When these conditions hold, the ordered multilinear coefficient of
+any finite set of new letters preserves all quasi-isomorphisms, including
+those between unbounded algebras.
+\end{theorem}
+
+Khoroshkin \cite[Proposition 1.8 and Theorem 2.4]{Kh} identifies
+$U_P(A)$ with $\partial P\circ_P A$ and identifies
+\ref{it:free} with the functorial PBW property for this envelope.
+In particular the underlying vector space of the envelope then
+depends functorially only on the underlying vector space of $A$.
+Carmona \cite[\S4.3]{Ca} studies relative left properness using
+enveloping operads. The counterexamples in \cite[Propositions 3.2
+and 3.5]{Cc} show that the field assumption alone does not imply
+left properness. Our criterion turns the question for an ordinary
+connected operad into a test on its first right-module relations.
+
+Section~\ref{sec:relations} explains how a single positive derived
+degree detects freeness. Section~\ref{sec:multiple} recovers all
+marked coefficients from the first. Section~\ref{sec:perm} treats
+the example suggested by Tamaroff in \cite[Remark 3.6]{Cc}.
+The last two sections compute a Jordan obstruction on chains and
+trace it to the cotangent complex.
+
+\section{The first right-module relations}\label{sec:relations}
+For a finite label set $S$, define
+\[
+    \partial^qP(S)=P(S\sqcup\{1',\ldots,q'\}).
+\]
+Substitution in the slots of $S$ gives a right $P$-module. For
+$q=1$ composition at the reserved slot gives the product on
+$U_P(A)=\partial P\circ_P A$. More explicitly, form the coproduct
+$A\amalg F_P(kt)$ and retain the summand linear in the closed
+degree-zero letter $t$. Sorting operations by the input occupied by
+$t$ and imposing the old algebra relations gives precisely this
+relative composition. Equivalently, a map to a split null extension
+over $A$ is specified by the image of $t$, so the linear summand is
+the free module on one generator. The associativity of substitution
+is the module law. Coproduct with $F_P(kt)$ is left Quillen
+to the category under that free algebra. The linear summand
+therefore preserves weak equivalences between cofibrant objects.
+This defines $\LL U_P$ without any assumption of left properness.
+
+If either \ref{it:connect} or \ref{it:unbd} holds, apply left properness
+to the free extension $A\to A\amalg F_P(kt)$ and a quasi-isomorphism
+$A\to B$ of connective algebras. The extension is a pushout of
+$F_P(0)\to F_P(kt)$ in either model structure. The induced map on
+coproducts splits according to the number of occurrences of $t$.
+Every summand is therefore a quasi-isomorphism. The linear summand
+proves \ref{it:inv}. Applying \ref{it:inv} to a connective semifree
+replacement of $Z_P(V)$ proves \ref{it:test}.
+
+Let $I$ denote the identity sequence, concentrated in arity one.
+Write $\Qr M=M\circ_P I$ for indecomposables of an ordinary right
+$P$-module. This kills the span of all substitutions by operations
+of arity at least two. Given a symmetric sequence $G$, we write
+$G(V)=\bigoplus_{n\geq0}G(n)\otimes_{k[S_n]}V^{\otimes n}$.
+
+\begin{lemma}\label{lem:evaluate}
+Suppose $R\to Z_P(V)$ is a connective semifree replacement and
+$M$ is an ordinary right $P$-module. There are natural isomorphisms
+\[
+       H_i(M\circ_P R)\cong (\LL_i\Qr M)(V).
+\]
+For $M=\partial P$ the left side is the homology of the derived
+envelope.
+\end{lemma}
+\begin{proof}
+Choose a resolution $B_\bullet\to M$ by free right modules. Such
+resolutions exist by the free--forgetful adjunction, and free right
+modules are projective since the symmetric group rings are semisimple.
+Consider the first-quadrant double complex $B_\bullet\circ_P R$.
+In the resolution direction, write $R^\#=F_P(W)$ after forgetting
+the differential. Then $B_\bullet\circ_P R^\#=B_\bullet(W)$.
+Evaluation is exact, so the augmentation computes $M\circ_P R$.
+
+In the internal direction, $B_j=G_j\circ P$ gives
+$B_j\circ_P R=G_j(R)$. Tensor products over $k$ and finite group
+coinvariants preserve quasi-isomorphisms. Internal homology is
+therefore concentrated in degree zero, with term
+$B_j\circ_P Z_P(V)=(\Qr B_j)(V)$. The bottom face uses the
+augmentation $P\to I$. Exactness of evaluation gives the result,
+and the filtrations converge since each diagonal is finite.
+\end{proof}
+
+\begin{lemma}\label{lem:free}
+An ordinary right module $M$ over a connected operad is free if and
+only if $\LL_1\Qr M=0$. More precisely, if $G=\Qr M$ and
+$G\circ P\to M$ is the free cover obtained from equivariant linear
+lifts of $G$, its kernel $K$ satisfies $\Qr K\cong\LL_1\Qr M$.
+\end{lemma}
+\begin{proof}
+A nonunary substitution strictly raises arity. Induction starting
+at arity zero shows that the chosen lifts generate, and also that a
+module with zero indecomposables is zero. Apply the derived functors
+of $\Qr$ to the short exact sequence with middle term $G\circ P$.
+The map on indecomposables is the identity of $G$, and the free
+module has zero positive derived functors. This gives the
+isomorphism and both implications.
+\end{proof}
+
+If a symmetric sequence evaluates to zero on all finite-dimensional
+$V$, its arity-$n$ space vanishes by taking the coefficient linear in
+each of $n$ distinct basis vectors of $k^n$. Arity zero is detected
+on the zero space. The two lemmas now prove
+\ref{it:test}$\Rightarrow$\ref{it:free}.
+
+\begin{corollary}\label{cor:first}
+Suppose the first kernel $K$ of the free cover of $\partial P$ starts
+in arity $m$. At weight $m$ on $Z_P(V)$, the first derived
+enveloping homology is $K(m)\otimes_{S_m}V^{\otimes m}$, and the
+higher derived enveloping homology vanishes there. In smaller weights
+all positive degrees vanish.
+\end{corollary}
+\begin{proof}
+At its first arity $K$ has no decomposables. Its own free cover is
+an isomorphism through that arity. Repeating this construction, every
+further kernel starts in strictly higher arity. Evaluate this
+resolution as in Lemma~\ref{lem:evaluate}.
+\end{proof}
+
+\section{From one reserved input to all extensions}\label{sec:multiple}
+For symmetric sequences $C,D$ the Cauchy product $C\boxtimes D$
+sums $C(S_1)\otimes D(S_2)$ over ordered disjoint decompositions
+$S=S_1\sqcup S_2$. A right action on each factor defines a right
+action on the product.
+
+\begin{lemma}\label{lem:differ}
+If $\partial P$ is free as a right module, then every $\partial^qP$
+is free as a right module in the remaining inputs.
+\end{lemma}
+\begin{proof}
+Start with $P=I\circ P$. Given an isomorphism
+$\partial^qP\cong G_q\circ P$, place the next reserved label in
+its unique input block. The block containing it is a $\partial P$
+operation, and the other blocks are ordinary $P$-operations. Hence
+\[
+ \partial(G_q\circ P)\cong
+       (\partial G_q\circ P)\boxtimes\partial P .
+\]
+This isomorphism commutes with all old substitutions. The Cauchy
+product of $G\circ P$ and $H\circ P$ is
+$(G\boxtimes H)\circ P$, by sorting the input blocks into the two
+families. Induction proves the assertion. Freeness here keeps the
+reserved labels ordered.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:criterion}]
+Assume \ref{it:free}. For an arbitrary dg $P$-algebra $A$ put
+$U^{(q)}(A)=\partial^qP\circ_P A$. The lemma identifies this complex
+with $G_q(A)$ for some sequence $G_q$. This preserves quasi-isomorphisms
+also for unbounded complexes since over a field every acyclic complex
+is contractible. The comparison map is equivariant under the reserved
+permutations even though the chosen freeness isomorphism need not be.
+
+Adjoin a graded space of cells $W$ to $A$ with attaching differential
+in $A$. Filter the resulting algebra by at most $q$ new occurrences.
+The differential respects the filtration and its attaching part
+strictly lowers it. The graded quotient is
+\begin{equation}\label{eq:gr}
+   U^{(q)}(A)\otimes_{k[S_q]}W^{\otimes q}.
+\end{equation}
+Indeed, present the graded coproduct by free operations on old and
+new letters modulo the old relations. Sorting the latter into the
+unmarked slots gives relative composition, while passing from
+ordered to indistinguishable new slots gives the signed coinvariants
+in \eqref{eq:gr}. This description intertwines the maps induced by a
+change of the old algebra.
+
+For a quasi-isomorphism $A\to B$ the map on \eqref{eq:gr} is a
+quasi-isomorphism by exact coinvariants. Induction on the finite
+filtration stages and exactness of the increasing union give the
+same conclusion on the whole extension. This proof imposes no
+boundedness condition on $W$. Filtered colimits of algebras here
+are computed on complexes, so the result passes to transfinite
+cell extensions. Finally it passes to retracts in the category of
+arrows under the old algebra. This proves \ref{it:connect} and
+\ref{it:unbd} and the assertion on reserved inputs.
+\end{proof}
+
+\begin{remark}
+The equivalence concerns an ordinary operad with no nullary
+operations and only scalar unary operations. The arity induction
+in Lemma~\ref{lem:free} uses both conditions. The argument for
+unbounded algebras uses the connective replacement only in the
+test on $Z_P(V)$.
+\end{remark}
+
+\section{The right permutative operad}\label{sec:perm}
+A quick test for a locally finite operad is
+\begin{equation}\label{eq:quick}
+    \dim P(3)\ \geq\ (\dim P(2))^2 .
+\end{equation}
+Indeed, in a free decomposition $\partial P=G\circ P$ one must have
+$G(1)=P(2)$ and $G(1)\otimes P(2)$ is a summand at arity two.
+More generally the map
+\[
+   P(2)\otimes P(2)\longrightarrow P(3)
+\]
+inserting the second operation in the unreserved input of the
+first must be injective. Its kernel is the full arity-two relation
+space in a free cover. To see this, the additional generators of
+arity two in the cover map isomorphically to a complement of the
+displayed image. No relation is possible in arity zero or one.
+
+For $\Perm$ use the right convention
+\[
+            (xy)z=x(yz)=x(zy).
+\]
+The free algebra on a space $V$ is $V\otimes\Sym V$, with the
+first letter distinguished. The product sends
+$(u\otimes p)(v\otimes q)$ to $u\otimes pvq$. This formula satisfies
+the identities, and every word reduces by the identities to one
+such monomial. Thus $\dim\Perm(n)=n$, contradicting \eqref{eq:quick}
+in arity two. Khoroshkin \cite[\S5.3]{Kh} gives the failure of PBW.
+The following calculation supplies a chain-level answer to the
+question in \cite[Remark 3.6]{Cc}.
+
+\begin{proposition}\label{pr:perm}
+For an ordinary vector space $V$,
+\[
+       H_1\big((\LL U_{\Perm})(Z_{\Perm}(V))\big)_{2}
+              \cong\Lambda^2 V ,
+\]
+where the subscript denotes weight in the old letters. In dimension
+two, adjoining one closed degree-zero letter already exhibits failure
+of left properness.
+\end{proposition}
+\begin{proof}
+Begin a semifree resolution $R\to Z_{\Perm}(V)$ with generators $V$
+in degree zero, weight one, and $b_{uv}$ bilinear in $u,v$ in
+degree one, weight two, with $db_{uv}=uv$. There are no binary
+relations, so this differential is an isomorphism in weight two.
+The products generate the required ideal. Complete by killing
+positive homology with homogeneous cells of old weight at least three.
+
+In $R\amalg F_{\Perm}(kt)$ take the part linear in a closed letter
+$t$ of degree zero. In old weight two its degree-one terms are
+$t b_{uv}$ and $b_{uv}t$, two copies of $V\otimes V$. Their images
+are $t(uv)$ and $(uv)t$. They lie in disjoint summands according as
+$t$ is first or not. The two maps are symmetrization onto $\Sym^2 V$
+and the identity of $V\otimes V$. No degree-two chain has this
+weight and letter count. For independent $x,y$ the class of
+$t(b_{xy}-b_{yx})$ is therefore nonzero. Pushing $R\to Z_{\Perm}(V)$
+out along the free adjunction kills this class.
+\end{proof}
+
+\section{The first Jordan relation}\label{sec:Jordan}
+Write $F=F_{\J}$ for the nonunital Jordan functor. Its commutative
+binary product satisfies
+\begin{equation}\label{eq:j}
+  \sum_{\cyc(a,b,c)}\big(((ab)z)c-(ab)(zc)\big)=0.
+\end{equation}
+For dg algebras we use the Koszul signs of the permutations in
+this identity. We denote multiplication by $v$ by $L_v$.
+
+\begin{proposition}\label{pr:j}
+Let $R\to Z_{\J}(V)$ be a weight-graded semifree resolution, beginning
+with ordinary weight-one letters $V$ and generators $e_{ab}=e_{ba}$
+of degree one and weight two with $de_{ab}=ab$. The first positive
+homology of $U_{\J}(R)$ in old weights at most three is
+\[
+ H_1(U_{\J}(R))_3\cong\Sym^3 V,\qquad
+ abc\longmapsto \left[\sum_{\cyc(a,b,c)}[L_{e_{ab}},L_c]\right].
+\]
+All other positive groups in these weights vanish.
+\end{proposition}
+\begin{proof}
+The claim is independent of the chosen resolution by
+Lemma~\ref{lem:evaluate}. No relation occurs on three letters of a
+commutative nonassociative algebra before \eqref{eq:j}. In the
+resolution with only the displayed cells the differential on
+weight three sends $e_{ab}c$ isomorphically to $(ab)c$.
+Consequently we can take every further generator of weight at
+least four.
+
+Adjoin one closed even letter $t$ and work linearly in $t$.
+In old weight three the degree-one basis on three distinct old
+letters is obtained by choosing their pair $ab$ and one of the
+three binary trees on $e_{ab},c,t$. These nine trees have independent
+images before imposing \eqref{eq:j}. In fact their images are
+exactly the four-leaf trees containing a pair of adjacent old
+leaves. Such a pair is unique since there are only three old leaves.
+A degree-two source would require at least four old leaves.
+
+In the commutative magmatic space on $a,b,c,t$ the four relations
+are obtained by choosing the distinguished letter $z$ of
+\eqref{eq:j}. For $z=t$ all terms have an old pair. For each
+old $z$, the two combs with $t$ in the bottom pair have no old
+pair, occur with coefficient one and occur for this $z$ only.
+Indeed their middle leaf specifies $z$. Thus the intersection
+of the nine-dimensional image with the relation space is exactly
+the line with $z=t$. Its preimage is, up to sign, the displayed
+commutator sum applied to $t$. The line is trivial under the
+permutations of the three old leaves. Exact polarization gives
+$\Sym^3 V$. In old weight two the single degree-one pattern
+$e_{ab}t$ maps injectively to $(ab)t$, and the lower weights have
+no positive chains.
+\end{proof}
+
+On a line $ka$ one obtains the single class $[L_{e_{aa}},L_a]$.
+The ordinary dimensions of the envelopes of a zero-product line
+and of a unital line need not distinguish this example.
+The obstruction arises in a derived degree.
+
+\section{A strict pushout and its cotangent comparison}
+Set $E=\Sym^2 V$, $Z=Z_{\J}(V)$ and $F_0=F(V)$. Consider the span
+\begin{equation}\label{eq:span}
+       X=F(V\oplus sE)\ \longleftarrow\ F_0\
+          \longrightarrow Z,\qquad d(s(ab))=ab .
+\end{equation}
+Here $s$ raises homological degree by one. Write $x_{ab}$ for the
+new generator $s(ab)$ of $X$ to distinguish it from $e_{ab}$ in the
+resolution $R$ in Proposition~\ref{pr:j}. The strict pushout is
+$S=Z\amalg F(sE)$ with zero differential. A homotopy pushout is
+\[
+   Y=X\amalg_{F_0}R\cong R\amalg F(sE_t),\qquad
+          t_{ab}=x_{ab}-e_{ab},\quad dt_{ab}=0.
+\]
+Indeed both arrows out of $F_0$ in the replacement span are
+cofibrations with cofibrant domain. The change of variables is
+invertible in the graded coproduct. The comparison $q:Y\to S$
+is induced by $R\to Z$ and $t_{ab}\mapsto x_{ab}$. Give $t$
+weight two and count each occurrence separately from the old weight.
+
+\begin{theorem}\label{th:push}
+The comparison $q$ is an isomorphism in homology through degree one.
+In weight five its degree-two kernel is naturally
+\[
+       W=\Sym^3V\otimes\Sym^2V .
+\]
+In the same weight the induced map on third Quillen homology is
+split injective with cokernel $W$. After extension to the augmentation
+module, the relative cotangent base-change map for \eqref{eq:span}
+has the same third-degree cokernel in weight five.
+\end{theorem}
+\begin{proof}
+In count zero $q$ is the resolution of $Z$. In count one it is
+\[
+       U_{\J}(R)\otimes sE_t\longrightarrow U_{\J}(Z)\otimes sE .
+\]
+The map in the lowest degree is an isomorphism on homology since
+$H_0U_{\J}(R)=U_{\J}(H_0R)$ by the coequalizer presentation.
+Proposition~\ref{pr:j} computes the kernel in the next degree in
+weights at most five. In count $r\geq2$ the first possible degree
+is $r$. In that degree the letters are $V$ and $t$. A boundary
+replaces a single $e_{ab}$ by $ab$ in such a word. Its span is the
+entire ideal of old products in that count, since every term
+with a designated old pair admits such a lift. This proves the
+assertion about $H_2$, as well as surjectivity on homology in
+all degrees. In particular
+\[
+     [L_{e_{aa}},L_a]t_{aa}\in Y_2
+\]
+gives a nonzero class killed by $q$ for any $a\ne0$.
+
+To compute indecomposables, complete $Y\to S$ to a semifree
+resolution $\widetilde S\to S$ under $Y$, preserving weight and
+count. In degree three and weights at most five the only necessary
+attachments are the generators $h_{abc;uv}$ linear in $W$, with
+\[
+    dh_{abc;uv}=
+       \sum_{\cyc(a,b,c)}[L_{e_{ab}},L_c]t_{uv}.
+\]
+Here the semicolon in the index separates the two symmetric factors.
+They map to zero in $S$. In higher weights choose generators
+on a spanning set of the remaining kernel. Complete in increasing
+degrees. Count zero needs no attachments, and surjectivity on
+homology persists because every class of $S$ is represented by
+an old degree-zero word with closed $t$'s.
+
+Before attaching the $h$ there are no degree-three chains of
+weight five and count one. Their differentials are independent in
+homology at the preceding stage. There is therefore no cycle with
+a nonzero linear $h$ component for any degree-four cell to hit.
+The differentials of the $h$ are decomposable. With
+$Q(A)=A/A^2$ we obtain in weight five
+\[
+  H_3Q(\widetilde S)=H_3Q(R)\oplus W,\qquad
+  H_3Q(Y)=H_3Q(R).
+\]
+The splitting is the count decomposition, and the map is the first
+inclusion. The identifications are natural since the only required
+attachments in this weight are the displayed functorial ones.
+
+For the relative assertion let $L_{D/C}$ denote the Jordan
+cotangent complex. For the cofibrant bases used here, a semifree
+model $R_D\to D$ under $C$ gives the complex
+$U_{\J}(D)\otimes_{U_{\J}(R_D)}\Omega_{R_D/C}$. In particular
+we extend coefficients to the target algebra even when it is
+not cofibrant. On the derived square, the universal property
+of derivations gives
+\[
+    L_{Y/X}\simeq U_{\J}(Y)\otimes_{U_{\J}(R)}\Omega_{R/F_0}.
+\]
+The relative differentials of a semifree extension are semifree
+modules on the differentials of the new generators, filtered in
+the attaching order. Thus this tensor also computes derived
+extension. Base change along $Y\to S$ identifies the map from
+$U_{\J}(S)\otimes^{\LL}_{U_{\J}(Z)} L_{Z/F_0}$ to $L_{S/X}$
+with the comparison from $L_{Y/X}$ after extension. Tensoring
+with the augmentation module computes the map
+\[
+             Q(Y)/Q(X)\longrightarrow Q(\widetilde S)/Q(X).
+\]
+Indeed a derivation into a module with trivial action kills all
+products. The inclusions of $Q(X)$ are injective on graded spaces
+and this complex has degrees zero and one only. The homology
+sequence in degree three therefore gives exactly the map computed
+above.
+\end{proof}
+
+The argument isolates the weight needed to detect failure.
+For every nonzero $V$ it yields a concrete difference both in the
+pushout itself and in its linearization over the augmentation.
+The rank-one case already distinguishes ordinary base change from
+homotopy base change.
+
+\Needspace{13\baselineskip}
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{BM} C. Berger and I. Moerdijk, On the derived category of an algebra over an operad,
+\emph{Georgian Math. J.} \textbf{16} (2009), 13--28.
+\href{https://arxiv.org/abs/0801.2664}{arXiv:0801.2664}.
+\bibitem{Ca} V. Carmona, Enveloping operads and applications,
+\href{https://arxiv.org/abs/2407.18190v2}{arXiv:2407.18190v2} (2025).
+\bibitem{Cc} V. Carmona, Correction to: New model category structures for
+algebraic quantum field theory, \emph{Lett. Math. Phys.} (2026).
+\href{https://doi.org/10.1007/s11005-026-02114-3}{doi:10.1007/s11005-026-02114-3}.
+\bibitem{Hin} V. Hinich, Homological algebra of homotopy algebras,
+\emph{Comm. Algebra} \textbf{25} (1997), 3291--3323.
+\href{https://arxiv.org/abs/q-alg/9702015}{arXiv:q-alg/9702015}.
+See also the \href{https://arxiv.org/abs/math/0309453}{erratum}.
+\bibitem{Kh} A. Khoroshkin, PBW property for associative universal enveloping
+algebras over an operad, \emph{Int. Math. Res. Not. IMRN} (2022), no.~4.
+\href{https://arxiv.org/abs/1807.05873v3}{arXiv:1807.05873v3}.
+\end{thebibliography}
+\end{document}

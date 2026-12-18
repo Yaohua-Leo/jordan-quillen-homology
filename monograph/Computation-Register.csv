@@ -1,0 +1,95 @@
+﻿Name in manuscript,PDF pages,Supplied,Verification route,Independent programs,Coverage
+check_balanced_functional.py,637,No,Direct replacement,balanced.py,Full balance and the specified nonzero evaluations.
+check_ten_flag_chain_characters.py,665,No,Independent reconstruction,ten_flags.py,"Orbits, characters and final ranks of (161.12)."
+ten_flag_necklace_orbit_matrices.json,665,No,Independent reconstruction,ten_flags.py,"Orbits, characters and final ranks of (161.12)."
+check_ten_flag_necklace_ranks.py,665,No,Independent reconstruction,ten_flags.py,"Orbits, characters and final ranks of (161.12)."
+eleven_flag_trace_exceptional_lift.py,668,No,Alternative proof,"centroid.py, run_centroid.py",Eleven-flag vanishing via the genuine tree quotient. No claim on this individual submatrix.
+eleven_flag_trace_genuine_out.py,668,No,Alternative proof,"centroid.py, run_centroid.py",Eleven-flag vanishing via the genuine tree quotient. No claim on this individual submatrix.
+eleven_flag_trace_global_character.py,670,No,Alternative proof,"centroid.py, run_centroid.py",Eleven-flag vanishing via the genuine tree quotient.
+n12_triangle_lift_identity.py,675,No,Alternative proof,"centroid.py, run_centroid.py",Twelve-flag vanishing via the genuine tree quotient.
+n12_height_six_replay.py,677,No,Alternative proof,"centroid.py, run_centroid.py",Twelve-flag vanishing via the genuine tree quotient.
+n12_trace_exceptional.py,678,No,Related check,"pieri.py, calibrate.py, branch_bounds.py",Eleven-flag exceptional charts and actual character bounds.
+n12_trace_local_hyperplanes.py,678,No,Related check,"pieri.py, calibrate.py, branch_bounds.py",Eleven-flag exceptional charts and actual character bounds.
+n12_trace_refine.py,679,No,Related check,"pieri.py, calibrate.py",Genuine insertion charts.
+n12_trace_missing.py,"680, 682",No,Related check,"missing.py, branch_bounds.py",Reversible quotient bases through eleven compressed flags.
+n12_trace_connecting.py,682,No,Alternative proof,"centroid.py, run_centroid.py",Twelve-flag vanishing. Connecting submatrices and specific witnesses are separate.
+n12_trace_certificate.py,"682, 683",No,Alternative proof,"centroid.py, run_centroid.py",Twelve-flag vanishing. Connecting submatrices and specific witnesses are separate.
+n12_trace_new_paths.py,684,No,Related check,pieri.py,Path corrections on 4431 and 43311.
+n12_final_two_20261125.py,685,No,Alternative proof,"centroid.py, run_centroid.py",Twelve-flag vanishing.
+n14_exceptional_generation_certificate.py,686,No,Partial reconstruction,"pieri.py, calibrate.py, branch_bounds.py","Generated charts through eleven flags, upper presentation through twelve, and exact dimensions."
+n14_glennie_generation.py,686,No,Partial reconstruction,"pieri.py, calibrate.py, branch_bounds.py","Generated charts through eleven flags, upper presentation through twelve, and exact dimensions."
+n13_three_arm_one_y_groebner.py,706,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing. The intermediate auxiliary ranks are not used.
+n13_three_arm_one_y_action.py,706,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing. The intermediate auxiliary ranks are not used.
+n13_binary_odd_20261125.py,707,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing.
+n13_width_eight_hook.py,710,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing.
+n13_trace_missing.py,710,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing.
+n13_three_arm_two_y_old_substitutions.py,711,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing.
+n13_trace_special_connecting.py,713,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing.
+n13_trace_three_rows.py,713,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing.
+n13_first_arity_certificate.py,715,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing.
+n14_binary_odd_20261125.py,"716, 718",No,Alternative proof,large_centroid.py,"Fourteen-flag bounds across all partitions, without hook exclusions."
+n14_first_character_reconstruction.py,717,No,Direct replacement,characters.py,Irreducible reconstruction rank tests.
+n14_trace_first_layer.py,"718, 726",No,Alternative proof,large_centroid.py,Fourteen-flag multiplicities via two centroid boundaries.
+n14_trace_companion_certificate.py,718,No,Alternative proof,large_centroid.py,Fourteen-flag multiplicities via two centroid boundaries.
+n14_trace_ideal_companions.py,721,No,Alternative proof,large_centroid.py,Fourteen-flag exclusion without these companion matrices.
+n14_companion_rank_certificate.py,721,No,Alternative proof,large_centroid.py,Fourteen-flag exclusion without these companion matrices.
+n13_nonhook_last_two.py,722,No,Alternative proof,"centroid.py, run_centroid.py",Thirteen-flag vanishing.
+n14_three_row_ideal_bounds_20261125.py,723,No,Alternative proof,"large_centroid.py, spine_witness.py",Three-row coefficients determined on the actual cyclic complex.
+n14_three_row_certificate_20261125.py,724,No,Alternative proof,"large_centroid.py, spine_witness.py",Three-row coefficients determined on the actual cyclic complex.
+n14_three_arm_two_y_through9_20261125.json,725,No,Alternative proof,large_centroid.py,No use of the separate three-arm basis.
+n14_ternary_parent_ideals.py,726,No,Alternative proof,"large_centroid.py, characters.py",Full-flag bounds and three-plane dimensions.
+check_ternary_first_character.py,726,No,Alternative proof,"large_centroid.py, characters.py",Full-flag bounds and three-plane dimensions.
+n14_verified_joint_bounds_20261126.py,729,No,Alternative proof,large_centroid.py,Parent exclusions by the centroid calculation.
+commutative_quintic_alternator_nine.py,749,No,Independent reconstruction,polynomial.py,"Alternator rank in arity nine, independently selected minor."
+check_polynomial_quillen_second.py,755,No,Direct replacement,polynomial.py,Rational ranks and all refinement tests through weight eight.
+check_binary_beck_third_generator_20261130.py,769,No,Partial reconstruction,"marked.py, massey.py, low_arms.py",Signed old contexts here are separate from the verified integral attachment.
+check_binary_weight_eight_attachment.py,770,No,Direct replacement,massey.py,"Reconstructs the printed integral cycle, incoming boundaries and both bar faces."
+free_beck_weight_seven_20261201.mjs,773,No,Direct replacement,low_arms.py,Rational fourth-power ranks and inverse characters.
+free_beck_weight_eight_20261201.mjs,773,No,Direct replacement,low_arms.py,Rational fourth-power ranks and inverse characters.
+first_cherry_differential_symbol_20261201.mjs,775,No,Direct replacement,cherry.py,"Rational ranks in the special image, word pairings and Pieri traces."
+free_beck_weight_nine_20261201.mjs,775,No,Direct replacement,cherry.py,"Rational ranks in the special image, word pairings and Pieri traces."
+verify_glennie_fourth_power_332_20261201.mjs,775,No,Not replayed,,The explicit additional Albert functional is separate from the proven dimension squeeze.
+mixed_hook_bar_lower_20261201.py,786,No,Independent reconstruction,"mixed.py, mixed_flags.py","Rational signed balanced reductions, low character checks and the three positive bounds via seventeen fifteen-flag blocks."
+mixed_hook_true_envelope_20261201.mjs,786,No,Independent reconstruction,"mixed.py, mixed_flags.py","Rational signed balanced reductions, low character checks and the three positive bounds via seventeen fifteen-flag blocks."
+n14_global_missing_bounds.py,797,No,Alternative proof,"large_centroid.py, missing_faces.py",All flag types by centroid. Missing-word maps separately checked on 644.
+n14_global_ideal_bounds.py,797,No,Alternative proof,"large_centroid.py, missing_faces.py",All flag types by centroid. Missing-word maps separately checked on 644.
+check_first_exceptional_support.py,"797, 798",No,Direct replacement,characters.py,Littlewood--Richardson ranks and Pieri minor.
+verify_n14_broad_genuine_joint_20261126.py,798,No,Alternative proof,"large_centroid.py, characters.py",All flag types without broad genuine gluing.
+n14_644_albert_primary_20261126.json,799,No,Independent reconstruction,albert.py,New integer triples and determinant 755 at 1009. Printed determinant checked separately.
+n14_644_albert_certificate.py,799,No,Independent reconstruction,albert.py,New integer triples and determinant 755 at 1009. Printed determinant checked separately.
+n14_644_rational_pieri.py,800,No,Independent reconstruction,"calibrate.py, pieri.py, exceptional.py",Rational interpolation and the rank 121 incoming computation.
+n14_644_d3_exact_rational.json,800,No,Independent reconstruction,"calibrate.py, pieri.py, exceptional.py",Rational interpolation and the rank 121 incoming computation.
+n14_644_exact_incoming.py,800,No,Independent reconstruction,"calibrate.py, pieri.py, exceptional.py",Rational interpolation and the rank 121 incoming computation.
+n14_644_rank_replay.py,800,No,Independent reconstruction,"calibrate.py, pieri.py, exceptional.py",Rational interpolation and the rank 121 incoming computation.
+n14_644_reversible_cubic_Q.py,802,No,Direct replacement,cubic_trace.py,The 64 signed terms by two exterior algorithms.
+n14_644_rank162_independent.mjs,803,No,Independent reconstruction,"missing.py, missing_faces.py","Full missing differentials at 1009, without the printed sample."
+n14_644_d5_only_mod1009.json,803,No,Independent reconstruction,"missing.py, missing_faces.py","Full missing differentials at 1009, without the printed sample."
+n14_644_rank162_joint_mod1013.json,803,No,Independent reconstruction,"missing.py, missing_faces.py","Full missing differentials at 1009, without the printed sample."
+n14_644_check_rank_witnesses.mjs,803,No,Independent reconstruction,"missing.py, missing_faces.py","Full missing differentials at 1009, without the printed sample."
+n14_centroid_characters_20261201.mjs,808,No,Direct replacement,centroid_characters.py,Exact plethysm multiplicities.
+n14_centroid_edge_pivots_20261201.mjs,808,No,Not needed,"centroid_characters.py, large_centroid.py",The printed cancellations are arithmetically consistent. Full uncontracted maps were used instead.
+n14_rooted_quartic_joint_20261201.mjs,809,No,Alternative proof,large_centroid.py,All fourteen-flag bounds via the two uncontracted centroid maps.
+n14_genuine_5311_two_roots_1013_20261201.mjs,810,No,Alternative proof,"large_centroid.py, characters.py",Main result independently. Arithmetic of the 24-row bound checked separately.
+m12_fourth_power_folded_20261201.mjs,814,No,Independent reconstruction,"fourth_fold.py, signed_centroid.py",Full rational fold traces in a new basis and a separate finite-field calculation.
+negative_651_mark_ranks_20261201.mjs,816,No,Direct replacement,mark_ranks.py,Negative 651 ranks and additional 543 ranks by modular projections and rational bounds.
+check_cutoff8_word_minors_20261130.mjs,839,No,Alternative proof,true_cut.py,The stronger class-six threshold implies persistence. No claim about individual class-eight rank tables.
+verify_ternary_cutoff8_exceptional_20261130.py,839,No,Alternative proof,true_cut.py,The stronger class-six threshold implies persistence. No claim about individual class-eight rank tables.
+verify_cutoff8_ordered_glennie_kernel.py,840,No,Alternative proof,true_cut.py,Cutoff conclusion only.
+cutoff7_operator_rows_20261130.mjs,843,No,Alternative proof,true_cut.py,Cutoff conclusion only.
+check_cutoff7_word_ranks_20261130.mjs,843,No,Alternative proof,true_cut.py,Cutoff conclusion only.
+verify_ternary_cutoff7_exceptional_20261130.py,843,No,Alternative proof,true_cut.py,Cutoff conclusion only.
+check_cutoff7_binary_ranks_20261130.mjs,844,No,Alternative proof,true_cut.py,Cutoff conclusion only.
+check_cutoff6_word_bounds_20261201.mjs,845,No,Alternative proof,true_cut.py,Direct quadratic face in genuine Jordan coordinates.
+verify_cutoff6_decomposable_beck_cycles_20261201.mjs,846,No,Independent reconstruction,"beck_relations.py, lowerings.py",Independent integral cycles and lower bounds on their projections.
+check_integral_binary_cycles.mjs,846,No,Independent reconstruction,"beck_relations.py, lowerings.py",Independent integral cycles and lower bounds on their projections.
+check_four_row_cutoff_word_faces_20261201.mjs,849,No,Alternative proof,true_cut.py,Direct quadratic face in genuine Jordan coordinates.
+check_four_row_cutoff_substitutions_20261201.mjs,850,No,Independent reconstruction,lowerings.py,All fifteen independent four-row projections.
+check_four_row_cutoff_true_word_faces_20261201.mjs,851,No,Alternative proof,true_cut.py,Direct genuine face avoids the tetrad lifting test.
+check_four_row_tetrad_coefficients.mjs,851,No,Alternative proof,true_cut.py,Direct genuine face avoids the tetrad lifting test.
+check_four_row_exceptional_quadratic_faces_20261201.mjs,852,No,Alternative proof,true_cut.py,Direct genuine face avoids the exceptional corrections.
+check_two_mark_exceptional_commutators_20261201.mjs,855,No,Not replayed,,Auxiliary two-mark commutator test.
+check_lower_tetrad_faces.mjs,859,No,Not replayed,,Auxiliary weight-twelve face computations.
+lower_tetrad_rank.mjs,859,No,Not replayed,,Auxiliary weight-twelve face computations.
+four_letter_section.mjs,861,No,Alternative proof,"true_cut.py, characters.py",Genuine rank independently. Only the displayed five-by-five matrix arithmetic uses the printed entries.
+check_four_row_tetrad_albert.mjs,861,No,Alternative proof,"true_cut.py, characters.py",Genuine rank independently. Only the displayed five-by-five matrix arithmetic uses the printed entries.
+check_four_point_tetrahedral_current.py,895,No,Direct replacement,tetrahedron.py --all --exchange,"Ranks, signed orbits, idempotents, commutators, all endpoint profiles."

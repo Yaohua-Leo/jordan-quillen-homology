@@ -1,0 +1,1173 @@
+% !TeX program = xelatex
+% Standalone source. Compile with XeLaTeX until references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{tikz,booktabs,array,enumitem,fancyhdr,needspace,etoolbox,xcolor}
+\definecolor{ink}{RGB}{25,54,78}
+\usepackage[colorlinks,allcolors=ink,unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=2pt}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sch}{\mathbb S}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+
+\newcommand{\Ten}{\operatorname{T}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Weyl}{\mathbb W}
+\newcommand{\frl}{\mathfrak l}
+\newcommand{\frn}{\mathfrak n}
+\newcommand{\bal}{\mathcal K}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\rk}{\mathrm{wt}}
+\newcommand{\gJ}{\mathfrak g}
+\newcommand{\de}{\delta}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\op}{\mathrm{op}}
+
+\fancyhead[L]{\small\itshape Generators and growth in Jordan Lie homology}
+\hypersetup{pdftitle={Two and three generators in the Lie homology of free Jordan algebras},pdfauthor={}}
+\title{\vspace{-1.5em}\bfseries Two and three generators in the Lie homology\\ of free Jordan algebras}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+The external adjoint representation occurs in weight $n$ in
+the third homology of the Tits--Allison--Gao Lie algebra of a
+free Jordan algebra precisely when $n\geq13$ and there are at
+least three ordinary generators. We prove the all-weight
+vanishing on two generators by a filtration of reversible
+words by powers of the commutator ideal. For every $d\geq0$
+the Specht module of shape $(6+d,6,1)$ occurs in weight
+$13+d$ with multiplicity $1+\lfloor d/2\rfloor$. A functional
+on pairs of paths in the complete graph on four vertices
+identifies a current homology module with the global Weyl
+module of highest weight four. Evaluation at two scalar points
+then gives further three-row multiplicities and a growth lower
+bound of order $n^{2r-1}$ in each fixed generator rank $r\geq3$.
+\end{abstract}
+
+\section{The support of the third adjoint group}
+Let $J(V)$ be the free nonunital Jordan algebra on an ordinary
+vector space $V$ over a field $k$ of characteristic zero.
+Write $\g(V)=\TAG(J(V))$ for its Tits--Allison--Gao Lie algebra,
+with the external action of $\s$ by derivations. For the adjoint
+representation $W=L(2)$ define
+\[
+ A_j(V)=\Hom_{\s}\big(W,H_j^{\CE}(\g(V);k)\big),\qquad
+ I_j(V)=H_j^{\CE}(\g(V);k)^{\s}.
+\]
+We use trivial coefficients. Write $a_j(n),i_j(n)$ for the
+multilinear parts on $n$ letters and $A_j(V)_n$ for weight
+$n$, counting occurrences of generators. For a partition
+$\lambda$ write $[\lambda]$ for the corresponding Specht
+module and $\Sch_\lambda$ for the Schur functor.
+
+Kashuba and Mathieu \cite{KM} related the vanishing of the two
+multiplicities to the character of $J(V)$. Dotsenko and Hentzel
+\cite[Proposition 4.4]{DH} found a discrepancy for two generators
+in weight nineteen. Its constituent $[10,9]$ occurs in adjoint
+degree four \cite[Theorem 1.3]{First}. The first stable adjoint
+third homology, in contrast, is supported on partitions of
+height at least three. We determine what happens in that
+homological degree in all weights.
+
+\begin{theorem}\label{th:support}
+For $n\geq1$ one has
+\[
+     A_3(V)_n\ne0\quad\Longleftrightarrow\quad
+                  \dim V\geq3\ \text{ and }\ n\geq13.
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:multi}
+For $d\geq0$ the multiplicity of $[6+d,6,1]$ in $a_3(13+d)$ is
+$1+\lfloor d/2\rfloor$. For every $0\leq 2h\leq d$ the
+multiplicity of $[6+d-h,6+h,1]$ is at least
+\begin{equation}\label{eq:bound}
+              m_{d,h}=\#\{j\geq0:h\leq 2j\leq d-h\}.
+\end{equation}
+For $r\geq3$ and $b_r(d)=\dim A_3(k^r)_{13+d}$ one has
+\[
+       \liminf_{d\to\infty}\frac{b_r(d)}{d^{\,2r-1}}
+                      \geq\frac{r-2}{2(2r-1)!}.
+\]
+\end{theorem}
+
+The input on minimal arity is the following calculation of
+\cite[Theorem 1.1]{First}, with commas suppressed for single-digit
+parts.
+\begin{align}
+ a_3(n)&=0\quad(n<13),&
+ a_3(13)&=[661]+[6511]+[643]+[544],\nonumber\\
+ i_4(N)&=0\quad(N<14),&
+ i_4(14)&=[6611]+[644].\label{eq:first}
+\end{align}
+We use the character in \eqref{eq:first} to start an induction.
+The vanishing in Theorem~\ref{th:support} concerns only the
+external adjoint part. For example, if $x,y$ are independent
+and $e_+$ is a raising vector, the three factors $e_+\otimes x$,
+$e_+\otimes y$, $e_+\otimes x^2$ commute in pairs. Their wedge
+has external weight six and input weight four. No four-chain
+at that input weight has external weight six, since this
+would require three independent raising factors on the plane.
+Thus other parts of third homology can be nonzero there.
+
+Our first step is to show that one marked letter over the
+plane gives a cyclic right module. The generator is a determinant
+line. Its variation under nonlinear substitutions determines
+all its specializations to the plane. To prove that the marked
+class itself persists in higher weights, we construct a family
+of cocycles with two evaluation parameters.
+
+\section{Homology with a marked letter}\label{sec:mark}
+Write $\partial H(V)=H(V\oplus kt)_{t=1}$ for the part of a
+polynomial functor linear in a fresh letter $t$. Its old weight
+counts the letters of $V$. For now $V$ is arbitrary. Put
+$J=J(V)$, $E=\Um(J)$ for the associative envelope representing
+split null modules, and $E_+$ for its ideal of positive weights.
+A multiplier is denoted $L_a$. For a right $E$-module $C$ write
+$C_E=C/CE_+$.
+
+Recall the ordinary bracket of $\g=\g(V)$ \cite{KM,DK}. Its
+space is $(W\otimes J)\oplus B(J)$ where $B(J)$ is the exterior
+square modulo the cyclic sums of $(ab)\wedge c$. For the symbol
+$\{a,b\}$ and Killing form $\kappa$ one has
+\[
+ [u\otimes a,v\otimes b]=[u,v]\otimes ab+
+                  \tfrac12\kappa(u,v)\{a,b\}.
+\]
+The symbols act on $J$ by $[L_a,L_b]$ and on other symbols
+by applying that derivation to each slot. The letter $t$
+gives a left $\g$, right $E$ bimodule $\M=\partial\g(V)$.
+Indeed substitution $t\mapsto et$ acts on the right and fixes
+the old Lie algebra.
+
+\begin{lemma}\label{lem:marked}
+As an external module and a right $E$-module,
+\[
+        \M\cong(W\oplus V)\otimes E,\qquad
+   w\otimes e\mapsto w\otimes et,\quad
+   v\otimes e\mapsto\{et,v\}.
+\]
+The augmentation fiber $\M_0=\M_E$ is an extension
+$0\to V\to\M_0\to W\to0$ with both ends trivial for the
+internal Lie action. The external action is trivial on $V$.
+\end{lemma}
+\begin{proof}
+Mapping a free marked Jordan algebra to the split null extension
+by an arbitrary module shows that its component linear in the
+mark is the free left module on $t$. Endomorphisms fixing the
+old letters act there by right multiplication. The assertion
+on symbols is the generator extraction of Kashuba and Mathieu
+\cite[\S\S5.1, 5.7, Lemma 22]{KM}, applied to the cyclic
+triple with map $a\otimes v\mapsto\{a,v\}$. It intertwines
+marked substitution term by term. After reduction modulo
+$E_+$ the only weights left are zero for $W$ and one for $V$.
+The positive old Lie algebra therefore kills the latter and
+acts trivially on the quotient.
+\end{proof}
+
+Let $\bal(J)$ be the quotient of $\Lambda^2J$ by
+$(ab)\wedge c+a\wedge(bc)$. A scalar functional on it is
+alternating and makes every $L_b$ skew. In the free case
+\[
+                H_2(\g;k)=L(4)\otimes\bal(J).
+\]
+Indeed Kashuba and Mathieu \cite[Propositions 2 and 3]{KM}
+give the external type of $H_2$ and $I_3=0$. In external
+weight four the two-chains consist of two raising factors and
+are all cycles. A boundary from a Cartan factor gives the
+displayed balance relation. A boundary from a symbol gives
+skewness for a commutator of multipliers, already implied by
+balance. This identifies the multiplicity. We also have
+$A_1(V)=V$ by abelianization, $I_1=I_2=0$ and $A_2=0$.
+
+\begin{proposition}\label{pr:edges}
+There is an isomorphism $(\partial I_4(V))_E\cong A_3(V)$.
+In old weights at least three there is an exact sequence
+\begin{equation}\label{eq:edge}
+      \Tor_3^E(k,k)\xrightarrow{\partial_3}
+      (\partial A_3(V))_E\longrightarrow\bal(J)
+                \longrightarrow\Tor_2^E(k,k)\longrightarrow0 .
+\end{equation}
+These maps commute with nonunital substitutions in the old
+letters, including extraction of their linear variations.
+\end{proposition}
+\begin{proof}
+Place the unique marked Lie factor first in the CE complex.
+The result, with the length shifted by one, is the coefficient
+complex $\M\otimes\Lambda^\bullet\g$. Take either external
+invariants or adjoint multiplicities, denoted for this proof
+by $D$. Each resulting chain term is free on the right by
+Lemma~\ref{lem:marked}. Taking the normalized associative bar
+against $k$ and filtering the double complex gives
+\[
+      E^2_{a,b}=\Tor_a^E\big(\partial D H_{b+1}(\g;k),k\big)
+           \ \Longrightarrow\ D H_{a+b}(\g;\M_0),\qquad
+      d^j\colon(a,b)\mapsto(a-j,b+j-1).
+\]
+In the invariant case the first three rows vanish, so the
+edge in total degree three is an isomorphism. The coefficient
+sequence identifies its target with $A_3(V)$ since $I_2=I_3=0$.
+
+In the adjoint case row zero is $\Tor_*^E(k,k)$ and row one
+vanishes. At $(0,2)$ the only possible incoming differential
+is $\partial_3=d^3$. The other surviving term in total degree
+two is $(2,0)$. For old weights at least three the coefficient
+sequence identifies the abutment there with the adjoint
+multiplicity in $W\otimes H_2(\g;k)$, namely $\bal(J)$.
+The adjacent terms are $V\otimes A_2=0$ and $V\otimes A_1$,
+the latter in weight two. This gives \eqref{eq:edge}.
+
+Every substitution acts on the coefficient and the associative
+bar factors via the homomorphism of envelopes. On projecting
+$\M_0\to W$ it fixes the marked coefficient of weight zero.
+This proves naturality. Throughout, the old weight grading
+refers to homogeneous terms of substitutions, or one can work
+first with their multihomogeneous parts.
+\end{proof}
+
+\section{Cyclicity over a plane}\label{sec:cycle}
+From now on $U=kx\oplus ky$, $J=J(U)$, $E=\Um(J)$ and
+$B=\partial A_3(U)$. Put $\delta=\det U$.
+The only corner in \eqref{eq:first} leaving at most two rows
+on removing a box is $[66]$ from $[661]$. Consequently
+\begin{equation}\label{eq:seed}
+                 B_{<12}=0,\qquad B_{12}=\delta^6 .
+\end{equation}
+Fix a generator $\eta$ of this line. We need control in all
+higher weights before folding the marked input back onto the plane.
+
+\subsection{A finite bound for the balanced quotient}
+\begin{lemma}\label{lem:tail}
+The space $\bal(J)$ vanishes in weights at least thirteen.
+\end{lemma}
+\begin{proof}
+Let $\omega$ be a balanced alternating form. Its radical is a
+Jordan ideal. On the quotient by that ideal every multiplication
+operator is skew for the induced form. The module identity
+\[
+        L_{a^3}=3L_{a^2}L_a-2L_a^3,\qquad [L_{a^2},L_a]=0
+\]
+makes $L_{a^2}L_a$ both symmetric and skew, hence zero there.
+Applying it to $a$ shows that $a^4$ belongs to the radical.
+By repeatedly moving a factor across the pairing, every value
+in weight $j$ reduces to values on one letter and a word of
+weight $j-1$. It suffices to show that $J/\langle a^4:a\in J\rangle$
+vanishes from weight twelve onwards.
+
+By the Shirshov--Cohn theorem \cite{Mc} this two-generated
+quotient embeds in an associative plus algebra. In that algebra
+let $y>x$ in lexicographic order and write products in associative
+notation. For each of the following lists take the sum of the
+distinct permutations of its four blocks, counted before
+concatenating.
+\begin{equation}\label{eq:seeds}
+\begin{gathered}
+ (x,x,x,x),\ (x,x,x,y),\ (x,x,y,y),\ (x,y,y,y),\ (y,y,y,y),\\
+ (x,x,x,yy),\ (x,x,y,yy),\ (x,x,x,yxy),\
+ (x,x,x,yyy),\ (x,x,y,yyy),\ (x,x,x,yyxyy).
+\end{gathered}
+\end{equation}
+Each block lies in the Jordan algebra, since the palindromes
+are obtained by powers and $U_a b=aba$. Each sum vanishes by
+polarizing a fourth power and cancelling the common factorials.
+
+Reduce each row by the earlier rows, using the first applicable
+rule and its leftmost occurrence. Solve for the largest remaining
+word. Append the six overlaps in order
+\[
+ (6,11,3),\quad(3,12,3),\quad(8,11,3),\quad
+ (4,12,2),\quad(6,12,3),\quad(8,14,5).
+\]
+Here $(i,j,l)$ means that the heads are $pu,uq$ with $|u|=l$.
+Subtract the replacement for the second in $puq$ from the
+replacement for the first. Reduce and solve as before. The
+seventeen leading words in order are
+\[
+\begin{array}{lllll}
+ xxxx&yxxx&yyxx&yyyx&yyyy\\
+ yxyxx&yyxyx&yxxyxx&yxyxyx&yyxyyx\\
+ \multicolumn{5}{c}{yxxyxyyx,\quad yxxyxyxyyx,\quad xyxxyxyxyyy,\quad xxyxxyxyxyy}\\
+ \multicolumn{5}{c}{xxyxyxyyxyyy,\quad xxxyxyxyyxyy,\quad xxxyxxyyxyyy}.
+\end{array}
+\]
+The numbers of words that avoid every head, starting in
+length zero and ending in length twelve, are
+\[
+             1,\ 2,\ 4,\ 8,\ 11,\ 16,\ 20,\ 22,\ 23,\ 20,\ 16,\ 8,\ 0 .
+\]
+The file \src{fourth_power.py} performs the reductions over
+$\Q$ and appends one letter at a time for the avoidance count.
+Every word of length at least twelve has a forbidden factor.
+Each substitution decreases lexicographic order at fixed length,
+so induction proves vanishing without a confluence assumption.
+\end{proof}
+
+\subsection{Substitution on the third Beck Tor}
+We recall the short corner computation of \cite[\S\S2--3]{Scalar}.
+Let $T=\Ten(U)$ be the unital tensor algebra, with $*$ denoting
+word reversal. In $A=T\otimes T$ write $N=A^-$ for the
+anti-invariants under interchange of the two factors. Then
+$E=A^+$, by the identification $a\otimes b\mapsto atb^*$ on
+words linear in $t$ \cite{Mac,Cohn}. Put
+\[
+       s_v=v\otimes1+1\otimes v,\qquad S=k[\bar s_x,\bar s_y].
+\]
+The bars denote the commuting images in the sign-corner quotient
+below. The $s_v$ act on $X_1=\Tor_1^E(k,N)$ by right multiplication
+through that quotient. We suppress bars on the resulting action.
+The calculation gives
+\begin{equation}\label{eq:tor}
+ \Tor_2^E(k,k)_{>6}=0,\qquad
+ X_1\cong\delta^2\otimes S,\qquad
+ \Tor_3^E(k,k)= X_1 q^2,\quad q=s_yu_x-s_xu_y,
+\end{equation}
+where $u_x,u_y$ are the basis symbols of $U$ and the generator
+of $X_1$ has weight four. In particular weight $8+j$ of third
+Tor is $\delta^4\otimes\Sym^j U$.
+
+We specify how nonlinear substitutions act in this identification.
+In the skew group algebra $H=A\rtimes kS_2$, let $e,f$ be the
+trivial and sign projectors. Then $E=eHe$, $N=eHf$ and
+$fHf/fHeHf=S$. The variables of each word factor have value
+$s_v/2$ in this last quotient. The tensor product of the two
+last-letter resolutions of $k$ over $T$, with graded exchange,
+gives two corner complexes after twisting by the two characters
+and applying $e(-)$. In the positive corner the only contribution
+to total degree three after left tensoring with the right
+augmentation resolution is the kernel of
+\[
+       X_1\otimes\Sym^2 U\longrightarrow X_1\otimes U,\qquad
+       m\otimes uv\longmapsto ms_u\otimes v+ms_v\otimes u .
+\]
+This is the last identification of \eqref{eq:tor}. Terms factoring
+through the other projective corner $eHe$ act by zero on $X_1$.
+
+Let $\phi$ substitute reversible words for $v_i=x,y$.
+Write $\phi(v_i)=\sum_j c_{ji}v_j$ by the last letter.
+On each last-letter resolution lift by
+$u_i\mapsto\sum_j c_{ji}u_j$, semilinearly. The tensor lift
+respects graded exchange and the two corners, so it computes
+the action on the displayed kernel. On $X_1$ the action is
+semilinear over the induced map of $S$, and on the two symbol
+spaces it is the matrix
+$(c_{ji}^{\ab}(s_x/2,s_y/2))$ and its symmetric square. This
+also holds over the dual numbers. It follows either on the
+bar double complex, or by applying the lift to the unique
+surviving filtration position of total degree three.
+
+\begin{lemma}\label{lem:variationTor}
+Write $D(x)=x^2,D(y)=0$. If $h$ spans the weight-eight line
+of $\Tor_3^E(k,k)$, then for $j\geq0$
+\[
+                 D(hs_x^j)=(2+j/2)hs_x^{j+1}.
+\]
+Hence every weight above eight is spanned by single quadratic
+variations of the preceding weight.
+\end{lemma}
+\begin{proof}
+For $\phi(x)=x+\epsilon x^2$, $\epsilon^2=0$, the symbol matrix
+is $\operatorname{diag}(1+\epsilon s_x/2,1)$ and
+$D(s_x)=s_x^2/2$. Thus $D(q^2)=s_x q^2$.
+We compute the action on $X_1$ using a small normalized bar.
+
+Write $P(a,b)=a\otimes b+b\otimes a$ and
+$M(a,b)=a\otimes b-b\otimes a$. For $c=xy-yx$ the chain
+\[
+ w=[P(1,c)|M(x,y)]-[P(x,c)|M(1,y)]+[P(y,c)|M(1,x)]
+\]
+is a cycle, since its product is $M(xy-yx,c)=0$.
+Order words lexicographically with the empty word $1$ first and
+$x<y$. On the basis $[P(a,b)|M(u,v)]$, $a\leq b$, $u<v$,
+let $\ell$ have value one at the seven entries
+\[
+\begin{gathered}
+ (1,y;1,yxxx),\quad(1,y;x,yxx),\quad
+ (y,y;1,xxx),\quad(y,y;x,xx),\\
+ (1,yx;1,yxx),\quad(y,yx;1,xx),\quad(yx,yx;1,x)
+\end{gathered}
+\]
+and zero elsewhere. Diagonal $P$'s retain their factor of two.
+For $P=P(a,b)$ the formulas
+\[
+   P P(u,v)=P(au,bv)+P(av,bu),\qquad
+   P M(u,v)=M(au,bv)-M(av,bu)
+\]
+give equal evaluations of the two faces on all $133$ normalized
+triples of bidegree $(3,2)$. The common values $0,1,2$ occur
+$122,9,2$ times. Replacing one $x$ at a time by $xx$ gives
+$\ell(Dw)=-1$ and appending $x$ in either sign word gives
+$\ell(ws_x)=-1$. These integer tests are in \src{sign_corner.py}.
+
+Thus $[w]s_x$ is nonzero, and the one-dimensional component
+of $X_1$ in that bidegree gives $D[w]=[w]s_x$. Take
+$h=[w]q^2$ and differentiate. Its nonzero successive images
+span the corresponding irreducibles under linear changes of
+basis by \eqref{eq:tor}.
+\end{proof}
+
+\begin{proposition}\label{pr:cyclic}
+The marked group $B$ is generated by $\eta$ as a right $E$-module.
+The quotient $B_E$ maps isomorphically to $\bal(J)$ in old
+weight twelve.
+\end{proposition}
+\begin{proof}
+The arrow $\partial_3$ in \eqref{eq:edge} is zero on weight
+eight by \eqref{eq:seed}. It commutes with old substitutions,
+so Lemma~\ref{lem:variationTor} and induction make it zero in
+every weight. By Lemma~\ref{lem:tail} the middle quotient $B_E$
+therefore vanishes above weight twelve. At twelve
+\eqref{eq:edge} identifies it with $\bal(J)_{12}$ since second
+Tor has ended. The least-weight argument in \eqref{eq:seed}
+and induction on positive right multiples prove the result.
+\end{proof}
+
+In particular every weight of $B$ has at least six occurrences
+of each old generator. The shear $y\mapsto y+p(x)$ with $p(0)=0$
+fixes $\eta$, since every changed term has fewer $y$'s.
+The same holds with $x,y$ exchanged.
+
+\section{The first variation of the determinant}
+In the reversible-word realization $J=(\Ten^{>0}U)^{*=1}$
+\cite{Cohn,KM}, put $L_a w=(aw+wa)/2$. For a quadratic map
+$d\colon U\to\Sym^2 U$ identify the quadratic words with their
+symmetric lifts. Extend $d$ as a derivation of $T$. Its
+commutative divergence is the linear form in the generators
+\[
+       D_d=\partial_x d(x)^{\ab}+\partial_y d(y)^{\ab}\in U .
+\]
+Use the same letter $d$ for the variation on homology, induced
+by substitution over the dual numbers. On a marked class it
+fixes the fresh letter.
+
+\begin{proposition}\label{pr:variation}
+The specialization $\Phi\colon J\to A_3(U)$ given by
+$\Phi(v)=\eta(x,y;v)$ is onto, and
+\begin{equation}\label{eq:var}
+       d\eta=3\eta L_{D_d},\qquad
+       d\Phi(v)=\Phi\big(dv+3L_{D_d}v\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Polarize one occurrence at a time in a homogeneous class on
+$x,y$, putting $t$ in that position. Specialize $t$ back to
+the original letter and sum the two polarizations. This gives
+the weight times the class. By Proposition~\ref{pr:cyclic}
+each marked lift is a sum of $\eta e$, which specialize to
+$\Phi(ex)$ or $\Phi(ey)$. This proves surjectivity.
+
+To differentiate the determinant class take two fresh letters
+$t,o$, each once, in $I_4(U\oplus kt\oplus ko)$, and denote the
+part of binary weight $j$ by $C_j$. The invariant edge of
+Proposition~\ref{pr:edges}, marking $o$, maps $C_j$ onto $B_j$.
+By \eqref{eq:first} the spaces $C_{<12}$ vanish and $C_{12}$
+is one determinant line. In degree thirteen the kernel is
+generated by positive multipliers on $o$. A multiplier using
+$t$ would require a class of $\partial I_4(U)$ of old degree
+at most thirteen. All such classes vanish by \eqref{eq:first}
+and branching, since restricting $i_4(14)$ once gives no
+two-row summand. A multiplier without $t$ can therefore only
+come from $C_{12}$ with one binary letter.
+
+Lift $\eta$ to $v\in C_{12}$. In content $(7,6)$ the space
+$C_{13}$ is spanned by $A=L_x^{(t)}v$ and $A'=L_x^{(o)}v$,
+where the superscript indicates substitution at that mark.
+Indeed $B_{13}$ is generated by $B_{12}E_1$, and the preceding
+kernel description accounts for the other vector. Interchanging
+the marks acts on $v$ by a sign and interchanges $A,A'$ with
+that same sign. Hence for $Q_x(x)=x^2$, $Q_x(y)=0$ the class
+$Q_xv$ is a multiple of $A+A'$.
+
+Translations by a unit act on invariant homology. In fact
+$\TAG(k1\oplus J')=\s\ltimes\TAG(J')$ for a nonunital Jordan
+algebra $J'$, since $\{1,a\}=0$. Relative CE chains for the
+constant copy of $\s$ are the external coinvariants, canonically
+identified with invariants by semisimplicity. Thus unital
+substitutions fixing $1$ act on these chains. Differentiate the
+translation $x\mapsto x+s1$ at $s=0$ to obtain $P_x$.
+Since $C_{11}=0$, $P_xv=0$ and $P_x A=P_x A'=v$.
+On generators $[P_x,Q_x]$ sends $x$ to $2x$ and kills the
+other letters, so it acts on $v$ by $12$. It follows that
+$Q_xv=6(A+A')$. Only now project at $o$. The projection
+kills $A'$ and takes $A$ to $\eta L_x$. It intertwines the
+nonunital variation $Q_x$, giving $Q_x\eta=6\eta L_x$.
+
+The corresponding identity holds for $Q_y$. Both off-diagonal
+square shears kill $\eta$ by the observation after
+Proposition~\ref{pr:cyclic}. Conjugating $Q_y$ by the linear
+shear $y\mapsto y+sx$ and taking the linear coefficient gives
+$S_x\eta=3\eta L_x$ for $S_x(y)=x\circ y$, $S_x(x)=0$,
+where $\circ$ is the Jordan product. Exchange the two letters
+for the remaining identity. These six maps form a basis, giving
+the first equality in \eqref{eq:var}. Differentiating the
+specialization in its coefficient and its argument gives the second.
+\end{proof}
+
+\section{A surjection on reversible binary words}\label{sec:binary}
+Let $\widehat d=d+3L_{D_d}$ on the unital word algebra $T$.
+We prove
+\begin{equation}\label{eq:surj}
+       \sum_d \widehat d\big(T_{n-1}^{*=1}\big)
+                        = T_n^{*=1}\qquad(n\geq1),
+\end{equation}
+where $d$ runs over the six quadratic maps above. The constant
+word will be used in proving the linear algebra statement.
+The fold itself is only defined on positive words.
+
+\subsection{Prefix operators and powers of the commutator}
+Put $c=xy-yx$ and let $\rho(f)w=fw+wf^*$. For a derivation
+$d$ commuting with reversal one has
+\[
+ [\rho(f),\rho(g)]=\rho([f,g]),\qquad
+ [d+\rho(g),\rho(f)]=\rho(df+[g,f]).
+\]
+\begin{lemma}\label{lem:prefix}
+The Lie algebra generated by the $\widehat d$ contains
+$\rho(cx)$ and $\rho(v^j c)$ for $v\in U$ and $j\geq0$.
+\end{lemma}
+\begin{proof}
+Let $S_p$ send $y$ to $p\circ y$ and kill $x$ for a power
+$p$ of $x$. Put $\widehat S_p=S_p+\rho(3p/2)$.
+For $p=x$ this is one of our six operators. For $p=x^2$
+it is half the commutator of the shear $y\mapsto x^2$ with
+$\widehat Q_y$, where the shear is understood as a derivation
+killing $x$. By the displayed rules,
+\begin{align*}
+ [\widehat Q_x,\widehat Q_y]&=9\rho(c),\\
+ [\widehat S_x,\rho(c)]&=\rho(2xc-cx),\\
+ [\widehat S_x,[\widehat S_x,\widehat Q_y]]
+       -[\widehat S_{x^2},\widehat Q_y]&=6\rho([x,c]).
+\end{align*}
+For the last equality both derivation parts send $y$ to $yx^2y$
+and kill $x$. Their left multiplication terms are
+$12x^2y-12xyx+3yx^2$ and $6x^2y-3yx^2$. This yields both
+$\rho(xc)$ and $\rho(cx)$. The multiplier cancels in
+$\widehat Q_x-2\widehat S_x$ and the remaining derivation
+kills $c$. Hence for $j\geq1$
+\[
+ [\widehat Q_x-2\widehat S_x,\rho(x^j c)]
+                        =j\rho(x^{j+1}c).
+\]
+The definition of the variations is equivariant under linear
+changes of variables, and $c$ transforms by the determinant.
+This proves the assertion.
+\end{proof}
+
+Let $\lambda$ annihilate the left side of \eqref{eq:surj}
+and extend it to $T_n$ by reversal averaging. Every variation
+commutes with reversal. Thus $\lambda$ annihilates its values
+on arbitrary words of degree $n-1$. It also kills the values
+in degree $n$ of every iterated bracket, since each term in
+its expansion has a variation as its final operation.
+
+\begin{lemma}\label{lem:pure}
+For $n=2k$, $k>0$, one has $\lambda(c^k)=0$.
+\end{lemma}
+\begin{proof}
+For odd $k$ use $c^*=-c$. Otherwise put $N=k-1$ and set
+\[
+    A_i=\lambda(xc^iyc^{N-i}),\qquad
+    B_i=\lambda(yc^ixc^{N-i}),\qquad 0\leq i\leq N .
+\]
+The operators $\rho(c),\rho(xc),\rho(cx)$ give respectively
+\[
+   \lambda(cw)=\lambda(wc),\quad
+   \lambda(xcw)=\lambda(wcx),\quad
+   \lambda(cxw)=\lambda(wxc).
+\]
+Move the initial $xc$ in $A_i$ and then the initial $c^{i-1}$
+to get $A_i=B_{N-i+1}$ for $i\geq1$. For $i<N$ first move
+one final $c$ to the front and apply the third identity. Moving
+the remaining initial power to the end gives $A_i=B_{N-i-1}$.
+Therefore $B_{h+2}=B_h$ for $0\leq h\leq N-2$.
+As $N$ is odd, $A_0=B_{N-1}=B_0$. The difference is
+$\lambda(c^k)$.
+\end{proof}
+
+\subsection{The filtration by powers of the commutator ideal}
+Let $I=TcT$. Adjoin $c$ as a symbol of weight two and rewrite
+$yx$ as $xy-c$. Each step decreases either the number of $x,y$
+letters or the inversion number within the uninterrupted blocks.
+The head $yx$ has no proper overlap with itself, and disjoint
+reductions commute. We obtain the basis of normal words
+\[
+          x^{a_0}y^{b_0} c\,x^{a_1}y^{b_1} c\cdots c\,
+                    x^{a_k}y^{b_k}.
+\]
+Words with at least $k$ symbols $c$ span $I^k$ since reduction
+never removes any already present $c$. In degree $n$ the quotient
+$I^k/I^{k+1}$ is consequently the simultaneous degree
+$m=n-2k$ piece of a polynomial ring on $k+1$ copies
+$z_0,\ldots,z_k$ of the variable pair $x,y$. Reversal reverses
+the blocks and contributes $(-1)^k$.
+
+For each variation the identity $d(c)=(D_dc+cD_d)/2$ holds
+in $T$ itself. For the images $x^2,x\circ y,y^2$ of $x$,
+with $d(y)=0$, the three values are $xc+cx,(yc+cy)/2,0$.
+Exchanging letters gives the rest. Both $d$ and $\widehat d$
+preserve $I^k$. On the associated graded with $k>0$ the operator is
+\begin{equation}\label{eq:blocks}
+ \sum_{j=0}^k d^{(j)}
+       +2D_d(z_0)+\sum_{j=1}^{k-1}D_d(z_j)+2D_d(z_k).
+\end{equation}
+Indeed each separator adds half the divergence to either
+neighbor, and $3L_{D_d}$ adds $3/2$ at the two ends.
+For $k=0$ it is $d+3D_d$ on the polynomial ring.
+
+\begin{theorem}\label{th:binary}
+Equation~\eqref{eq:surj} holds in every positive degree.
+In particular $A_3(U)=0$.
+\end{theorem}
+\begin{proof}
+If $\lambda\ne0$ take the largest $k$ with
+$\lambda((I^k)_n)\ne0$, using $I^0=T$. It induces a nonzero
+functional $\lambda_k$ on degree $m$ in the associated graded.
+For $k>0$, use $\rho(v^p c)$ on $f\in(I^{k-1})_{n-p-2}$.
+The resulting equality $\lambda(v^pcf)=\lambda(fcv^p)$
+polarizes to
+\[
+  \lambda_k\big(H(z_0)F(z_1,\ldots,z_k)\big)=
+  \lambda_k\big(F(z_0,\ldots,z_{k-1})H(z_k)\big)
+\]
+for $H$ of degree $p$ and arbitrary $F$ of degree $m-p$.
+These products span, so $\lambda_k$ is invariant under cyclic
+rotation.
+
+For $k>0$ and $m>0$, $\lambda_k$ annihilates \eqref{eq:blocks} on every
+polynomial of degree $m-1$ as well as all its rotations. The
+derivation sum and the once-counted divergence sum are invariant.
+Subtract a neighboring rotation of the two extra endpoint terms
+and rotate the result. The divergences span $U$, so the functional
+kills the degree-$m$ part of the ideal
+\[
+          (z_{j-1}-z_{j+1}:j\bmod (k+1))
+\]
+in both coordinates. In degree zero this factorization is automatic.
+
+If $k$ is odd there are evenly many blocks. Their two alternating
+values are interchanged both by reversal of the order and by a
+cyclic rotation, but the former carries the additional sign $-1$.
+This contradicts reversal invariance. For even $k>0$ all variables
+on the quotient coincide. For $m>0$ use the projective field
+$d(v)=a\circ v$ for $a\in U$. Its divergence is $3a$. On the
+diagonal the sum of derivations acts on the test polynomial by
+multiplication by $(m-1)a$. The remaining weights add up to $k+3$.
+Thus $\lambda_k$ kills
+\[
+                 (m-1+3(k+3))\,aG,\qquad G\in\Sym^{m-1}U ,
+\]
+which span $\Sym^m U$. At $k=0$ the same coefficient is $m-1+9$
+and $m=n>0$. For even $k>0$ with $m=0$ the sole normal word is
+$c^k$, excluded by Lemma~\ref{lem:pure}. All cases give a
+contradiction. This proves \eqref{eq:surj} by duality.
+
+The specialization $\Phi$ vanishes on linear words by
+\eqref{eq:first}, because all four shapes have height at least
+three. Induct from these linear words. If $\Phi$ vanishes on
+words of degree $n-1\geq1$, then \eqref{eq:var} and
+\eqref{eq:surj} give vanishing on degree $n$. Surjectivity of
+$\Phi$ proves $A_3(U)=0$. A split inclusion gives the result
+for smaller dimensions.
+\end{proof}
+
+\section{Four points and a current module}\label{sec:current}
+The preceding vanishing uses specializations of the mark.
+We now keep it independent. Put $\g=\g(U)$, let $\frl$ be the
+ideal of positive $y$-count and $\frn=\s\otimes xk[x]$.
+Power associativity and the cyclic relations give
+$\{x^a,x^b\}=0$. Indeed $g_i=\{x^i,x^{N-i}\}$ satisfies
+$g_{i+j}=g_i+g_j$ for $i+j<N$ and $g_{N-1}=-g_1$.
+Thus $\g=\frn\ltimes\frl$. The external constants extend the
+action of $\frn$ to $\s[x]$. Write
+\[
+         Q=H_2^{\CE}(\frl;k)_{\#y=6},\qquad
+         H_j=h\otimes x^j\quad(j\geq0),
+\]
+with $h$ the Cartan element and $[h,e_+]=2e_+$. This $Q$ is
+graded by $x$-count.
+
+\begin{lemma}\label{lem:HS}
+The quotient $Q/\frn Q$ consists of one copy of $L(4)$ in
+$x$-count six. If $N$ is a coefficient module with $\frl$ acting
+trivially, with compatible external action and $y$-degree zero,
+restriction gives
+\begin{equation}\label{eq:HS}
+    H^2(\g;N)^{\s}_{\#y=6}
+                 \cong\Hom_{\s[x]}(Q,N).
+\end{equation}
+The left subscript convention means that the cochains are
+evaluated on chains of the indicated $y$-count.
+\end{lemma}
+\begin{proof}
+The Lie algebra $\g$ is generated by the copies of $W$ on
+$x,y$. Products arise by bracketing Cartan and raising directions,
+and a symbol by bracketing two Cartan directions. Moving the
+$\frn$ action to the leaves by Jacobi shows that the positive
+ideal is generated as a Lie algebra by its one-$y$ part.
+Therefore $H_0(\frl)$ and $H_1(\frl)$ have zero six-$y$ part.
+In the Hochschild--Serre sequence only the edge in ideal
+degree two contributes to total degree two there. In homology
+this identifies $Q/\frn Q$ with $H_2(\g;k)_{\#y=6}$.
+In cohomology it gives \eqref{eq:HS}, since the possible
+outgoing differentials land in the two zero rows. Taking the
+external equivariant part imposes the constant-current condition.
+These calculations can be made in homogeneous degrees. With
+polynomial coefficients below, equivalently take graded
+$k$-cochains and the product over the input degrees.
+
+To compute $H_2(\g;k)_{\#y=6}$ use $\bal(J)$ and
+\eqref{eq:edge}. In total weights seven through eleven both
+$B_E$ and second Tor vanish. In weight six the only possible
+content is pure $y$ and second Tor there is the determinant
+cube, with no such weight. In weight twelve the balanced
+quotient is the determinant line by Proposition~\ref{pr:cyclic}.
+All larger weights vanish by Lemma~\ref{lem:tail}.
+\end{proof}
+
+We show that $Q$ is the global Weyl module of highest weight
+four, shifted by six. The main point is to detect a cyclic vector
+with four independent parameters. For a positive-$y$ word $A$
+write $A\wedge C$ for $(e_+\otimes A)\wedge(e_+\otimes C)$.
+Consider the class
+\[
+          q_*=[y\wedge\theta],\qquad
+                    \theta=xyx^2y^3x^2yx .
+\]
+The word $\theta$ is fixed by reversal. It belongs to $J$ and has
+six $x$'s and five $y$'s. Every top-weight two-chain is closed.
+The top boundaries in $\frl$ are generated by
+\begin{align}
+   &(A\circ B')\wedge C+A\wedge(B'\circ C),\label{eq:balance}\\
+   &(D_{u,v}A)\wedge C+A\wedge(D_{u,v}C),\label{eq:skew}
+ \qquad D_{u,v}=[L_u,L_v],
+\end{align}
+where $A,B',C$ have positive $y$-count and in the second line
+$u,v$ have positive total $y$-count. A three-chain of external
+weight four has two raising factors and one weight-zero factor.
+A Cartan input gives \eqref{eq:balance}, and a symbol gives
+\eqref{eq:skew}. This exhausts that weight.
+
+\subsection{The path functional}
+Work over $K=k(t_0,t_1,t_2,t_3)$ with $D=K^4$ and coordinate
+idempotents $e_i$. In the associative free product $D*_K K[Y]$
+evaluate $x$ at $X=\sum_i t_i e_i$ and $y$ at $Y$.
+Every $e_i$ is a polynomial in $X$ with zero constant term
+by interpolation at $0,t_0,t_1,t_2,t_3$. The paths
+\[
+       p=i_0\cdots i_l\quad\longleftrightarrow\quad
+                     e_{i_0}Y e_{i_1}\cdots Y e_{i_l}
+\]
+are a basis, by viewing the free product as the tensor algebra
+of the free $D$-bimodule on $Y$. They concatenate at matching
+endpoints, with zero product otherwise. Let $O_p$ be the sum
+of distinct orientations of $p$. These orbit sums are a basis
+of the reversal-fixed subspace.
+
+Define $\Psi$ on top two-chains by the following prescription.
+It is supported on pairs of nonempty paths with four distinct
+endpoints using each unordered edge of the complete graph
+on $0,1,2,3$ exactly once. A vertex permutation multiplies the
+value by its sign. Exchanging the two paths changes the sign.
+Individual path reversals preserve the value.
+\begin{center}
+\begin{minipage}{.52\linewidth}
+\centering
+\begin{tabular}{@{}llrr@{}}
+\toprule
+$p$&$q$&Orbit size&$\Psi(O_p\wedge O_q)$\\
+\midrule
+$01$&$203123$&24&$1$\\
+$01$&$203213$&12&$-1$\\
+$012$&$13023$&24&$1$\\
+$0123$&$1302$&6&$-1$\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{.43\linewidth}
+\centering
+\begin{tikzpicture}[scale=.72,baseline=(current bounding box.center)]
+ \coordinate (A) at (0,2); \coordinate (B) at (3,2);
+ \coordinate (C) at (3,0); \coordinate (D) at (0,0);
+ \draw[ink,line width=1.2pt] (A)--(B)--(C)--(D);
+ \draw[black,dashed,line width=.8pt] (B)--(D)--(A)--(C);
+ \foreach \point/\lab in {A/0,B/1,C/2,D/3}
+   \node[circle,fill=white,draw=ink,inner sep=1.8pt,font=\small] at (\point) {\lab};
+\end{tikzpicture}\par
+\small $0123$ (solid) and $1302$ (dashed).
+\end{minipage}
+\end{center}
+
+\begin{lemma}\label{lem:path}
+The prescription is well defined and kills \eqref{eq:balance}
+and \eqref{eq:skew}. On external weight four in $Q$ it satisfies
+\[
+       \Psi(q_*)=-\prod_{i<j}(t_j-t_i),\qquad
+       \Psi(H_jv)=\Big(\sum_{i=0}^3t_i^j\Big)\Psi(v)
+                  \quad(j\geq0).
+\]
+\end{lemma}
+\begin{proof}
+Orient a path by choosing its lexicographically smaller direction
+and order the wedge by the same rule. Applying the $24$
+permutations to the four rows gives consistent signs on $66$
+coordinates. To check completeness divide the six edges into
+two nonempty sets and list trails on each set with all four
+endpoints distinct. The same $66$ coordinates result.
+
+For \eqref{eq:balance} the edge multiset is preserved. Split the
+six edges into three nonempty sets, list their trails $a,b,c$
+up to reversal, and keep $a<c$. To compute $2(O_a\circ O_b)$
+concatenate each distinct orientation in both orders with
+matching endpoints, counting only the chosen orientation of the
+result. Apply the wedge sign and the table to both terms.
+There are $312$ triples and $264$ nonzero rows after the endpoint
+projection. The following gives one representative per nonzero
+row orbit. The last column is the pair of values for the
+doubled products in \eqref{eq:balance}.
+\begin{center}\small
+\begin{tabular}{@{}llllr@{\qquad}llllr@{}}
+\toprule
+$a$&$b$&$c$&Size&Values&$a$&$b$&$c$&Size&Values\\ \midrule
+01&02&03123&24&$(-1,1)$&01&203&2132&24&$(0,0)$\\
+01&02&03213&24&$(1,-1)$&01&2032&213&24&$(0,0)$\\
+01&0213&032&24&$(-1,1)$&01&23&20312&12&$(0,0)$\\
+01&02130&23&12&$(0,0)$&012&023&031&24&$(-1,1)$\\
+01&02132&03&24&$(1,-1)$&012&03&0231&24&$(1,-1)$\\
+01&023&0312&24&$(1,-1)$&012&13&3023&12&$(0,0)$\\
+01&0230&213&12&$(0,0)$&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \src{four_points.py} enumerates the paths and
+checks every row over the integers. Their rational rank is
+$65$. Only the vanishing against the table is needed here.
+
+If both $u,v$ have positive $Y$-degree, skewness of their
+commutator follows from \eqref{eq:balance}. Otherwise use
+linearity to take $u=e_i$ and $v$ positive. On a path $p$,
+$L_{e_i}$ acts by $\epsilon_i(p)$, half the number of its two
+ends equal to $i$. On our endpoint multiset the projected
+commutator row is the projected balance row multiplied by
+$1/2-\epsilon_i(a)-\epsilon_i(c)$. This follows separately
+for its two terms, so all of \eqref{eq:skew} vanishes.
+
+In $\theta(X,Y)$ the coefficient of a five-edge path is
+$t_{i_0}t_{i_1}^2t_{i_4}^2t_{i_5}$. The first row of the table
+gives the exponent tuple $(2,0,3,1)$ with coefficient one,
+and its orbit gives the alternating sum over all $24$
+permutations. The second row has repeated exponents and
+cancels. No other lengths can contribute. This is the negative
+Vandermonde, equal to $-12$ at $(1,2,3,4)$.
+Finally $H_j$ on a raising path multiplies it by the sum of
+the $j$th powers at its two ends, by $[h,e_+]=2e_+$.
+Each of the four endpoints is used once, as required.
+\end{proof}
+
+\begin{theorem}\label{th:weyl}
+The graded $\s[x]$-module $Q$ is the global Weyl module
+$\Weyl(4)$ with highest vector in $x$-degree six.
+\end{theorem}
+\begin{proof}
+Since positive currents raise $x$-degree, the calculation of
+$Q/\frn Q$ in Lemma~\ref{lem:HS} excludes every lower degree
+by induction. In degree six the vector $q_*$ is nonzero by
+Lemma~\ref{lem:path}. It is therefore a highest vector for the
+single copy of $L(4)$ there. Induction on degree now shows that
+$q_*$ generates $Q$ over the current algebra. External weights
+are at most four on the two-chains. All raising currents kill
+$q_*$ and the constant action is integrable. The universal
+property gives a surjection $\Weyl(4)\onto Q$.
+
+By the polynomial model of Feigin and Loktev
+\cite[Definition 3 and Theorem 3]{FL}, with $L=L(1)$,
+\[
+   \Weyl(4)\cong
+     \big(L^{\otimes4}\otimes k[t_0,t_1,t_2,t_3]\big)^{S_4}.
+\]
+The action is the sum of the four evaluations. To pass from
+$\mathbb C$ to any characteristic-zero field, form the universal
+highest-vector module over $\Q$ and divide by the current
+submodule generated by all constant weights below $-4$.
+Every integrable quotient factors through this one, since all
+weights are at most four. Conversely the remaining constant
+weights are bounded on both sides, so the constant action is
+locally finite by the ordered enveloping algebra basis. This
+construction and the map to the polynomial model commute with
+scalar extension. The isomorphism over $\mathbb C$ thus descends
+to $\Q$ and extends to $k$.
+On its top external weight, $H_j$ multiplies by the $j$th power
+sum. By the Poincar\'e--Birkhoff--Witt ordering with raising
+currents on the right, the top vectors are polynomials in the
+Cartan currents on the highest vector. Lemma~\ref{lem:path}
+shows that if one of them maps to zero in $Q$, its polynomial
+in the power sums vanishes identically. Thus the surjection
+is injective on the whole top weight.
+
+To see that this suffices, evaluate the polynomial model in
+$K$ at the four algebraically independent parameters above.
+The resulting map of $k$-spaces into $L_K^{\otimes4}$ is
+injective. The $K$-span of the image of a nonzero kernel
+would be stable under the $K$-current algebra. Interpolation
+at the four distinct points gives all of $(\mathfrak{sl}_2(K))^4$, under
+which this tensor product is irreducible. Hence that span
+would meet the highest line. But the highest-weight projection
+is a polynomial in the constant Cartan operator, so it takes
+the original kernel into its zero top-weight part. This is a
+contradiction.
+\end{proof}
+
+\section{Unordered pairs and multiplicities}\label{sec:pairs}
+Let $S_0=\Sym U$ and $R=(S_0\otimes S_0)^{S_2}$ be the ring
+of functions on unordered pairs of points of $U^*$. From the
+word description of $E$, commutativizing the two tensor factors
+gives a surjection $\chi\colon E\onto R$, since taking invariants
+is exact. At points $a,b$ the multiplier $L_f$ acts by the
+mean of the two scalar evaluations of $f$.
+
+\begin{theorem}\label{th:pair}
+There is a natural isomorphism
+\[
+                   B\otimes_E R\cong\delta^6\otimes R
+\]
+induced by the determinant line $B_{12}$.
+\end{theorem}
+\begin{proof}
+First take the two points $(r,0),(s,0)$ over $k[r,s]$.
+In the plus algebra of upper triangular matrices put
+\[
+         x=\begin{pmatrix}r&0\\0&s\end{pmatrix},\qquad
+         y=0,\qquad t=E_{12}.
+\]
+Write $L=k^2$ for the standard $\s$-module. On this target
+there is a Lie map into matrices over the associative algebra
+given on currents and symbols by
+\[
+             w\otimes a\mapsto w\otimes a,\qquad
+             \{a,b\}\mapsto \tfrac14\,1_L\otimes[a,b].
+\]
+Indeed $uv+vu=\tr(uv)1_L$ for traceless two-by-two matrices,
+$\kappa(u,v)=4\tr(uv)$, and the commutator of Jordan
+multiplications acts by $[[a,b],-]/4$. The cyclic relation
+vanishes on expanding the three ordinary commutators.
+Take the upper-right block in the triangular factor.
+This gives an external equivariant coefficient map
+$\M\to N=\End(L)\otimes k[r,s]$. For the internal Lie action,
+$x$-currents act by left evaluation at $r$ minus right
+evaluation at $s$, and $\frl$ acts trivially. Substituting
+$et$ for $t$ multiplies this block by $\chi(e)((r,0),(s,0))$.
+
+Let $W_0$ denote $W$ with zero internal action. In
+$\Hom_{k[r,s]}(N,W_0\otimes k[r,s])$ the current action is that
+on $W_0\otimes L_r^*\otimes L_s$. Its highest line of weight
+four has a constant generator. This vector is killed by all
+raising currents, and the constant action is integrable.
+Theorem~\ref{th:weyl} and the universal property give a graded
+current map sending $q_*$ to this generator, with the shift
+by six removed and $\deg r=\deg s=1$. By \eqref{eq:HS} it
+gives an equivariant two-cocycle class on $\g$ with these
+coefficients. Choose an equivariant representative of $x$-degree
+$-6$ by projecting onto homogeneous components and taking
+external invariants, exact on each finite-dimensional component.
+Pull back along the upper-right block and evaluate on the marked
+chains of Proposition~\ref{pr:edges}. The resulting pairing on
+$B$ has values in $\Hom_{\s}(W,W)\otimes k[r,s]=k[r,s]$
+and respects the character just described.
+
+At $r=s=0$ the block map is projection $\M_0\to W$ followed
+by the inclusion into traceless endomorphisms of $L$. The top
+$L(4)$ in $\Hom(\End L,W)$ restricts nontrivially to
+$\Hom(W,W)$, since the scalar summand of $\End L$ contributes
+only $L(2)$. The origin cocycle is nonzero on $q_*$ by
+construction. Its value on $\eta$ is nonzero by the isomorphism
+$B_{12}\to\bal(J)_{12}$ in Proposition~\ref{pr:cyclic}.
+The coefficient projection in that isomorphism is exactly
+$\M_0\to W$, and $W\otimes L(4)$ contains $W$ once.
+Consequently the polynomial value on $\eta$ has a nonzero
+constant term. In fact with the stated grading its degree is
+zero. No interchange of homology and specialization is needed.
+
+If $\eta e=0$, the pairing now gives
+$\chi(e)((r,0),(s,0))=0$. Conjugate by any shear
+$y\mapsto y+p(x)$ with $p(0)=0$. It fixes $\eta$, so the value
+of $\chi(e)$ is also zero on every pair
+$((r,p(r)),(s,p(s)))$. When $0,r,s$ are distinct, interpolation
+allows arbitrary second coordinates. This is a dense open
+set over the infinite field $k$. Thus the right annihilator
+of $\eta$ lies in $\ker\chi$. Since $B$ is cyclic, tensoring
+its right-module presentation proves the result. The
+construction of the isomorphism from $B_{12}\otimes R$
+commutes with linear changes of basis.
+\end{proof}
+
+\begin{proof}[Proof of the multiplicity assertions in Theorem~\ref{th:multi}]
+In the sum and difference coordinates on the two copies of $U$,
+interchange fixes the sum and negates the difference. Hence
+\[
+        R_d=\bigoplus_{0\leq2j\leq d}
+                      \Sym^{d-2j}U\otimes\Sym^{2j}U .
+\]
+By Pieri's rule the multiplicity of $(d-h,h)$ is $m_{d,h}$.
+Twist by $\delta^6$ and use the quotient in
+Theorem~\ref{th:pair}. In content $(6+d,6)$ on the whole of $B$
+only operators in $x$ can multiply $\eta$. These operators
+form $k[L_x,L_{x^2}]$. Indeed the unary module recurrence
+$L_{x^{j+2}}=2L_x L_{x^{j+1}}+(L_{x^2}-2L_x^2)L_{x^j}$
+and $[L_x,L_{x^2}]=0$ give generation. The two generators map
+respectively to $(r+s)/2$ and $(r^2+s^2)/2$ and are therefore
+algebraically independent. Thus there are precisely
+$1+\lfloor d/2\rfloor$ basis monomials in operator weight $d$,
+and all survive. Every vector in this content is highest since
+raising $y$ to $x$ would leave fewer than six $y$'s.
+
+Finally $B_{12+d}$ is obtained by restricting $a_3(13+d)$ at
+the marked letter and evaluating the remaining letters on the
+plane. Theorem~\ref{th:binary} excludes all one- and two-row
+parents. The only remaining parent of each indicated two-row
+partition has a singleton third row. The branching multiplicity
+is one, giving precisely the claimed bounds and equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:support}]
+The lower arities are zero by \eqref{eq:first}. For rank at most
+two apply Theorem~\ref{th:binary}. In every weight $13+d$ the
+type $[6+d,6,1]$ occurs and has nonzero Schur evaluation in
+rank at least three. This proves both directions.
+\end{proof}
+
+\section{Growth in fixed rank}
+We give a coefficientwise estimate that uses all the types in
+\eqref{eq:bound}. Set $c_r(d)=0$ for odd $d$ and
+$c_r(d)=\binom{d/2+r-1}{r-1}$ for even $d$.
+
+\begin{proposition}\label{pr:growth}
+For $r\geq3$ and $d\geq0$ one has
+\[
+ b_r(d)\ \geq\
+  \sum_{h=0}^{\lfloor d/2\rfloor}m_{d,h}\,
+        \dim\Sch_{(d-h+6,h+6,1)}k^r
+ \ \geq\ \frac{r-2}{2}
+    \left(\binom{d+2r-1}{2r-1}+c_r(d)\right).
+\]
+\end{proposition}
+\begin{proof}
+The first bound is Schur evaluation of the multiplicity result.
+For $p=d-h$, $q=h$ compare the Weyl dimension products for
+$(p+6,q+6,1)$ and $(p,q)$, padding each by zeroes. The
+factor for rows one and two is unchanged. All factors comparing
+those rows with later ones increase. Among the last $r-2$ rows
+the ratio is $\prod_{j=4}^r(j-2)/(j-3)=r-2$. Consequently
+\[
+  \dim\Sch_{(p+6,q+6,1)}k^r\geq (r-2)\dim\Sch_{(p,q)}k^r .
+\]
+The multiplicities of $\Sch_{(d-h,h)}k^r$ in
+$\bigoplus_{0\leq2j\leq d}\Sym^{d-2j}k^r\otimes\Sym^{2j}k^r$
+are exactly $m_{d,h}$. Its dimension series is
+\[
+    \frac1{(1-t)^r}\frac12
+        \left(\frac1{(1-t)^r}+\frac1{(1+t)^r}\right)
+      =\frac12\left(\frac1{(1-t)^{2r}}+\frac1{(1-t^2)^r}\right).
+\]
+Taking coefficients proves the bound.
+\end{proof}
+
+Taking leading terms gives the bound in Theorem~\ref{th:multi}.
+For three generators it gives $\liminf_{d\to\infty} b_3(d)/d^5\geq1/240$.
+The middle expression in
+Proposition~\ref{pr:growth} has precisely this leading order
+in every fixed rank. After accounting for the factor $r-2$,
+the difference of the two Weyl products has degree at most
+$2r-4$ in $p,q$, and $\sum_h m_{d,h}=O((1+d)^2)$.
+The estimate concerns a subspace. At $d=0$ and $r=3$ the
+middle expression gives $21$ of the $39$ copies.
+
+All classes used for the lower bounds are detected after
+substitution at a single marked input of the weight-thirteen
+class. In higher weights these substitutions are decomposable
+in the right Jordan module. Thus the infinitely many nonzero
+weights leave open the finite generation of that module.
+
+\Needspace{17\baselineskip}
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{Cohn} P. M. Cohn,
+On homomorphic images of special Jordan algebras,
+\emph{Canad. J. Math.} \textbf{6} (1954), 253--264.
+\href{https://doi.org/10.4153/CJM-1954-026-9}{doi:10.4153/CJM-1954-026-9}.
+\bibitem{DH} V. Dotsenko and I. R. Hentzel,
+On the conjecture of Kashuba and Mathieu about free Jordan algebras,
+\href{https://arxiv.org/abs/2507.00437v1}{arXiv:2507.00437v1}
+(2025).
+\bibitem{DK} V. Dotsenko and I. Kashuba,
+The three graces in the Tits--Kantor--Koecher category,
+\emph{Orbita Math.} \textbf{2} (2025), 83--101.
+\href{https://doi.org/10.2140/om.2025.2.83}{doi:10.2140/om.2025.2.83}.
+\bibitem{FL} B. Feigin and S. Loktev, Multi-dimensional Weyl modules and
+symmetric functions, \href{https://arxiv.org/abs/math/0212001}{arXiv:math/0212001}.
+\bibitem{KM} I. Kashuba and O. Mathieu,
+On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://doi.org/10.1016/j.aim.2021.107690}{doi:10.1016/j.aim.2021.107690}.
+\href{https://arxiv.org/abs/1910.06841v1}{arXiv:1910.06841v1}.
+Numbering of propositions and lemmas refers to the preprint.
+\bibitem{Mac} I. G. Macdonald,
+Jordan algebras with three generators,
+\emph{Proc. London Math. Soc.} (3) \textbf{10} (1960), 395--408.
+\href{https://doi.org/10.1112/plms/s3-10.1.395}{doi:10.1112/plms/s3-10.1.395}.
+\bibitem{Mc} K. McCrimmon, \emph{A Taste of Jordan Algebras}, Universitext,
+Springer, New York, 2004.
+\bibitem{Scalar} \emph{Derived scalar representations of the free Jordan plane}.
+Companion manuscript, 2026.
+\bibitem{First} \emph{Two homological obstructions for free Jordan algebras}.
+Companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

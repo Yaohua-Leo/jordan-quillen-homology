@@ -1,0 +1,798 @@
+% !TeX program = xelatex
+% Standalone source. Compile with XeLaTeX until references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,enumitem,fancyhdr,needspace,etoolbox,xcolor}
+\definecolor{ink}{RGB}{25,54,78}
+\usepackage[colorlinks,allcolors=ink,unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=2pt}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sch}{\mathbb S}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+
+\newcommand{\Ten}{\operatorname{T}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\detv}{\delta}
+\newcommand{\R}{\mathcal R}
+\newcommand{\eig}{\varepsilon}
+\newcommand{\alt}{\operatorname{Alt}}
+
+\fancyhead[L]{\small\itshape Derived scalar representations of the free Jordan plane}
+\hypersetup{pdftitle={Derived scalar representations of the free Jordan plane},pdfauthor={}}
+\title{\vspace{-1.5em}\bfseries Derived scalar representations\\ of the free Jordan plane}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+We compute the derived algebra of one-dimensional module
+representations of the free nonunital Jordan algebra on a plane.
+It is free graded commutative with zero differential. There are
+five generators in degree zero, ten in degree one and an infinite
+family in degree two beginning in weight eight. For the map from
+the Beck envelope to its ordinary commutative quotient we determine
+the kernel on scalar representation homology and the three possible
+ranks of the first positive map at a point. The derived
+endomorphism algebra of the augmentation module is nonformal.
+We give a triple Massey product with zero indeterminacy and an
+integral attaching cycle that computes its value.
+\end{abstract}
+
+\section{Scalar actions and the two derived algebras}
+Let $k$ have characteristic zero, $V=kx\oplus ky$ and
+$J=F_{\J}(V)$ be the free nonunital Jordan algebra. A module $M$
+means a split null extension $J\ltimes M$ with the Jordan product
+\[
+       (a,m)(b,n)=(ab,L_a n+L_b m).
+\]
+Write $E=\Um(J)$ for its unital associative envelope. We study
+two functors of $E$. The first sends an associative algebra to
+its commutative quotient. Its left derived functor computes the
+scalar representation algebra \cite{BKR}. The second takes the
+derived endomorphisms of a specified scalar module. The same
+minimal tensor resolution will distinguish the formality properties
+of these two constructions.
+
+Give each generator of $V$ weight one. Write $\delta=\Lambda^2 V$
+and let powers of $\delta$ denote tensor powers. Use the following
+graded spaces with the weights of their polynomial representations.
+\begin{align*}
+ X&=V\oplus\Sym^2 V,\\
+ Y&=\Sym^3 V\oplus(\delta\otimes\Sym^2 V)
+          \oplus(\delta^2\otimes V)\oplus\delta^3,\\
+ Z&=\delta^4\otimes\Sym V .
+\end{align*}
+A suspension $s$ raises homological degree by one, preserving weight.
+The differential lowers homological degree. For an ordinary
+associative algebra $A$ put $\R(A)=(\LL(-)_{\ab})(A)$.
+
+\begin{theorem}\label{th:scalar}
+There is a weight-preserving model
+\begin{equation}\label{eq:model}
+           \R(E)\simeq\Sym X\otimes\Lambda(sY)
+                         \otimes\Sym(s^2 Z),\qquad d=0 .
+\end{equation}
+The generator identifications can be made $\GL(V)$-equivariantly.
+For every equal-endpoint scalar character over a commutative
+$k$-algebra $R$, the positive self-$\Tor$ groups are free $R$-modules
+on $X,Y,Z$ in degrees $1,2,3$, and vanish above degree three.
+These identifications can be made compatibly with scalar
+extension for a fixed choice of resolution.
+\end{theorem}
+
+\begin{theorem}\label{th:nonformal}
+Let $k$ be the augmentation module of $E$. There are classes of
+cohomological degrees $1,1,2$ with a defined nonzero triple
+Massey product of zero indeterminacy in $\Ext^3_E(k,k)$. Its
+input bidegree is $(4,4)$. In particular $\RHom_E(k,k)$ is not
+formal as an associative dg algebra.
+\end{theorem}
+
+The distinction is visible in low weights. If $u$ denotes homological
+degree and $t$ denotes weight, \eqref{eq:model} gives the series
+\[
+ \frac{(1+ut^3)^4(1+ut^4)^3(1+ut^5)^2(1+ut^6)}
+      {(1-t)^2(1-t^2)^3}
+       \prod_{j\geq0}(1-u^2t^{8+j})^{-(j+1)} .
+\]
+In contrast the first degree-two tensor generator has a differential
+with a nonzero cubic word in the tensor generators. That word detects
+the Massey product even though its commutative image vanishes.
+
+The source $J$ is free, so no preliminary Jordan replacement is
+needed. Modules here differ from Jordan homomorphisms $J\to k$.
+The latter are specified by the two values of $x,y$, while the
+character scheme of $E$ has five coordinates.
+
+\section{The invariant word algebra}
+Put $T=\Ten(V)$, including the empty word, and $A=T\otimes T$.
+Let $\sigma$ exchange the tensor factors and let $w^*$ reverse a
+word. The superscripts $+$ and $-$ denote the two eigenspaces.
+
+\begin{proposition}\label{pr:words}
+There is an isomorphism of augmented graded algebras
+$E\cong A^+$. Each multiplier $L_a$ corresponds to
+$(a\otimes1+1\otimes a)/2$ using the associative word image of $a$.
+\end{proposition}
+\begin{proof}
+The component of $F_{\J}(V\oplus kt)$ linear in a new letter $t$
+is the free left $J$-module on $t$, by mapping to split null
+extensions. Macdonald's theorem \cite{Mac} identifies this component
+with its image in the special algebra. Cohn's reversible-word
+theorem in three letters \cite{Cohn,KM} gives all reversal-fixed
+words there. Cutting at the unique $t$ identifies the associative
+words with $A$ via $a\otimes b\mapsto atb^*$. Reversal is then
+the exchange of factors. On this subspace Jordan multiplication
+by $a$ acts as stated since $a^*=a$. Composition has the tensor
+product order, since $a(ctd^*)b^*=act(bd)^*$. Evaluation on $t$ identifies
+the left regular module with the entire marked space, proving
+both injectivity and surjectivity.
+\end{proof}
+
+For the augmentation calculation let $H=A\rtimes kS_2$,
+$e=(1+\sigma)/2$, $f=(1-\sigma)/2$. We use the left $E$-modules
+\[
+           P_+=eHe=E,\qquad P_-=eHf=N\cong A^- .
+\]
+On the right $N$ is a module over $fHf$. For $v\in V$ put
+\[
+ X_v=v\otimes1,\quad Y_v=1\otimes v,\quad
+ s_v=X_v+Y_v,\quad z_v=X_v-Y_v .
+\]
+Right multiplication by $s_v$ preserves the corner, and right
+multiplication by $z_v$ exchanges corners. The following two
+short exact resolutions of the corners drive the calculation.
+
+\begin{lemma}\label{lem:corners}
+For each $\eig\in\{+,-\}$ there is an exact sequence
+\[
+ 0\to (P_\eig\otimes\delta)\oplus(P_{-\eig}\otimes\Sym^2V)
+ \xrightarrow{\partial_2}(P_\eig\otimes V)\oplus(P_{-\eig}\otimes V)
+ \xrightarrow{\partial_1}P_\eig\to e k_\eig\to0 ,
+\]
+where $ek_+=k$, $ek_-=0$. In order, the two formulas for
+$\partial_2$ on the summands and the one for $\partial_1$ are
+\begin{align*}
+ m\otimes(a\wedge b)&\longmapsto
+  (ms_a\otimes b-ms_b\otimes a,-mz_a\otimes b+mz_b\otimes a),\\
+ n\otimes ab&\longmapsto
+  (nz_a\otimes b+nz_b\otimes a,-ns_a\otimes b-ns_b\otimes a),\\
+ (m\otimes v,n\otimes w)&\longmapsto ms_v+nz_w .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Tensor two copies of $0\to T\otimes V\to T\to k\to0$, with the
+map appending the last letter. The degree-two generator $r_{ab}$
+has differential $X_a b_Y-Y_b a_X$. The graded exchange of
+factors sends $r_{ab}$ to $-r_{ba}$. Twist by either character
+of $S_2$. Each term with the diagonal action is induced from
+$kS_2$ and is projective over $H$. In degree one take $v_X\pm v_Y$
+and in degree two take $2(r_{ab}-r_{ba})$ and $2(r_{ab}+r_{ba})$.
+Applying the exact functor $e(-)$ gives the formulas and exactness.
+\end{proof}
+
+\section{Self-Tor at the augmentation}\label{sec:Tor}
+Let $S=\Sym V$ and $X_b'=\Tor_b^E(k,N)$. The quotient
+$H/HeH$ sets $\sigma=-1$, hence $X_v=Y_v$. The cross factors
+commute. Conversely $X_v,Y_v\mapsto v/2$, $\sigma\mapsto-1$
+give the map to $S$ inverse to $v\mapsto s_v$ in this quotient.
+The action of $fHeHf$ on $N$ factors termwise through $eHe$.
+Consequently $X_b'$ is a right $S$-module for $b>0$.
+
+\begin{lemma}\label{lem:sign}
+The module $U=X'_0$ has components $\iota_1(V)$ and
+$\iota_2(\delta)$ in weights one and two, with
+\[
+       \iota_1(w)=\overline{z_w f},\quad
+       \iota_1(w)s_v=\iota_2(w\wedge v),\quad
+       \iota_2(\delta)s_v=0 .
+\]
+Among $X_b'$ for $b>0$ the only nonzero group is
+$X_1'\cong\delta^2\otimes S$, with generator in weight four.
+\end{lemma}
+\begin{proof}
+In the right module $A/E_+A$ one has $[Y_v q]=-[X_v q]$.
+Moving the leading $Y$'s past the $X$'s reduces every class to
+a pure $X$ word. The kernel on pure words is two-sided, because
+$[p]=0$ implies $[X_v p]=-[Y_v p]=-[pY_v]=0$.
+The invariant $X_aX_b+Y_aY_b$ therefore imposes
+$[X_aX_b+X_bX_a]=0$. For the reverse identification let $X_v$
+act on the right of $\Lambda V$ by $\eta\mapsto\eta\wedge v$
+and $Y_v$ by $\eta\mapsto-v\wedge\eta$. The vector $1$ kills
+the positive invariants in weights one and two by cancellation,
+and every higher term by dimension. This gives the inverse
+on pure words. The invariant part of the quotient is $k$.
+The vectors $z_w$ and $z_ws_v$ give $2w$ and $4w\wedge v$
+in its other summand. Any passage from this summand to the
+augmented positive corner vanishes by weight, giving the stated
+action on $U$.
+
+Take a free right $E$-resolution of $k$ and tensor it with the
+three columns $C_p^-$ of Lemma~\ref{lem:corners}, in degrees
+$p=0,1,2$. The total complex is acyclic. Filtering in the other
+order gives
+\[
+    E^1_{p,b}=\Tor_b^E(k,C_p^-),\qquad
+     d^j\colon(p,b)\longmapsto(p-j,b+j-1).
+\]
+For $b>0$ only $N$ survives. The row is the Koszul complex
+$X_b'\otimes\delta\to X_b'\otimes V\to X_b'$ for multiplication
+by the $s_v$. Column one on page two cannot receive or support a
+higher differential. Hence $\Tor_1^S(X_b',k)=0$. These modules
+are bounded below in weight. Lifting a homogeneous basis modulo
+$S_+$ gives a free cover whose kernel $K$ satisfies $K=KS_+$
+by the Tor sequence. Induction on weight gives $K=0$.
+Thus the positive rows are free over $S$ and have zero second-page
+terms in columns one and two.
+
+The bottom row is
+\[
+       (U\otimes\delta)\oplus\Sym^2 V
+         \to (U\otimes V)\oplus V\to U .
+\]
+The last map is onto. Its kernel is the symmetric part of
+$\iota_1(V)\otimes V$ together with $\iota_2(\delta)\otimes V$.
+The first map identifies $\Sym^2 V$ with the former. On
+$\iota_1(V)\otimes\delta$ it maps $w\otimes(a\wedge b)$ to
+$(w\wedge a)\otimes b-(w\wedge b)\otimes a$, the negative flip
+in dimension two. It kills $\iota_2(\delta)\otimes\delta$.
+The sole bottom homology is therefore $\delta^2$ in column two,
+weight four. The only possible higher differential identifies it
+with $X_1'/X_1'S_+$. The other positive rows have no possible
+source in column two and must vanish. Freeness gives the result.
+\end{proof}
+
+\begin{proposition}\label{pr:tor}
+The positive augmentation homology $\Tor_i^E(k,k)$ is $X,Y,Z$
+for $i=1,2,3$ respectively, and vanishes for $i>3$.
+\end{proposition}
+\begin{proof}
+Use $C_p^+$ in the same double complex. Its abutment is now
+$\Tor_*^E(k,k)$. The bottom row is
+\[
+ \delta\oplus(U\otimes\Sym^2 V)\longrightarrow
+      V\oplus(U\otimes V)\longrightarrow k .
+\]
+The last arrow and the component into $V$ are zero. In weight
+two the first map is the alternating inclusion up to sign.
+In weight three it is
+$w\otimes ab\mapsto-(w\wedge a)\otimes b-(w\wedge b)\otimes a$.
+This surjects onto $\delta\otimes V$. Its kernel is the image of
+$\Sym^3V$ by the symmetric coproduct, by cancellation and
+dimension. In weight four the map is zero. The bottom homology
+in increasing columns is consequently $k,X$ and
+$\Sym^3V\oplus(\delta\otimes\Sym^2V)$.
+
+By Lemma~\ref{lem:sign} the only other row has $b=1$. Its map
+from column two to one, after removing the common $\delta^2$,
+is
+\[
+ S\otimes\Sym^2V\to S\otimes V,\quad
+ h\otimes ab\mapsto ha\otimes b+hb\otimes a,\qquad
+ \begin{pmatrix}2x&y&0\\0&x&2y\end{pmatrix}.
+\]
+The cokernel consists of $V$ in relative weight one and $\delta$
+in relative weight two, since both variables kill the remaining
+alternating tensor. Coprimality of $x,y$ makes the kernel free on
+$(y^2,-2xy,x^2)$, a determinant square in relative weight four.
+Restore $\delta^2$. The contributions to homological degree two
+occupy disjoint weights, and column zero in positive rows is
+zero. No higher differential is possible. This gives precisely
+the asserted groups.
+\end{proof}
+
+\section{The universal moment calculation}\label{sec:moment}
+The scalar character algebra $D=E_{\ab}$ is polynomial on $X$.
+Indeed Proposition~\ref{pr:tor} gives the number and weights
+of the minimal generators. They can be taken to be $L_v$ and
+$L_{vw}$, as follows also from the module identity
+\begin{equation}\label{eq:recur}
+ L_{(ab)c}=L_{ab}L_c+L_{bc}L_a+L_{ac}L_b
+                       -L_bL_cL_a-L_aL_cL_b .
+\end{equation}
+It follows by placing a module element in one of the three symmetric
+slots of the polarized Jordan identity. Recursion expresses every
+multiplier in the stated generators.
+
+A character over a commutative algebra is specified by a linear
+form $p$ and a symmetric form $b$, with
+\[
+   \chi(L_v)=p(v),\qquad \chi(L_{vw})=p(v)p(w)+b(v,w).
+\]
+To realize arbitrary moments, use the spin factor on $k1\oplus V$
+over the coefficient ring, with product
+$(a,u)(c,v)=(ac+b(u,v),av+cu)$. The square of each element
+is in the span of that element and the unit, which proves the
+Jordan identity. Adjoin a radical line to the form. This line is
+a square-zero module with action by the scalar coordinate.
+Send $v$ to $(p(v),v)$. Taking universal parameters proves that
+there are no polynomial relations. Write $(c(u),d(u))$ for the
+evaluation of a Jordan word in the spin factor. Its scalar part
+is the polynomial $\chi(L_u)$.
+
+For $u,v,w\in J$ consider the normalized two-bar
+\begin{equation}\label{eq:cycle}
+       B(u,v,w)=\sum_{\cyc}\big([L_{uv}|L_w]-[L_w|L_{uv}]\big).
+\end{equation}
+The internal multiplication faces vanish by the cyclic commutator
+relation. The two end faces cancel at every equal-endpoint
+character. The commutative quotient sends this class to the
+two-form $\sum_{\cyc}d_{\rm DR}c(uv)\wedge d_{\rm DR}c(w)$
+under the Koszul identification of polynomial self-Tor. Here
+$d_{\rm DR}$ differentiates the moment coordinates, distinct from
+the vector part $d(u)$.
+
+Use the following ordered list of triples. Each row of the
+subsequent matrix corresponds to one triple of the list.
+\begin{equation}\label{eq:triples}
+\begin{gathered}
+ (x,x,x),\ (x,x,y),\ (x,y,y),\ (y,y,y),\
+ (x^2,y^2,x),\ (x^2,y^2,y),\\
+ (x,x,xy),\ (x,x,y^2),\ (x,y,y^2),\ (x^3,y,y^2).
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:matrix}
+At $p=0$ write $(a,h,c)=(b(x,x),b(x,y),b(y,y))$. In the order
+$p(x),p(y),a,h,c$ and lexicographic exterior pairs the determinant
+of the ten images is $576(ac-h^2)^2$. By invertible polynomial
+row and column operations the matrix becomes
+\begin{equation}\label{eq:matrix}
+      I_7\ \oplus\
+       \begin{pmatrix}a&h\\h&c\end{pmatrix}\ \oplus\ (ac-h^2).
+\end{equation}
+The same equivalence holds over the universal moment algebra after
+translating the cycles to centered coordinates.
+\end{lemma}
+\begin{proof}
+Put $P=dp(x)$, $Q=dp(y)$, $A=da$, $B=dh$, $C=dc$, using
+juxtaposition for wedges. The spin product gives the following
+table, in which differentiation precedes setting $p=0$.
+\[
+\begin{array}{c|l}
+ 1,2,3,4&3AP,\quad AQ+2BP,\quad 2BQ+CP,\quad3CQ\\
+ 5,6&-2aCP-2hAQ,\quad -2hCP-2cAQ\\
+ 7,8,9&AB-2aPQ,\quad AC-4hPQ,\quad BC-2cPQ\\
+ 10&aBC+hAC-6acPQ
+\end{array}
+\]
+The first four split off four coordinates, leaving $CP,AQ$ in
+the mixed summand. The next two give the middle block up to
+units. Rows seven through nine split off three further coordinates.
+Subtract $a$ times row nine and $h$ times row eight from the last
+row to obtain $-4(ac-h^2)PQ$. These operations give both the
+equivalence and the stated ordered determinant.
+
+For centering, replace the old generator $v$ by $v+p(v)1$
+in the unitization of the free Jordan algebra with the extra
+marked letter. The part linear in that letter is unchanged as a
+space, since unit branches evaluate to scalars. This substitution
+fixes the mark and respects composition in the marked slot,
+so it induces an automorphism of $E$ over the parameter ring.
+Its inverse translates by $-p$. It carries the centered character
+to the given one, holding translation parameters constant in
+relative differentials. This proves the last claim.
+\end{proof}
+
+\section{Why the commutative differential vanishes}
+Let $P_0=(\Ten(W_\bullet),d)\to E$ be a weight-minimal associative
+resolution. To construct it, work in increasing positive weights.
+At weight $n$ choose degree-zero generators for a complement of
+the image in $E_n$. In degrees $i+1$ adjoin generators whose
+differentials represent bases of the homology kernel in degree
+$i$ at weight $n$ on earlier generators. A new generator occurs
+alone at its own weight. It follows that each completed weight
+maps quasi-isomorphically to $E_n$. The generator differential
+is decomposable, and finite-dimensional choices can be made
+equivariantly by semisimplicity.
+
+\begin{lemma}\label{lem:linear}
+At any scalar character $\chi\colon E\to R$ over a commutative
+algebra $R$, the complex computing positive self-Tor over
+$E_R=R\otimes E$ is $s(R\otimes W_\bullet,d_{\rm lin,\chi})$.
+The differential is the linearization at that character.
+\end{lemma}
+\begin{proof}
+Translate the degree-zero generators of $(P_0)_R$ by their
+scalar values. The character ideal $I$ is a free graded left
+module on the translated generators by cutting every word at
+the last letter. The differential of a generator has no constant
+part and the final letter of each term has lower homological degree.
+Thus $I$ is semifree as a module and the cone on $I\to(P_0)_R$
+resolves the scalar. Tensoring on the other side with the same
+scalar gives $R\oplus s(I/I^2)$. Extension of this semifree
+resolution along $(P_0)_R\to E_R$ preserves its quasi-isomorphism
+by filtration on generator degrees. This proves the formula over
+arbitrary $R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:scalar}]
+At the augmentation the linear differential vanishes. By
+Proposition~\ref{pr:tor} and Lemma~\ref{lem:linear} the only
+generators are $X,sY,s^2 Z$. Abelianization is left Quillen
+for the usual associative and commutative dg model structures
+over $k$. Hence the commutative quotient of $P_0$ computes
+$\R(E)$. The differential of $sY$ vanishes there because it is
+a polynomial relation on the polynomial coordinate ring $\Sym X$.
+Each differential of a generator in $s^2Z$ has exactly one
+degree-one letter. In commutative coordinates write the resulting
+columns as $M(X)sY$.
+
+At the generic character over $\operatorname{Frac}(D)$ the
+linearization of the associative differential on $sY$ is zero.
+On $s^2 Z$ it is exactly $M$ at that character, since both
+sides of a degree-one letter are evaluated at the same point.
+Thus the true second self-Tor is a quotient of a ten-dimensional
+space by these columns. Lemma~\ref{lem:matrix} supplies ten
+independent classes in it, detected already after mapping to
+the commutative polynomial algebra. All columns vanish in the
+fraction field and therefore in $D$. This proves \eqref{eq:model}.
+The same linearization argument now works over every $R$,
+including nonreduced rings, proving the self-Tor assertion.
+\end{proof}
+
+The ten bars of \eqref{eq:triples} are themselves a basis of
+universal second self-Tor. Indeed they are independent generically
+by Lemma~\ref{lem:matrix}. In the free module $D\otimes Y$ they
+have weights $3,3,3,3,5,5,4,4,4,6$, with the same multiset as
+the basis weights of $Y$. Their change-of-basis determinant is
+therefore homogeneous of weight zero and is a nonzero constant.
+In particular their reductions form a basis at the augmentation.
+
+\section{Two maps of scalar representation algebras}
+We describe both the commutative quotient $E\to D$ and the
+half-action map $E\to\Ten(V)$. Their classical target rings
+of scalar coordinates already differ.
+
+\subsection{The sign of the third group}
+Reversing each tensor word in Proposition~\ref{pr:words} defines an
+anti-involution $\tau$ on $E$ fixing every $L_a$. On a reduced
+bar of length $j$ with ordinary entries its chain action is
+\begin{equation}\label{eq:rev}
+  [a_1|\ldots|a_j]\longmapsto
+  (-1)^{(j-1)(j-2)/2}[\tau(a_j)|\ldots|\tau(a_1)] .
+\end{equation}
+The sign compares the index of each multiplication face with its
+reversed index. The formula also interchanges the end faces at
+an equal scalar character. Use the identity on the length-zero
+summand.
+
+\begin{lemma}\label{lem:sign3}
+On augmentation self-Tor the signs in degrees $1,2,3$ are
+$+,-,-$, respectively.
+\end{lemma}
+\begin{proof}
+The first two assertions follow from the generators and the cycles
+\eqref{eq:cycle}. Let $X_0,Y_0$ record the counts of $x,y$,
+respectively, and abbreviate them here by $v,w$. The Hilbert and
+trace series of $E$ are
+\[
+ e(v,w)=\frac{(1-v)(1-w)}{(1-v-w)^2(1-v^2-w^2)},\qquad
+ t(v,w)=\frac{(1+v)(1+w)}{(1-v^2-w^2)^2}.
+\]
+For the first identity average the series on $T\otimes T$ with
+the exchange trace $1/(1-v^2-w^2)$. For the second, the trace of
+reversal on one factor is the palindrome series
+$(1+v+w)/(1-v^2-w^2)$. Reversing both factors and exchanging
+them gives the same trace as exchange alone.
+
+In \eqref{eq:rev} each pair of reflected positive bar entries gives
+$e(v^2,w^2)-1$. The central entry in odd length gives $t(v,w)-1$.
+Summing the signed geometric series, including the homological
+sign, gives Euler trace
+\[
+    2-\frac{t(v,w)}{e(v^2,w^2)}
+       =2-\frac{1-v^4-w^4}{(1-v)(1-w)} .
+\]
+If $r_i$ denotes the ordinary Hilbert series of the $i$th group,
+Proposition~\ref{pr:tor} gives
+$1+r_1+r_2=(1+v+v^2+v^3)(1+w+w^2+w^3)$ and
+$r_3=v^4w^4/((1-v)(1-w))$. Thus the trace equals
+$1-r_1-r_2+r_3$. There is no higher homology, so the degree-three
+trace is $-r_3$. Each coefficient is finite and the action is
+an involution, proving the assertion.
+\end{proof}
+
+\begin{theorem}\label{th:quotient}
+For $E\to D$, the induced map on scalar representation homology
+is a homomorphism
+\[
+ D\otimes\Lambda(sY)\otimes\Sym(s^2 Z)
+       \ \longrightarrow\
+ D\otimes\Sym_{\gr}\Big(\bigoplus_{j=2}^{5}s^{j-1}\Lambda^j X\Big).
+\]
+It is the identity on $D$. In degree one its matrix is equivalent
+to \eqref{eq:matrix}. Its kernel is the ideal generated by $s^2Z$
+in reversal-compatible coordinates. The image is the exterior
+algebra over $D$ on the image of the degree-one map.
+\end{theorem}
+\begin{proof}
+Choose the tensor resolutions of $E,D$ equivariantly for their
+anti-involutions by averaging the linear choices at each weight,
+then extending by graded anti-multiplication. The action on a
+generator of degree $j-1$ is the action on $\Tor_j$. To verify
+the sign, on a length-$l$ bar of the resolution use $(-1)^{l+1}$
+times Koszul reversal of its suspended entries with the
+anti-involution on each label. The reversed adjacent face has
+the same total sign as the original face after applying the
+anti-involution, and on a single entry the action is the given
+one. Projection of the bar to the suspended indecomposables is
+equivariant and a quasi-isomorphism. Indeed filtration by internal
+degree reduces the comparison on an expanded tensor word to the
+simplex of cuts of that word. It contracts by inserting a fixed
+cut for words of length greater than one. The internal filtration
+is finite on each homological diagonal. This comparison works
+also after translating the degree-zero letters to a scalar
+character. On the one-entry quotient one then retains the
+linear differential on $I/I^2$ of Lemma~\ref{lem:linear}.
+
+For $D$, the alternating representatives of the polynomial
+Koszul complex give $\Tor_j^D(k,k)=\Lambda^j X$ with sign
+$(-1)^{j-1}$ by \eqref{eq:rev}. Thus every commutativized word
+of homological degree $i$ has sign $(-1)^i$, forcing the
+differential to be zero. Lift $E\to D$ equivariantly to the
+resolutions by lifting differentials through the acyclic target
+kernel and averaging. By Lemma~\ref{lem:sign3} the negative
+generators $s^2 Z$ map to the positive degree-two part of the
+target and therefore vanish. In degree one every monomial has
+exactly one degree-one letter. Its polynomial coefficient is
+read by linearization at the universal point, so
+Lemma~\ref{lem:linear} identifies the matrix with the map on
+second self-Tor. Use the universal basis of \eqref{eq:triples}
+and Lemma~\ref{lem:matrix}. The determinant is nonzero over
+the fraction field. Each exterior power is therefore injective
+over the domain $D$, proving the remaining claims.
+\end{proof}
+
+\begin{corollary}\label{cor:cup}
+At any field-valued scalar character the Yoneda products of
+classes of degrees one and two vanish in either order. The span
+of the products of two degree-one classes has dimension $7,8,10$
+for moment ranks $0,1,2$, respectively.
+\end{corollary}
+\begin{proof}
+Over the universal ring, the degree-three self-Tor map to the
+polynomial algebra is zero by reversal, using the equivariant
+linearization of the preceding proof. In degrees one and two it
+is respectively an isomorphism and an injection. The two parts
+of the reduced coproduct of third Tor therefore inject into the
+corresponding tensor factors for $D$, where their image is zero
+by naturality. The universal complexes are bounded below with
+free terms and free homology by Theorem~\ref{th:scalar}. They
+split as complexes by induction from the lowest degree. Hence
+the coproduct calculation commutes with every base change,
+including those on the determinant divisor. Dualize at a field
+point. In degree two deconcatenation is the alternating inclusion
+after \eqref{eq:matrix}, since the polynomial representatives
+are alternating bars. The three ranks now follow.
+\end{proof}
+
+\subsection{The half-action}
+The special associative envelope of $J$ is $\Ten(V)$. The map
+$L_u\mapsto u/2$ into it is realized by the Jordan action on the
+off-diagonal module with one endpoint zero. The scalar coordinates
+of $\Ten(V)$ are $\Sym V$ in degree zero. In centered coordinates
+this map sends
+\[
+                  p(v)\mapsto v/2,\qquad b(v,w)\mapsto vw/4
+\]
+and kills the positive homology generators. In the source replace
+$b$ by $b-pp$. The map now identifies the linear variables up to
+the scalar $1/2$ and kills the remaining generators. By cotangent
+transitivity, at any scalar point of the target the relative
+coordinate cotangent complex has homology $\Sym^2 V,Y,Z$ in degrees
+$1,2,3$, respectively, and no other homology. Indeed the absolute
+cotangent map is projection from the free differentials onto the
+linear ones and the relative complex is its cofiber.
+
+\section{An integral cycle and a triple Massey product}\label{sec:massey}
+We now use the noncommutative differential. Take the free tensor
+algebra on letters $a,b,c,d,e$ for $L_x,L_y,L_{x^2},L_{xy},L_{y^2}$
+in this order. In this section $\mathrm d$ denotes the chain
+differential. Lift the operator of each binary Jordan tree by
+\eqref{eq:recur}, splitting the first composite input when both
+are composite and interchanging the inputs if only the second
+is composite. Write $\widehat L$ for this lift. For the ten triples
+of \eqref{eq:triples} set
+\[
+       r_i=\sum_{\cyc(u,v,w)}
+             [\widehat L_{uv},\widehat L_w],
+       \qquad \mathrm d e_i=r_i .
+\]
+These relations are minimal and generate the defining ideal of
+$E$. Indeed, for a minimal tensor presentation $T(X)\onto E$
+with kernel $I$, the identification of $\Tor_2$ with
+$I/(T(X)_+ I+I T(X)_+)$ sends a two-bar cycle to the sum of
+products of lifts of its entries. This follows by cutting a
+relation before its last letter in the free module presentation
+of the augmentation ideal. A change of lifts contributes a
+positive multiple of $I$. The basis assertion after
+Theorem~\ref{th:scalar} identifies the resulting classes with
+the $r_i$. Induction on weight proves generation. We can therefore
+use $e_1,\ldots,e_{10}$ as our degree-one tensor generators.
+Put $g=e_{10}$, of bidegree $(3,3)$.
+
+\begin{lemma}\label{lem:att}
+In the minimal tensor resolution we can choose the degree-two
+generator $z$ of bidegree $(4,4)$ so that the sum of all terms of
+$\mathrm d z$ containing $g$ is
+\begin{equation}\label{eq:g}
+                         6[[a,b],g].
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the tensor algebra before adjoining $z$, let $L_i$ be the
+list of words of bidegree $(4,4)$ and degree $i$. Order the letters
+$a,b,c,d,e$ first, then $A,\ldots,J$ standing for $e_1,\ldots,e_{10}$.
+Enumerate by the first letter recursively, discarding any
+negative remaining degree or input count. The sizes are
+\[
+                 |L_0|=1239,\qquad |L_1|=1079,\qquad |L_2|=157.
+\]
+Here is a finite specification of an integral cycle $v$. For
+each $w\in L_1$ start the column $(\mathrm d w,w)$ in the direct
+sum of the spaces on $L_0,L_1$. Over $\mathbb F_{1009}$ eliminate
+using preceding normalized pivots in the first part, always taking
+the earliest nonzero coordinate there. If the first part vanishes,
+test the coefficient of $abJ$ in the second. Stop the search at
+the first dependence with this coefficient nonzero. Multiply
+that second part by six and use representatives in $[-504,504]$.
+
+The following checks use the integer derivation with
+$\mathrm d A,\ldots,\mathrm d J$ given above. For a word
+$u e_i w$ in $v$ add its coefficient times $u r_i w$ in the
+free tensor algebra. The sum has empty support. The full list
+has $433$ nonzero coefficients with maximum absolute value $72$.
+Its terms containing $J$ are
+\[
+            6abJ-6baJ-6Jab+6Jba .
+\]
+For reproducibility the integer coefficients are supplied in
+\src{attachment.json}. The program \src{verify.py} checks the
+integer sum, bidegrees and these four coefficients independently
+of the search. The flag \src{--rebuild} repeats the search and
+compares every coefficient.
+
+No boundary from a two-relation word can contain $g$ at this
+weight, since a second relation raises the weight to at least
+$6+3=9$. Thus the integral cycle gives a nonzero rational class.
+By Proposition~\ref{pr:tor} the first new degree-two generator
+space is the single determinant line in weight eight, so this
+cycle can be chosen as its differential. Independently the two
+differentials have ranks at least $921$ and $157$ modulo $1009$,
+leaving at most $1079-921-157=1$ dimension in characteristic
+zero. Nonvanishing uses the integer equality and the coefficient
+functional.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:nonformal}]
+Use the dual of the reduced bar of the minimal tensor resolution
+as the positive part of a model for the derived endomorphism
+algebra. The comparison to the bar of $E$ is a quasi-isomorphism
+by the length filtration and exact duality over $k$. For a word
+$w$ write $f_w$ for the functional on the single entry $[w]$,
+zero on other basis elements. Use the dual differential
+$\mathrm d f=f\circ\mathrm d$ and ordered deconcatenation as cup
+product, with no extra dual sign in $(fg)([u|v])=f([u])g([v])$
+for one-entry cochains. Use $\mathrm d[u]=-[\mathrm d u]$ and the multiplication
+face $(-1)^{|u|+1}[uv]$ on $[u|v]$. The one-letter functionals
+are closed and represent the dual minimal generators by the
+one-entry projection used in Theorem~\ref{th:quotient}.
+
+There is no relation in weight two. In weights seven and eight
+a two-relation word cannot leave $g$ as one of its letters.
+The only extra term of the following identities is therefore
+the coefficient of $abg$ in Lemma~\ref{lem:att}.
+\begin{align*}
+ \mathrm d f_{ab}&=-f_a f_b, &
+ \mathrm d f_{bg}&=-f_b f_g,\\
+ \mathrm d f_{abg}&=-f_a f_{bg}-f_{ab}f_g-6 f_z .
+\end{align*}
+Thus $f_a f_{bg}+f_{ab}f_g$ is a defining-system representative
+up to the overall sign of the triple product. It represents
+$-6[f_z]$. The indeterminacy is zero by Corollary~\ref{cor:cup},
+which kills both products of degrees one and two. In a dg algebra
+with zero differential every defined triple product contains
+zero. Invariance of this obstruction under quasi-isomorphism
+proves nonformality.
+\end{proof}
+
+\begin{corollary}
+For the Beck envelope of a free Jordan algebra on an ordinary
+space $V'$ and a scalar character with zero centered moment
+form, the derived endomorphism algebra of the scalar module is
+formal if and only if $\dim V'\leq1$.
+\end{corollary}
+\begin{proof}
+The unit translation of Lemma~\ref{lem:matrix} carries this
+character to the augmentation. The same marked-letter argument
+for translation applies in any rank. If $V'$ contains a plane,
+choose a projection onto it splitting the inclusion. These maps
+induce a retraction of the dual bar algebras. Pull the displayed
+defining system back by the projection. Every value of the
+resulting triple product restricts to the unique nonzero value
+on the plane. For a line the two generators $L_x,L_{x^2}$
+commute by the Jordan module identity, generate by
+\eqref{eq:recur}, and are algebraically independent by the
+moment construction. The endomorphisms of the polynomial Koszul
+resolution given by contraction generate an exterior algebra
+with zero differential. Its inclusion is a quasi-isomorphism
+since composition with the augmentation identifies its basis
+with the Koszul dual basis. In rank zero the algebra is $k$.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{BKR} Y. Berest, G. Khachatryan and A. C. Ramadoss,
+Derived representation schemes and cyclic homology,
+\emph{Adv. Math.} \textbf{245} (2013), 625--689.
+\href{https://arxiv.org/abs/1112.1449}{arXiv:1112.1449}.
+\bibitem{Cohn} P. M. Cohn,
+On homomorphic images of special Jordan algebras,
+\emph{Canad. J. Math.} \textbf{6} (1954), 253--264.
+\href{https://doi.org/10.4153/CJM-1954-026-9}{doi:10.4153/CJM-1954-026-9}.
+\bibitem{KM} I. Kashuba and O. Mathieu,
+On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://doi.org/10.1016/j.aim.2021.107690}{doi:10.1016/j.aim.2021.107690}.
+\href{https://arxiv.org/abs/1910.06841v1}{arXiv:1910.06841v1}.
+Numbering of propositions and lemmas refers to the preprint.
+\bibitem{Mac} I. G. Macdonald,
+Jordan algebras with three generators,
+\emph{Proc. London Math. Soc.} (3) \textbf{10} (1960), 395--408.
+\href{https://doi.org/10.1112/plms/s3-10.1.395}{doi:10.1112/plms/s3-10.1.395}.
+\end{thebibliography}
+\end{document}

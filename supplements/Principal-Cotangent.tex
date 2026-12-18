@@ -1,0 +1,444 @@
+% !TeX program = xelatex
+% Standalone. Compile with XeLaTeX until cross-references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,longtable,enumitem,fancyhdr,xcolor,needspace,etoolbox}
+\definecolor{ink}{RGB}{24,54,84}
+\usepackage[unicode,bookmarksnumbered,colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlist{leftmargin=1.7em,topsep=4pt,itemsep=2pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\SJ}{\mathsf{SJ}}
+\newcommand{\Ass}{\mathsf{Ass}}
+\newcommand{\Com}{\mathsf{Com}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\CEH}{H^{\mathrm{CE}}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\slie}{\mathfrak{sl}_2}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\toiso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\ms}{\textup{[MS]}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\HR}{\operatorname{HR}}
+\fancyhead[L]{\small\itshape Principal Jordan relations and the cotangent fibre}
+\hypersetup{pdftitle={Principal Jordan relations and the first four cotangent groups}}
+\title{\bfseries Principal Jordan relations and the\\ first four cotangent groups}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For the nonunital Jordan algebra \(J_f=xk[x]/(f)\) we use the
+degree-three cell of \ms, equations (9.30)--(9.31), for every
+nonzero principal relation, including a multiple root at zero.
+Its annihilator determines the next boundary for arbitrary coefficients.
+The coefficient cotangent complex
+therefore agrees in homology through degree three with a periodic
+resolution of the ordinary differentials. We give formulas at every
+finite Jordan target, describe the comparison at a matrix point, and
+compute the first four fixed-target scalar representation groups.
+\end{abstract}
+
+\section{The formula}
+Work over a field \(k\) of characteristic zero. Assume
+\(0\ne f\in xk[x]\) is monic. The ideal \((f)\) in the definition
+of \(J_f\) means \(f k[x]\). For two independent variables \(a,c\) put
+\[
+ t=(a+c)/2,\qquad u=(a-c)^2/4,\qquad
+ P=k[a,c]^{S_2}=k[t,u].
+\]
+For a polynomial \(h\) set
+\[
+ F_h=\frac{h(a)+h(c)}2,\qquad
+ D_h=\frac{h(a)-h(c)}{a-c},\qquad F=F_f,\quad D=D_f .
+\]
+The operator \(t\) is \(L_x\), and \(u=L_{x^2}-L_x^2\).
+In particular \(u\) denotes the associator operator in (13.10)
+of \ms. We reserve the name quadratic representation for
+\(2L_x^2-L_{x^2}\). These operators have different roles.
+Since \(F_{xf}=tF+uD\), the ordinary Beck algebra is
+\begin{equation}\label{eq:ordinary}
+ R=\Um(J_f)=P/(F,uD).
+\end{equation}
+This is the unordered-pair description of Theorem 9.9 of \ms.
+It follows also from the free one-letter envelope \(P\) by killing
+all \(F_{x^i f}\). The two generators suffice by the recurrence
+for the two roots \(a,c\).
+
+\begin{theorem}\label{th:cotangent}
+Let \(N\) be an ordinary right \(R\)-module. Write \(H_i(N)\)
+for the homology of the Jordan cotangent complex with coefficients
+in \(N\), computed by a semifree source and its module of
+differentials as in Theorem 13.2 of \ms. Then
+\begin{align*}
+ H_0(N)&=N/ND,\\
+ H_1(N)&=\ker(D\mid N)/Nu,\\
+ H_2(N)&=\ker(u\mid N)/ND,\\
+ H_3(N)&=\ker(D\mid N)/Nu.
+\end{align*}
+Equivalently these are \(\Tor_i^R(N,R/(D))\) for \(0\leq i\leq3\),
+with no assertion here about degree four or higher.
+\end{theorem}
+
+For a homomorphism \(J_f\to B\) to a finite-dimensional ordinary
+Jordan algebra put \(b_0=\varphi(x)\) and \(N=B^*\). The operators
+on \(N\) are the transposes of
+\[
+ U=L_{b_0^2}-L_{b_0}^2,\qquad
+ A(b)=[\varepsilon]f(b_0+\varepsilon b),\qquad\varepsilon^2=0.
+\]
+Indeed \(D_x=1\) and \(D_{xh}=F_h+tD_h\) give exactly the recursion
+for the derivative of a power. Thus the first four cotangent
+dimensions at this representation are
+\begin{equation}\label{eq:dims}
+ \dim H_0=\dim B-\rank A,\qquad
+ \dim H_i=\dim B-\rank A-\rank U\quad(1\leq i\leq3).
+\end{equation}
+The equality of dimensions need not identify the two distinct
+quotients for \(H_1\) and \(H_2\).
+
+\section{The degree-three cell for an arbitrary relation}
+Consider the free nonunital graded Jordan algebra
+\(K=F_{\J}(x,y,z)\) with
+\[
+ |x|=0,\quad |y|=1,\quad |z|=2,\qquad
+ dx=0,\quad dy=f(x),\quad dz=u y.
+\]
+Power associativity gives \(d^2=0\). The space linear in a
+single additional letter over \(x\) is the free \(P\)-module on
+that letter. The differential on \(P y\) substitutes \(t=x,u=0\)
+and multiplies by \(f(x)\). Its kernel \(uP y\) is killed by
+\(Pz\), so \(H_1(K)=0\) and \(H_0(K)=J_f\).
+
+The next calculation is (9.30) of \ms\ without the hypothesis
+\(f'(0)\ne0\) of Theorem 9.15. The two-gap argument does not
+use this hypothesis. Our \(h\) is \(-\zeta/4\) in (9.31).
+\begin{proposition}\label{prop:k}
+As a module over \(P\), there is an isomorphism
+\[
+ H_2(K)\cong P/(u,f(t)),\qquad
+ 1\longmapsto [h],\qquad h=Dz+y(xy).
+\]
+Thus adjoining a single \(w\) of degree three with \(dw=h\)
+suffices to kill \(H_2(K)\).
+\end{proposition}
+\begin{proof}
+First,
+\[
+ d(y(xy))=(tF-F_{xf})y=-uD y.
+\]
+In degree two one has the direct sum of \(Pz\) and the part with
+two occurrences of \(y\). We describe the latter by ordinary
+associative words with the signed symmetrized product. Encode
+\(x^i y x^j y x^l\) by \(a^i b^j c^l\), allowing an empty gap.
+This identifies the two-\(y\) part with
+\[
+ W=\{q\in k[a,b,c]\mid q(c,b,a)=-q(a,b,c)\}.
+\]
+For justification, polarize the two odd occurrences as the
+alternating part on two distinct ordinary letters over \(x\).
+Cohn's three-generator theorem gives all reversible sums.
+Macdonald's theorem makes expansion injective in the part linear
+in the last of the three letters. Alternation and depolarization
+give the claimed signed identification. The same two theorems
+identify the part linear in \(y,z\) with all words in the order
+\(y,z\) together with their reversed partners. There is no sign
+in that reversal since \(z\) is even. We use these assertions
+only in their stated three-letter sectors.
+
+The differential of a two-\(y\) word with polynomial \(q\) has
+one-\(y\) polynomial
+\[
+ f(a)q(a,a,c)-f(c)q(a,c,c).
+\]
+It is symmetric and zero on \(a=c\), hence divisible by \(u\).
+Since \(d\colon Pz\to Py\) is multiplication by \(u\), projection
+onto \(W\) identifies the entire degree-two cycle space with
+\(W\). We compute the projected boundaries.
+
+The words with one \(y\) and one \(z\) give, up to a common scalar,
+the antisymmetrizations under \(a\leftrightarrow c\) of
+\((b-c)^2 k[a,b,c]\). This follows by replacing the \(z\) in
+each order by \(u y\). These are precisely the alternating part
+of the ideal generated by \((a-b)^2,(c-b)^2\). Write
+\(a=b+s,\ c=b+r\). Modulo these boundaries the alternating space is
+\[
+ \left(k[b,s,r]/(s^2,r^2)\right)^-
+       =(s-r)k[b].
+\]
+The operator \(t=b+(s+r)/2\) acts on this line by \(b\), and
+\(u\) acts by zero. The two-\(y\) polynomial of \(h\) is
+\((c-a)/4\), because
+\(y\circ(x\circ y)=(y^2x-xy^2)/4\) in the associative word algebra.
+Thus \(h\) gives a generator.
+
+The remaining degree-three words contain three \(y\)'s. Let
+\(G(a,b,c,d)\) be their expanded four-gap polynomial. Signed
+reversal gives \(G(a,b,c,d)=-G(d,c,b,a)\), so
+\(G(b,b,b,b)=0\). The two-\(y\) boundary is
+\[
+ f(a)G(a,a,b,c)-f(b)G(a,b,b,c)+f(c)G(a,b,c,c).
+\]
+Only the linear terms in \(s,r\) can contribute to the
+alternating part of the displayed square-zero quotient.
+Since \(G\) vanishes on the diagonal, these linear terms are
+multiples of \(f(b)\). This argument needs no injectivity
+statement for three odd occurrences. Conversely \(f(x)h=d(yh)\)
+and its \(t\)-multiples give all such multiples. This proves
+the presentation. Finally \(d(gw)=g h\) for \(g\in P\).
+\end{proof}
+
+\section{Controlling the entire incoming boundary}
+\begin{proof}[Proof of Theorem~\ref{th:cotangent}]
+Put \(K'=K\langle w\rangle\) with differential as above.
+By Proposition~\ref{prop:k} a connective semifree replacement
+can be completed under \(K'\) with cells of degrees at least four.
+We may first attach a degree-four cell on every degree-three
+cycle and then complete in increasing degree. This makes all
+possible linear terms visible.
+
+Every degree-three element of \(K'\) has a unique expression
+\[
+  g(t,u)w+v,\qquad v\in K_3.
+\]
+Such an element is a cycle for some \(v\) precisely when
+\(g[h]=0\) in \(H_2(K)\). The proposition identifies this ideal
+as \((u,f(t))\). Modulo \(F\) its image is \((u)\), since
+\(F(t,0)=f(t)\).
+
+After applying the universal differential and setting the positive
+generators to zero, a product containing two positive letters
+has zero linearization. Hence the successive cotangent maps on the
+single generators \(y,z,w\) are \(D,u,D\) over \(R\).
+Every term of \(v\) contains at least two positive letters, so the
+full incoming degree-four image on \(Nw\) is exactly \(Nu\).
+This proves the four formulas. The argument controls all later
+degree-four cells, regardless of their word lengths.
+
+For the Tor description, \(P/(F,uD)\) is finite-dimensional
+by \eqref{eq:ordinary}. Thus \(F,uD\) is a regular sequence in
+the polynomial ring \(P\). In \(P/(F)\) both \(u\) and \(D\)
+are non-zero-divisors, so in \(R\)
+\[
+ \operatorname{ann}(u)=(D),\qquad
+ \operatorname{ann}(D)=(u).
+\]
+Consequently the free complex over \(R\) with alternating
+multiplications by \(D,u\), beginning with \(D\) in degree one,
+resolves \(R/(D)\). The computed groups agree through degree three.
+This last inference uses the actual incoming image on \(N\);
+the periodic complex by itself would not determine the higher
+source cells.
+\end{proof}
+
+For \(f=x^m\), \(m\geq2\), the absolute groups through degree three
+are each one-dimensional in weights
+\(1,m,m+2,2m+1\), respectively. At \(m=2\) the new generator has
+\(dw=2xz+y(xy)\), recovering (13.16) of \ms.
+This also explains why the incomplete four-cell calculation alone
+could not certify \(H_3\) on p.~73.
+
+\section{Scalar and matrix consequences}
+
+\begin{corollary}[The ordinary scalar target]\label{cor:scalar}
+Let \(g=\gcd(f,f')\) be monic. The fixed-target scalar representation
+groups of \(J_f\) are
+\[
+ \HR_0=k[x]/(f),\quad \HR_1=0,\quad
+ \HR_2=(k[x]/(g))[z],\quad
+ \HR_3=(k[x]/(g))\big[(f/g)w-(f'/g)yz\big],
+\]
+where the square brackets in positive degrees denote the indicated
+homology classes. For a power relation \(x^m\) their generating
+weights in degrees two and three are \(m+2\) and \(2m+2\).
+These are representations by Jordan homomorphisms into \(k\).
+The scalar Beck-module coordinates are a separate functor.
+\end{corollary}
+\begin{proof}
+On scalar coordinates the prefix is the graded-commutative algebra
+on \(x,y,z,w\), with \(dy=f\), \(dz=0\), \(dw=f'z\).
+This gives the claims in degrees zero through two. The third cycles
+are precisely the polynomial multiples of the displayed vector.
+The product boundary \(d(yw)=f w-f'yz\) gives \(g\) times that
+vector. A further degree-four cell has \(w\)-coefficient in
+\((f)\) by the annihilator calculation above. Since every such
+boundary is a cycle and \(f/g\ne0\), its coefficient on the displayed
+generator is divisible by \(g\). This proves both containments.
+\end{proof}
+
+\subsection{The comparison to ordinary special coordinates}
+For a matrix point \(X\) with \(f(X)=0\), use \(a,c\) for the
+commuting endomorphisms of left and right multiplication by \(X\)
+and put \(C=a-c\). Thus \(U=C^2/4\) and \(A=D_f(a,c)\).
+The ordinary associative envelope of \(J_f\) is \(k[x]/(f)\).
+Write \(H_i^{\rm as}\) for the corresponding derived associative
+cotangent homology at \(X\). The comparison in (13.27) of
+\ms\ induces the maps below, where the displayed operators act on
+the dual matrix space.
+\begin{equation}\label{eq:cotmap}
+\begin{array}{c|cccc}
+ i&0&1&2&3\\ \hline
+ \text{linear map of cells}&1&1&C^*/4&C^*/4\\
+ \text{map on homology}&\text{isomorphism}&\text{quotient}
+                   &\text{induced by }C^*/4&0
+\end{array}
+\end{equation}
+
+\begin{proof}
+Use an associative semifree prefix with generators \(x,y,v,w'\)
+of degrees \(0,1,2,3\), and
+\[
+ dy=f,\qquad dv=xy-yx,\qquad dw'=D_f(a,c)v-y^2 .
+\]
+Here \(a,c\) first mean left and right multiplication by the formal
+\(x\) on a word. The differential squares to zero since
+\((a-c)D_f=f(a)-f(c)\). Before adjoining \(w'\), the degree-two
+cycles project bijectively onto all two-\(y\) polynomials \(q(a,b,c)\).
+The required divisibility is now only by \(a-c\). The mixed words
+with \(y,v\) in either order impose exactly \(a=b=c\) on these
+polynomials. The three-\(y\) boundaries then give precisely the
+multiples of \(f(b)\) on the diagonal. Thus \(dw'\) kills the entire
+degree-two homology and its generator has annihilator
+\((a-c,f(a))\) over \(k[a,c]\). As in the proof of
+Theorem~\ref{th:cotangent}, the complete next boundary on cotangent
+chains has image \(\im C^*\). The associative groups in degrees
+one and three are therefore \(\ker A^*/\im C^*\) and the group
+in degree two is \(\ker C^*/\im A^*\).
+
+Map the Jordan prefix into the plus algebra of this associative model by
+\[
+ x\longmapsto x,\qquad y\longmapsto y,\qquad
+ z\longmapsto [x,v]/4,\qquad w\longmapsto [x,w']/4 .
+\]
+The last chain identity follows from
+\(y\circ(x\circ y)=-[x,y^2]/4\).
+The map extends over completions by lifting against the associative
+resolution of the ordinary envelope in the plus category. Its
+linearization gives \eqref{eq:cotmap}. In degree three the image
+is contained in \(\im C^*\), proving the zero assertion.
+\end{proof}
+
+\begin{corollary}[All matrix points]\label{cor:blocks}
+Work over a splitting field and write \(m_\alpha\) for the multiplicity
+of root \(\alpha\) of \(f\). For each eigenvalue \(\alpha\) of \(X\)
+take all ordered pairs \(p,q\) of its Jordan block sizes, with their
+multiplicities. Use the following four sums, each over all these pairs
+and all eigenvalues.
+\[
+ R_0=\sum (p+q-m_\alpha)_+,\quad S_0=\sum\min(p,q),\quad
+ E_0=\sum \mathbf1_{p=q},\quad E_{<}=\sum\mathbf1_{p=q<m_\alpha}.
+\]
+Here \((b)_+=\max(b,0)\). For a matrix of size \(n\), both zeroth
+dimensions are \(n^2-R_0\), and for \(i=1,2,3\)
+\[
+ \dim H_i=2S_0-E_0-R_0,\qquad \dim H_i^{\rm as}=S_0-R_0 .
+\]
+The degree-one kernel has dimension \(S_0-E_0\). The degree-two
+comparison has
+\[
+ \dim\coker=E_{<},\qquad \dim\ker=S_0-E_0+E_{<}.
+\]
+\end{corollary}
+\begin{proof}
+On blocks of distinct eigenvalues \(C\) is invertible, so \(A=0\)
+and the positive groups vanish there. For equal eigenvalue
+\(\alpha\) put \(m=m_\alpha\) and \(f=(x-\alpha)^m h\).
+Use block coordinates \(k[l,r]/(l^p,r^q)\), with \(C=l-r\).
+The difference rule for \(D_f\) gives \(A\) as multiplication by
+\(\sum_{j=0}^{m-1} l^j r^{m-1-j}\) times the unit \(h(\alpha+l)\).
+The three ranks of \(A,C,C^2\) are
+\((p+q-m)_+\), \(pq-\min(p,q)\), and
+\(pq-2\min(p,q)+\mathbf1_{p=q}\), as in Lemma 13.8 of \ms.
+This proves the dimensions and the first assertion about kernels.
+
+The degree-two cokernel is
+\[
+ \ker C^*\big/
+ \big((\ker C^*\cap\im C^*)+\im A^*\big).
+\]
+Indeed \(C^*(\ker(C^*)^2)=\ker C^*\cap\im C^*\).
+Before quotienting by \(\im A^*\) the remaining dimension is
+\(\mathbf1_{p=q}\) by the two ranks involving \(C\).
+The truncated two-variable ring has a perfect pairing given by
+the coefficient of \(l^{p-1}r^{q-1}\) in a product. It identifies
+the transpose multiplication maps with the original ones.
+Modulo \(l-r\), the divided difference becomes
+\(m l^{m-1}h(\alpha+l)\), which survives on an equal pair exactly
+when \(p=q=m\). This removes the indicated one-dimensional
+contribution and gives \(E_{<}\). The kernel dimension follows by
+subtraction.
+\end{proof}
+
+For example, at the zero matrix with \(f=x^m\), \(m\geq2\), the
+degree-one comparison is an isomorphism. The degree-two comparison
+is zero between two \(n^2\)-dimensional spaces. At a single block of
+size \(m\), the associative positive groups through degree three
+vanish, while each Jordan group has dimension \(m-1\).
+The computations in \src{monogenic.py} check the ordered block
+ranks and degree-two image on \(384\) block pairs. They also
+check \(160\) two-letter weight spaces and the scalar comparison
+ideals from \S9 of \ms\ for \(22\) polynomials. The arguments above
+are independent of those finite tests.
+
+\begin{thebibliography}{MS}\small\raggedright
+\bibitem[MS]{source}
+\emph{Jordan Quillen Homology and Derived Representations:
+Envelopes, TAG--CE Comparisons, and Obstructions}. Research manuscript,
+9 December 2026, 931 pages. See \S\S7, 9, 13, 71 and 91,
+in particular Theorem 9.13 and the calculation (9.30)--(9.31) on
+pp.~55--56 in the proof of Theorem 9.15.
+\bibitem[KM]{km} I. Kashuba and O. Mathieu,
+On the free Jordan algebras, \emph{Adv. Math.} \textbf{383} (2021),
+107690, \S2. \href{https://arxiv.org/abs/1910.06841}{arXiv:1910.06841}.
+\bibitem[LM]{lm} R. E. Lewand and K. McCrimmon,
+Macdonald's theorem for quadratic Jordan algebras,
+\emph{Pacific J. Math.} \textbf{35} (1970), 681--706.
+\href{https://doi.org/10.2140/pjm.1970.35.681}{doi:10.2140/pjm.1970.35.681}.
+\end{thebibliography}
+\end{document}

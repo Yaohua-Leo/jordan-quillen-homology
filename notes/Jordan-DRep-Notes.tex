@@ -1,0 +1,1477 @@
+% Standalone undergraduate notes. Run XeLaTeX twice (TeX Live).
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=27pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.92]
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage{array,booktabs,tabularx,enumitem,xcolor,tikz-cd,fancyhdr,microtype,titlesec}
+\definecolor{ink}{HTML}{192E41}
+\definecolor{sea}{HTML}{006963}
+\definecolor{muted}{HTML}{455B6B}
+\definecolor{hair}{HTML}{ABC6C5}
+\definecolor{wash}{HTML}{EDF6F4}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered=true,
+pdftitle={Three Derived Representation Algebras for Jordan Algebras},
+pdfsubject={An undergraduate introduction with a worked square-zero example},
+pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 0.5pt minus 0.6pt}
+\linespread{1.16}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\setlist{leftmargin=1.7em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\setlist[enumerate]{label=\textcolor{sea}{\sffamily\bfseries\arabic*.}}
+\setcounter{secnumdepth}{2}
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{6pt}}
+\renewcommand{\arraystretch}{1.17}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\running}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Jordan algebras\enspace / \enspace Derived representations}
+\fancyhead[R]{\small\sffamily\bfseries\color{sea}\running}
+\fancyfoot[L]{\small\sffamily\color{muted}\hyperlink{guide}{Reading guide}\enspace\textperiodcentered\enspace\hyperref[sec:ref]{Formula index}}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\fontsize{20}{24}\selectfont}
+{\color{sea}\thesection}{0.7em}{}
+\titleformat{\subsection}{\color{ink}\sffamily\bfseries\fontsize{17}{21}\selectfont}
+{\color{sea}\thesubsection}{0.75em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{0pt}{10pt}
+\newcommand{\topic}[3]{\clearpage\renewcommand{\running}{#1}\section{#2}\label{#3}}
+\newcommand{\more}[2]{\clearpage\subsection{#1}\label{#2}}
+\newcommand{\head}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{ink}#1}\par\nopagebreak}
+\newcommand{\term}[1]{\textbf{\textcolor{ink}{#1}}}
+\newcommand{\key}[2]{\par\addvspace{7pt}\noindent\begingroup\setlength{\fboxsep}{9pt}%
+  \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+  \raggedright\textcolor{sea}{\sffamily\bfseries #1}\quad #2\end{minipage}}\endgroup\par}
+\newcommand{\trail}[2]{\par\vfill{\small\sffamily\color{muted}\textcolor{sea}{\bfseries #1}\enspace #2}\par}
+\newcommand{\guideitem}[3]{\hyperref[#1]{\bfseries #2}& #3 &\hyperref[#1]{\pageref*{#1}}\\}
+\newtheoremstyle{notes}{6pt}{5pt}{\normalfont}{}{\color{sea}\bfseries\sffamily}{.}{0.6em}{}
+\theoremstyle{notes}
+\newtheorem{defn}{Definition}[section]
+\newtheorem{prop}[defn]{Proposition}
+\newtheorem{exam}[defn]{Example}
+\newtheorem{lem}[defn]{Lemma}
+\newtheorem{exer}[defn]{Exercise}
+\newtheorem{thm}[defn]{Theorem}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\DRep}{DRep}
+\DeclareMathOperator{\HR}{HR}
+\newcommand{\Jord}{\mathsf{Jord}}
+\newcommand{\Ass}{\mathsf{Ass}}
+\newcommand{\Com}{\mathsf{CAlg}}
+\newcommand{\cdga}{\mathsf{cdga}}
+\newcommand{\dgJ}{\mathsf{dgJord}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\FJ}{\mathcal F_{\Jord}}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\Tu}{T^{u}}
+\newcommand{\Dfix}{\DRep^{\Jord}_{B}}
+\newcommand{\Dmod}{\DRep^{\mathrm{mod}}_{V}}
+\newcommand{\Dord}{D^{\mathrm{ord}}_{V}}
+\newcommand{\dm}{D_{\mathrm{mod}}}
+\newcommand{\dfix}{D_{\mathrm{fix}}}
+\newcommand{\doo}{D_{\mathrm{ord}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\qis}{\xrightarrow{\ \sim\ }}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Jzero}{J_0}
+\newcommand{\spanof}[1]{k\{#1\}}
+\begin{document}
+\thispagestyle{empty}
+\hypertarget{guide}{}\pdfbookmark[1]{Reading guide}{front}
+{\sffamily\bfseries\small\color{sea}UNDERGRADUATE LECTURE NOTES \hfill ALGEBRA}\\[-2pt]
+{\color{hair}\rule{\linewidth}{0.7pt}}\par
+\vspace{6pt}
+{\sffamily\bfseries\color{ink}\fontsize{29}{34}\selectfont
+Three Derived Representation\\[2pt]Algebras for Jordan Algebras\par}
+\vspace{4pt}
+{\large\itshape Matrix homomorphisms, module actions, and the order of resolution\par}
+\vspace{10pt}
+Take a one-dimensional algebra with basis \(e\) and multiplication \(e^2=0\).
+If \(e\) is represented by a matrix \(T\), what equation should \(T\) satisfy?
+\[
+  \underbrace{T^2=0}_{\text{preserve the product}}
+  \qquad\text{or}\qquad
+  \underbrace{T^3=0}_{\text{act on a Jordan module}}\,?
+\]
+Both answers occur. In fact the second equation leads to two different derived
+constructions. We will get all three answers from this one example and locate the
+first homology class that distinguishes the last two.
+
+\head{How to read these notes}
+You will need matrices, kernels and images, polynomial rings and quotients by
+ideals. We develop the homological language as it becomes useful. The first four
+sections can be read without any homology.
+\par\smallskip
+{\sffamily\small\renewcommand{\arraystretch}{1.42}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+\textbf{Start here} & \textbf{Question} & \textbf{Page}\\ \midrule
+\guideitem{sec:jordan}{Products and actions}{Why do the two matrix laws differ?}
+\guideitem{sec:coords}{Coordinates}{How does a family of solutions become a ring?}
+\guideitem{sec:env}{Envelopes}{Which associative algebra records each law?}
+\guideitem{sec:hom}{Homology}{What does it mean to derive a construction?}
+\guideitem{sec:fixed}{The three definitions}{Where do the resolutions go?}
+\guideitem{sec:line}{Worked example}{Where does a nonzero first class come from?}
+\guideitem{sec:quillen}{Quillen homology}{What can a target with zero product detect?}
+\guideitem{sec:all}{Further proofs}{How do we control all weights at once?}
+\guideitem{sec:ex}{Exercises}{Can you recover the distinctions yourself?}
+\guideitem{sec:ref}{Formula index}{Which formula answers which question?}
+\bottomrule
+\end{tabularx}}
+\vfill
+{\small\color{muted}Throughout, \(k\) is a field of characteristic zero. You may take \(k=\mathbb Q\).
+Jordan algebras need no specified unit. We fix the vector space and keep its basis
+when we write down matrices. No quotient by change of basis is taken.\par}
+
+% First part. Both classical questions.
+\topic{Products and actions}{What a matrix can represent}{sec:jordan}
+Let \(V\) be a finite-dimensional vector space. Write \(\End(V)\) for the algebra of
+linear maps \(V\to V\). The product \(XY\) means “apply \(Y\) first, then \(X\).”
+For an associative algebra \(A\), a linear map \(\rho\colon A\to\End(V)\) specifies
+an action by \(a\cdot v=\rho(a)v\). Then
+\[
+ (ab)\cdot v=a\cdot(b\cdot v)\quad\text{for every }v
+ \quad\Longleftrightarrow\quad
+ \rho(ab)=\rho(a)\rho(b).
+\]
+Equality of operators can be checked on all vectors. This is why a left module
+over \(A\) and a representation by matrices are usually introduced together.
+For a unital action one also requires \(\rho(1)=I_V\).
+
+\head{Changing the multiplication}
+\begin{defn}
+A \term{Jordan algebra} is a vector space \(J\) with a bilinear product \(ab\)
+such that, for all \(a,b\in J\),
+\begin{equation}\label{eq:jordan}
+ ab=ba,\qquad (a^2 b)a=a^2(ba),\qquad a^2=aa.
+\end{equation}
+The second equality is the Jordan identity. Parentheses are part of the formula.
+\end{defn}
+Any commutative associative algebra qualifies. For a less familiar example
+take all square matrices and change their multiplication to
+\[
+ X\circ Y=\tfrac12(XY+YX).
+\]
+Write \(\End(V)^+\) for this Jordan algebra. The factor \(1/2\) ensures
+\(X\circ X=X^2\). Expanding either side of the Jordan identity gives
+\[
+ (X^2\circ Y)\circ X=X^2\circ(Y\circ X)
+ =\tfrac14(X^2YX+YX^3+X^3Y+XYX^2).
+\]
+This calculation works in every associative algebra \(A\). Its symmetrized
+Jordan algebra is denoted by \(A^+\).
+
+\head{A quick test of associativity}
+Let \(E_{ij}\) have a single \(1\) at row \(i\), column \(j\), and zeros elsewhere.
+Put \(P=E_{11}\) and \(N=E_{12}\) in \(M_2(k)\). Since \(P^2=P,\ PN=N,\ NP=0\),
+\[
+ (P\circ P)\circ N=\tfrac12 N,\qquad
+ P\circ(P\circ N)=\tfrac14 N.
+\]
+Thus the Jordan identity permits different products for different choices of
+parentheses. Which property of an associative representation should we keep
+when the source is a Jordan algebra?
+\trail{Notation}{Juxtaposition in \(J\) denotes its Jordan product. Juxtaposition of matrices
+denotes ordinary composition. We write \(\circ\) for their symmetrized product.}
+
+\more{The first question asks for a homomorphism}{sec:map}
+Fix another Jordan algebra \(B\). A Jordan homomorphism is a linear map
+\(\phi\colon J\to B\) with \(\phi(ab)=\phi(a)\phi(b)\). In particular, we can
+ask for a realization of the multiplication table of \(J\) inside matrices.
+We allow a kernel, so a realization need not be an embedding.
+
+\begin{defn}\label{def:matrix}
+A \term{special representation} on \(V\) is a Jordan homomorphism
+\(J\to\End(V)^+\). In ordinary matrix notation the condition reads
+\begin{equation}\label{eq:sp}
+ \phi(ab)=\tfrac12\big(\phi(a)\phi(b)+\phi(b)\phi(a)\big).
+\end{equation}
+\end{defn}
+Here “special” describes the matrix target. The general fixed-target problem
+allows any finite-dimensional \(B\), even when no embedding into a matrix
+Jordan algebra has been given.
+
+\head{It is enough to check squares}
+Setting \(b=a\) in \eqref{eq:sp} gives \(\phi(a^2)=\phi(a)^2\). Conversely,
+apply this square condition to \(a+b\). Expand the left side by linearity
+and the right side by ordinary matrix multiplication.
+\[
+ \phi(a^2)+2\phi(ab)+\phi(b^2)
+ =\phi(a)^2+\phi(a)\phi(b)+\phi(b)\phi(a)+\phi(b)^2.
+\]
+After canceling the two square terms and dividing by two, we recover
+\eqref{eq:sp}. Passing from an identity on a repeated input to one on
+separate inputs in this way is called \term{polarization}.
+
+\begin{exam}[The square-zero line]\label{ex:line}
+Let \(\Jzero=ke\) with \(e^2=0\). This specifies the whole product, since
+\((ae)(be)=ab\,e^2=0\). A linear map out of \(\Jzero\) is determined by
+\(T=\phi(e)\). Its only constraint is
+\[
+                    0=\phi(e^2)=T^2.
+\]
+For \(V=k^2\), a matrix \(T=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\)
+therefore gives four scalar equations
+\[
+  a^2+bc=0,\qquad b(a+d)=0,\qquad c(a+d)=0,\qquad d^2+bc=0.
+\]
+The matrix \(E_{12}\) is a nonzero solution. For \(V=k\), the only scalar
+solution over the field is zero. We will see why the equation \(x^2=0\)
+still contains information that is missing from the set \(\{0\}\).
+\end{exam}
+\key{First question}{Given a target with its own product, which linear maps
+carry every product in \(J\) to the corresponding product in that target?}
+
+\topic{Products and actions}{What makes a Jordan module?}{sec:module}
+A vector space \(V\) has no prescribed multiplication. To test an action
+\(\rho\colon J\to\End(V)\), put a copy of \(V\) next to \(J\), let any two
+vectors multiply to zero and let \(a\) multiply a vector by \(\rho(a)\).
+Bilinearity and commutativity now force the formula
+\begin{equation}\label{eq:split}
+ (a,u)(b,v)=(ab,\ \rho(a)v+\rho(b)u)
+ \qquad\text{on } J\oplus V.
+\end{equation}
+\begin{defn}
+A \term{Jordan module} structure on \(V\) is a linear \(\rho\) for which
+\eqref{eq:split} makes \(J\oplus V\) a Jordan algebra. The resulting algebra
+is written \(J\ltimes V\). This is also called a Beck module in this setting.
+\end{defn}
+Why the name \term{split square-zero extension}? Projection onto \(J\) has
+a section \(a\mapsto(a,0)\), which explains “split.” Its kernel \(0\oplus V\)
+is an ideal whose product with itself is zero. Products with one vector
+record exactly the action. For example \(J\) acts on itself by \(L_a(b)=ab\).
+To see this, introduce a formal symbol \(\eps\) with \(\eps^2=0\).
+The product
+\[
+         (a+\eps u)(b+\eps v)=ab+\eps(av+bu)
+\]
+is exactly \eqref{eq:split} for this action. The Jordan identity holds by
+extending scalars to \(k[\eps]/(\eps^2)\), or by comparing the constant
+and linear terms in the identity for \(a+\lambda u,b+\lambda v\) over \(k\).
+
+\head{Deriving the two operator identities}
+Put \(X=(a,u),\,Y=(b,v)\) and abbreviate \(\rho(a)\) by \(R_a\).
+Then \(X^2=(a^2,2R_a u)\) and \(X^2Y=(a^2b,R_{a^2}v+2R_bR_a u)\).
+Compute the vector parts on both sides of \eqref{eq:jordan}.
+\[
+\begin{aligned}
+ ((X^2Y)X)_V &= R_{a^2b}u + R_a R_{a^2}v + 2R_a R_b R_a u,\\
+ (X^2(YX))_V &= R_{a^2} R_b u+R_{a^2} R_a v+2R_{ab}R_a u .
+\end{aligned}
+\]
+The \(J\)-parts already agree. First set \(u=0\), then set \(v=0\).
+Using \([S,T]=ST-TS\), we obtain the necessary and sufficient conditions
+\begin{align}
+ [R_a,R_{a^2}]&=0, \label{eq:m1}\\
+ R_{a^2b}-R_{a^2}R_b-2R_{ab}R_a+2R_aR_bR_a&=0. \label{eq:m2}
+\end{align}
+Conversely, substituting these two equalities into the displayed vector parts
+makes them identical for every \(u,v\). This proves sufficiency as well.
+
+\key{The square-zero line again}{With \(a=b=e\), all terms involving a product
+in \(\Jzero\) vanish. Equation~\eqref{eq:m2} leaves \(2R_e^3=0\). Conversely,
+all \(a,b\) are multiples of \(e\), so \(R_e^3=0\) suffices. This explains the cube.}
+
+\more{Two counterexamples and the factor of one half}{sec:half}
+The two tests concern linear maps into the same vector space \(\End(V)\).
+For \(\Jzero\), every square-zero matrix is cube-zero. It is tempting to
+conclude that every special representation is already a module action.
+That conclusion fails for other sources.
+
+\head{An action that does not preserve squares}
+On \(k^3\) put
+\[
+ T=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}.
+ \qquad T^2=E_{13}\ne0,\qquad T^3=0.
+\]
+The map \(e\mapsto T\) makes \(k^3\) a \(\Jzero\)-module. It fails to preserve
+\(e^2=0\). The same example shows why the difference is easy to miss if one
+only tries nilpotent matrices of size two.
+
+\head{A homomorphism that fails the module test}
+Let \(J=M_2(k)^+\), \(V=k^2\), and use the identity map \(\phi\).
+It preserves the Jordan product by definition. Try \(R_a=\phi(a)\)
+in \eqref{eq:m2}. With \(a=P=E_{11}\) and \(b=N=E_{12}\), the products in
+\(J\) are \(a^2=a\) and \(ab=a^2b=N/2\). The four terms add up to
+\[
+ \tfrac12 N-PN-2(\tfrac12 N)P+2PNP
+ =\tfrac12 N-N-0+0=-\tfrac12 N.
+\]
+This is nonzero. In general neither condition on a linear map implies the other.
+
+\head{Why dividing by two works}
+Suppose \(\phi\colon J\to\End(V)^+\) is a homomorphism. In the matrix
+algebra on \(V\oplus k\), consider the blocks
+\[
+ M(a,u)=\begin{pmatrix}\phi(a)&u\\0&0\end{pmatrix},\qquad
+ M(a,u)\circ M(b,v)=
+ \begin{pmatrix}\phi(ab)&\big(\phi(a)v+\phi(b)u\big)/2\\0&0\end{pmatrix}.
+\]
+The upper right block is exactly the action in \eqref{eq:split} with
+\(R_a=\phi(a)/2\). For a rigorous check even when \(\phi\) has a kernel,
+send \((a,u)\) to \((a,M(a,u))\) in \(J\times\End(V\oplus k)^+\).
+This is an injective product-preserving map. Its image inherits the Jordan identity.
+
+\key{Half-action}{Every special representation gives a module action
+\(a\mapsto\phi(a)/2\). The factor comes directly from the symmetrized product.
+We have imposed no condition on the action of a possible unit of \(J\).}
+
+% Coordinate rings and the two enveloping algebras.
+\topic{Classical coordinates}{From solutions to coordinate rings}{sec:coords}
+Over a field, the only scalar satisfying \(x^2=0\) is zero. The same is true
+of \(t^3=0\). If we only list the solutions in \(k\), our two questions look
+identical in dimension one. To tell them apart, let the entries of a matrix
+take values in a commutative \(k\)-algebra \(C\).
+
+\head{A test algebra that distinguishes the equations}
+Consider \(C=k[\eps]/(\eps^3)\). Every element has a unique expression
+\(a+b\eps+c\eps^2\), with \(a,b,c\in k\). Here \(\eps^3=0\) and \(\eps^2\ne0\).
+An element whose square or cube vanishes must have \(a=0\), by looking at
+the constant term. Now
+\[
+ (b\eps+c\eps^2)^2=b^2\eps^2,\qquad (b\eps+c\eps^2)^3=0.
+\]
+Thus the square-zero solutions are precisely the multiples of \(\eps^2\).
+The cube-zero solutions fill the plane spanned by \(\eps,\eps^2\). In particular,
+\(e\mapsto\eps\) is allowed for the module problem alone.
+
+\head{Why the coordinates form a quotient ring}
+Suppose our equations in \(n\) variables generate an ideal \(I\) of
+\(k[z_1,\ldots,z_n]\). Put \(R=k[z_1,\ldots,z_n]/I\). Writing \(\Com\) for
+unital commutative \(k\)-algebras and \(\Hom_{\Com}(R,C)\) for the set of
+unit-preserving \(k\)-algebra maps from \(R\) to \(C\), we have a bijection
+\[
+ \Hom_{\Com}(R,C)
+ \ \cong\ \{(c_1,\ldots,c_n)\in C^n : f(c_1,\ldots,c_n)=0
+                    \text{ for every } f\in I\}.
+\]
+A map gives the tuple of images of the variables. Conversely, evaluating
+polynomials at a tuple descends to the quotient exactly when every relation
+vanishes. The two procedures undo one another.
+
+For example, maps \(k[z]/(z^m)\to C\) correspond to choices of a single
+element \(c\in C\) with \(c^m=0\). Evaluation sends the class of
+\(\sum_i a_i z^i\) to \(\sum_i a_i c^i\). Changing the representative
+by a multiple of \(z^m\) leaves this value unchanged.
+
+We call \(R\) the \term{coordinate ring} of the equations. The construction
+works for every \(C\). A map \(C\to C'\) simply sends each entry to its image.
+A rule that respects these maps and their compositions is called a
+\term{functor}. We say \(R\) \term{represents} this functor of solutions.
+
+\key{For the square-zero line}{The two scalar coordinate rings are
+\(k[x]/(x^2)\) and \(k[t]/(t^3)\). Their dimensions over \(k\) are two and three.
+Passing to the set of field-valued solutions would lose this distinction.}
+
+\more{Writing the coordinate functors explicitly}{sec:functors}
+Choose a basis \(b_1,\ldots,b_m\) of \(B\) and write
+\(b_i b_j=\sum_{\ell}c_{ij}^{\ell}b_\ell\).
+An element of \(B\otimes C\) is a sum \(\sum b_i\otimes u_i\) with
+\(u_i\in C\). Multiplication extends the table for \(B\) by multiplying the
+coefficients in \(C\). For a proposed map \(J\to B\otimes C\), write
+\[
+              a\longmapsto \sum_i b_i\otimes X_i(a).
+\]
+Each coordinate \(X_i(a)\) must be linear in \(a\). Requiring the image of
+\(ab\) to equal the product of the images gives, one component at a time,
+\begin{equation}\label{eq:coords}
+           X_\ell(ab)=\sum_{i,j}c_{ij}^{\ell}X_i(a)X_j(b).
+\end{equation}
+Take one variable per basis element of \(J\) and per index \(i\), extend
+\(X_i\) linearly, and impose \eqref{eq:coords} for all pairs of basis elements.
+Call the resulting ring \(F_B(J)\). The evaluation argument gives
+\begin{equation}\label{eq:f}
+ \Hom_{\Com}(F_B(J),C)\cong\Hom_{\Jord}(J,B\otimes C).
+\end{equation}
+For example, if \(B=k\) with its usual multiplication, there is one coordinate
+per input and the rule becomes \(X(ab)=X(a)X(b)\).
+The symbol \(X(ab)\) denotes the coordinate of a specified element of \(J\).
+The expression on the right is a product of two coordinates.
+
+\head{The analogous construction for associative algebras}
+For a unital associative \(A\), use a matrix \(X(a)\) of commuting variables
+linear in \(a\). Impose \(X(ab)=X(a)X(b)\) and \(X(1)=I_V\). The resulting
+ring \(G_V(A)\), also denoted \(A_V^{\Ass}\), satisfies
+\begin{equation}\label{eq:g}
+ \Hom_{\Com}(G_V(A),C)
+ \cong\Hom_{\Ass}(A,\End(V)\otimes C).
+\end{equation}
+Here associative maps preserve units. With \(V=k\), the images are scalars.
+Hence every commutator \(ab-ba\) must vanish, and
+\(G_k(A)=A/\langle ab-ba\rangle\), the quotient by the two-sided ideal
+generated by all commutators. This is \term{abelianization}.
+
+For instance, take \(A=k[u,v]\), the polynomial algebra on two commuting
+generators. With a fixed basis of
+\(V=k^n\), a representation is a pair of matrices \(U,V'\) with \(UV'=V'U\).
+Thus \(G_V(A)\) is the polynomial ring on their \(2n^2\) entries modulo the
+entries of \(UV'-V'U\). When \(n=1\) the equation vanishes identically,
+leaving the polynomial ring in two variables.
+
+\trail{A useful distinction}{In \(G_V(A)\) the entries commute. The matrices built from
+those entries can still fail to commute. Equations \eqref{eq:f} and \eqref{eq:g}
+are examples of adjunctions, natural bijections between two sets of maps.}
+
+\topic{Classical coordinates}{Two associative envelopes}{sec:env}
+It is useful to encode the operators in a single associative algebra.
+The unital tensor algebra on a vector space \(W\) is
+\[
+ \Tu(W)= k\oplus W\oplus (W\otimes W)\oplus\cdots .
+\]
+After choosing a basis it consists of linear combinations of words in the
+basis letters. Multiplication concatenates words. A linear map \(W\to A\)
+extends uniquely to a unital algebra map \(\Tu(W)\to A\) by multiplying the
+images in order. Taking a quotient then enforces the desired identities.
+
+\head{The special envelope}
+Write \(\iota(a)\) for the letter associated with \(a\in J\). Define
+\[
+ \Us(J)=\Tu(J)\big/
+ \big\langle \iota(a)\iota(b)+\iota(b)\iota(a)-2\iota(ab)\big\rangle_{a,b\in J}.
+\]
+In particular, \(\iota(ab)\) is one letter, whereas \(\iota(a)\iota(b)\) is
+a word of length two. By the extension property and \eqref{eq:sp},
+\[
+ \Hom_{\Ass}(\Us(J),A)\cong\Hom_{\Jord}(J,A^+).
+\]
+Taking \(A=\End(V)\otimes C\) shows
+\(F_{\End(V)^+}(J)\cong G_V(\Us(J))\). Both rings record the same equations.
+
+\head{The module envelope}
+Use letters \(\ell_a\), linear in \(a\). Let \(\Um(J)\) be the quotient of
+\(\Tu(J)\) by the relations
+\[
+ [\ell_a,\ell_{a^2}]=0,\qquad
+ \ell_{a^2b}-\ell_{a^2}\ell_b-2\ell_{ab}\ell_a+2\ell_a\ell_b\ell_a=0.
+\]
+A unital map \(\Um(J)\to\End(V)\) sends \(\ell_a\) to an operator satisfying
+\eqref{eq:m1} and \eqref{eq:m2}. Conversely those equations are all that is
+needed to factor through the quotient. Consequently \(G_V(\Um(J))\) records
+the actions of \(J\otimes C\) on the fixed free \(C\)-module \(V\otimes C\)
+as \(C\) varies.
+One may check this after scalar extension by polarizing the relations.
+The unit of \(\Tu(J)\) is the empty word and acts as the identity.
+
+\key{Check on one generator}{For \(e^2=0\), the special relation says
+\(2\iota(e)^2=0\). The module relation says \(2\ell_e^3=0\). A free associative
+algebra on one letter is a polynomial ring, so
+\(\Us(\Jzero)=k[x]/(x^2)\) and \(\Um(\Jzero)=k[t]/(t^3)\).}
+
+% A short introduction to homological algebra.
+\topic{Homological algebra}{What a differential remembers}{sec:hom}
+How can two constructions give the same coordinate ring and still differ?
+We need an object with more than one degree. A \term{chain complex} is a
+sequence of vector spaces and linear maps
+\[
+ \cdots \xrightarrow{d_3} C_2\xrightarrow{d_2} C_1
+        \xrightarrow{d_1} C_0 \longrightarrow 0,\qquad d_i d_{i+1}=0.
+\]
+We use nonnegative homological degrees. The map \(d\), called the
+\term{differential}, lowers degree by one. The condition \(d^2=0\) makes
+every boundary \(d_{i+1}w\) a cycle, meaning \(d_i(d_{i+1}w)=0\).
+\[
+ H_i(C)=\frac{\ker(d_i\colon C_i\to C_{i-1})}
+              {\im(d_{i+1}\colon C_{i+1}\to C_i)}
+       =\frac{\text{cycles in degree }i}{\text{boundaries in degree }i}.
+\]
+We write \([z]\) for the class of a cycle. Thus \([z]=0\) precisely when
+\(z\) is a boundary. In particular \(H_0=C_0/dC_1\).
+
+\head{A calculation with two identical equations}
+Let \(C_0=k[x]\), \(C_1=k[x]u\oplus k[x]v\), and put \(C_i=0\) for \(i\ge2\).
+Define \(d(fu+gv)=(f+g)x^2\). Then
+\[
+ H_0=k[x]/(x^2),\qquad H_1=k[x](u-v).
+\]
+Indeed, the image is the ideal generated by \(x^2\). Since multiplication
+by \(x^2\) is injective in \(k[x]\), a cycle requires \(g=-f\). There are no
+boundaries in degree one. The difference \(u-v\) records a redundancy.
+
+Now add \(C_2=k[x]w\) with \(dw=u-v\). The composite of the two maps
+is zero. Every degree-one cycle becomes a boundary, while \(d_2\) is
+injective. The new complex has exactly the same \(H_0\) and vanishing
+positive homology.
+
+There is a practical lesson for computations. Listing equations determines the
+image of \(d_1\). To know \(H_1\), we must also find the relations among the
+equations, which form \(\ker d_1\), and decide which of these are already
+accounted for by \(d_2\).
+
+\key{What this example proves}{Knowing a quotient in degree zero leaves
+the higher degrees undetermined. This example uses complexes of modules.
+For representations we will resolve algebras, keeping track of their products
+as well as their differentials.}
+
+\more{Products, signs, and a one-equation model}{sec:dg}
+In a \term{differential graded algebra} (DG algebra), multiplying elements
+of degrees \(i,j\) gives an element of degree \(i+j\). A homogeneous element
+\(a\) belongs to one degree, written \(|a|\). We impose the signed product rule
+\begin{equation}\label{eq:leibniz}
+              d(ab)=(da)b+(-1)^{|a|}a(db).
+\end{equation}
+Indeed, applying \(d\) again gives opposite coefficients
+\((-1)^{|a|-1}\) and \((-1)^{|a|}\) on \((da)(db)\).
+This rule also implies that a product of cycles is a cycle and a product of
+a cycle with a boundary is a boundary. Multiplication thus descends to homology.
+
+A \term{commutative DG algebra} (CDGA) is associative, has a unit and
+satisfies \(ab=(-1)^{|a||b|}ba\). Every odd element \(y\) satisfies \(y^2=0\),
+since \(y^2=-y^2\). In an associative DG algebra without graded commutativity,
+an odd square need not vanish.
+
+\head{Resolve a relation by making it a boundary}
+Take \(m\ge1\) and form the CDGA
+\[
+ K_m=k[x]\otimes\Lambda(y),\qquad |x|=0,\quad |y|=1,
+ \qquad dx=0,\quad dy=x^m .
+\]
+Here \(\Lambda(y)=k\oplus ky\) with \(y^2=0\). The underlying complex is
+\[
+ 0\longrightarrow k[x]y\xrightarrow{\,f y\mapsto f x^m\,} k[x]\longrightarrow0.
+\]
+Its differential is injective. Sending \(x\) to its residue class and \(y\)
+to zero gives a map \(K_m\to k[x]/(x^m)\) inducing an isomorphism on every
+homology group. A map of DG algebras preserves products and degrees and
+commutes with \(d\). Such a map inducing isomorphisms on all homology groups is a \term{quasi-isomorphism}, written \(\qis\).
+The target here is regarded as a DG algebra concentrated in degree zero.
+
+\head{The category of the resolution matters}
+This calculation resolves a commutative algebra in commutative DG algebras.
+If we take free noncommuting letters \(x,y\) with the same differential,
+\(xy-yx\) is a degree-one cycle. For \(m\ge2\) it cannot be a boundary,
+since differentiating a word with two \(y\)'s produces terms of length at
+least \(m+1\). The free algebra we start with affects the work still to do.
+
+\more{How to build a resolution of an algebra}{sec:resolve}
+A \term{free algebra} on letters lets us choose their images arbitrarily in
+a target of the same kind. In the associative case we use words. In the
+Jordan case we use parenthesized words, imposing commutativity and the
+Jordan identities. Write \(\FJ(W)\) for the free Jordan algebra on \(W\).
+The target determines how to evaluate each word.
+
+\begin{defn}
+A \term{semifree resolution} \(P\qis J\) is a quasi-isomorphism from a DG
+algebra that is free after forgetting its differential. Its generators can
+be added in stages, with the differential of each new generator expressed
+using only earlier stages.
+\end{defn}
+For an ordinary algebra \(J\) one can build such a resolution as follows.
+\begin{enumerate}
+\item Start with a free algebra in degree zero mapping onto \(J\). Choose
+relations generating its kernel as an ideal.
+\item For every chosen relation \(f\), add a degree-one generator \(y_f\)
+with \(dy_f=f\). Now \(H_0=J\). Composites of relations may create new cycles.
+\item Choose cycles \(z\) representing a vector-space basis of the current
+\(H_1\). Add degree-two generators \(w_z\) with \(dw_z=z\). We have
+\(d^2w_z=0\), and those classes now vanish. Continue in increasing degree.
+\end{enumerate}
+Each step leaves the chain spaces in lower degrees unchanged. More precisely,
+a generator of degree \(r\) can first change homology in degree \(r-1\), by
+providing new boundaries there. Each fixed degree eventually stabilizes.
+The union supplies a resolution even when infinitely many stages are needed.
+
+\head{What changes for a DG target?}
+Suppose a partial model \(P\to E\) already induces isomorphisms below degree
+\(n\) and a surjection on \(H_n\). A kernel class is a source class
+whose image is zero in the target. For such a class \([z]\) choose \(a\) in
+\(E_{n+1}\) with \(da\) equal to the image of \(z\). Add \(w\) with \(dw=z\)
+and map \(w\) to \(a\). Then add closed degree-\((n+1)\) generators for any
+classes of \(H_{n+1}(E)\) still missing. The map on \(H_n\) is now an isomorphism. The kernel classes became
+boundaries, and the closed letters contributed no new boundaries in degree
+\(n\). The map on \(H_{n+1}\) is now onto. We use this argument again
+in Section~\ref{sec:class}.
+\trail{Why the second step matters}{A DG target can have nonzero positive
+homology. A resolution has to reproduce its classes. See [JQ, Appendix B].}
+
+\more{How a left derived functor is computed}{sec:derive}
+A functor \(F\) assigns objects to objects and maps to maps, respecting
+identities and composition. For instance a map \(J\to J'\) sends each
+coordinate \(X_i(a)\) to the coordinate of its image. This gives
+\(F_B(J)\to F_B(J')\). Applied to DG algebras, a functor may fail to preserve
+arbitrary quasi-isomorphisms.
+
+\head{A small warning from ordinary modules}
+Over \(R=k[x]\), the complex \(R\xrightarrow{x} R\) in degrees \(1,0\)
+maps by a quasi-isomorphism to \(k=R/(x)\). Tensor over \(R\) with \(k\).
+The complex becomes \(k\xrightarrow{0} k\), with \(H_1=k\). Tensoring the
+degree-zero target alone gives just \(k\), with \(H_1=0\).
+To see why, tensoring an \(R\)-module \(M\) with \(R/(x)\) gives the
+quotient \(M/xM\). The map sends \(m\otimes\bar f\) to the class of \(fm\),
+with inverse \(\bar m\mapsto m\otimes1\). Multiplication by \(x\) therefore
+becomes zero. The same construction applied to a free resolution retains
+a new degree-one class.
+
+\head{The rule for the algebra functors used here}
+Take a suitable free resolution \(P\qis J\) in the source category and form
+\[
+                    (\LL F)(J)\simeq F(P).
+\]
+The symbol \(\LL\) means \term{left derived}. We identify objects connected
+by chains of quasi-isomorphisms, hence the symbol \(\simeq\). In more advanced
+terminology this is an object of the homotopy category. The original and
+resolved objects may give different answers after applying \(F\).
+
+\begin{thm}[Resolution independence, used here]\label{thm:invariance}
+Over a field of characteristic zero, the semifree models used here are
+cofibrant. Each of \(F_B,G_V,\Us,\Um\) preserves quasi-isomorphisms between
+cofibrant inputs of its respective kind. Consequently the displayed rule gives
+an answer independent of the chosen cofibrant resolution up to equivalence.
+\end{thm}
+The technical word \term{cofibrant} guarantees a lifting property. Given two
+surjective semifree resolutions \(P\to J\) and \(P'\to J\), one can lift \(P\to J\)
+to a map \(P\to P'\) over \(J\). On homology it must be an isomorphism, since
+both maps to \(J\) are. Applying the theorem compares the two answers.
+The existence and preservation theorems are the main background results
+we use without proof.
+\trail{Sources}{[JQ, §§2--4, Proposition 6.1] and [BKR, §2].
+The assertion for \(\Um\) only requires invariance on cofibrant inputs.}
+
+% The three constructions.
+\topic{The three constructions}{I. Maps into a fixed Jordan algebra}{sec:fixed}
+For the definitions below, \(J\) is an ordinary Jordan algebra,
+\(B\) is a finite-dimensional Jordan algebra, and \(V\) is a finite-dimensional
+vector space. A resolution introduces positive degrees even for these ordinary
+inputs. The coordinate construction extends to DG inputs by declaring
+\[
+        |X_i(a)|=|a|,\qquad dX_i(a)=X_i(da).
+\]
+Use graded-commuting entries. Formula~\eqref{eq:coords} stays the same because
+the target basis is in degree zero. The signed product rule ensures that
+differentiating a defining relation gives a sum of defining relations.
+The same convention applies to matrix entries for \(G_V\).
+
+\begin{defn}[Fixed-target representation algebra]\label{def:one}
+Choose a semifree Jordan resolution \(P\qis J\). Define
+\begin{equation}\label{eq:one}
+             \boxed{\Dfix(J):=(\LL F_B)(J)\simeq F_B(P).}
+\end{equation}
+Its homology \(\HR^{\Jord}_i(J;B)=H_i(F_B(P))\) is called fixed-target
+representation homology.
+\end{defn}
+
+\head{How to calculate with this formula}
+Suppose the underlying graded Jordan algebra of \(P\) is \(\FJ(W)\). An image
+for each generator determines the entire map. Thus the underlying graded
+coordinate algebra is
+\[
+              F_B(P)^{\mathrm{gr}}\cong\Sym_{\mathrm{gr}}(W\otimes B\dual).
+\]
+Here \(B\dual=\Hom_k(B,k)\) extracts the coordinates in a basis.
+The graded symmetric algebra is polynomial on even letters and exterior on
+odd letters. Evaluate the differential of each generator in \(B\) using the
+universal coordinates. Its components are precisely the differentials of
+the coordinate letters. For instance, if \(dy=x^2\) then
+\[
+       dX_\ell(y)=\sum_{i,j} c_{ij}^{\ell}X_i(x)X_j(x).
+\]
+The same rule for \(G_V\) simply replaces a word in the differential
+by the corresponding product of matrices. A new generator of degree \(r\)
+adds independent coordinates of degree \(r\) in either construction.
+
+\begin{exam}
+If \(J\) is free on two ordinary letters, use \(P=J\) with zero differential.
+Their images in \(B\) are arbitrary. We get a polynomial ring in
+\(2\dim B\) variables, with \(H_i=0\) for \(i>0\). For
+\(B=M_2(k)^+\), this is the ring of polynomials in the eight entries of two
+arbitrary \(2\times2\) matrices.
+\end{exam}
+\trail{Terminology}{In these notes \(\DRep\) denotes the coordinate CDGA.
+Its derived spectrum is the corresponding geometric object. The notation
+\(\HR_i\) always means the homology in a single degree.}
+
+\more{Matrix targets give another formula for I}{sec:sp}
+Set \(B=\End(V)^+\). For a commutative algebra \(C\), the following three
+descriptions are equivalent.
+\begin{align*}
+ &\text{a homomorphism } J\to\End(V)^+\otimes C,\\
+ &\text{a linear assignment } a\mapsto T_a
+       \text{ with } 2T_{ab}=T_aT_b+T_bT_a,\\
+ &\text{a unital associative map } \Us(J)\to\End(V)\otimes C.
+\end{align*}
+The first equivalence expands the product. The second uses the defining
+relations of \(\Us\). This recovers \(F_{\End(V)^+}=G_V\circ\Us\) up to
+natural isomorphism. For homogeneous \(a,b\) the graded plus product is
+\[
+          a\circ b=\tfrac12\big(ab+(-1)^{|a||b|}ba\big).
+\]
+The sign from interchanging two entries of a graded-commutative coefficient
+algebra cancels the sign in this formula.
+
+\head{Which object gets resolved?}
+Let \(P\qis J\) be a Jordan resolution. We can calculate the fixed-target
+coordinates directly or pass through the special envelope.
+\[
+\begin{tikzcd}[column sep=3.5em,row sep=2em]
+ P \arrow[rr,"F_{\End(V)^+}"] \arrow[dr,"\Us"']
+       && F_{\End(V)^+}(P)\\
+ &\Us(P) \arrow[ur,"G_V"']&
+\end{tikzcd}
+\]
+The special envelope of a free graded Jordan algebra on \(W\) is the tensor
+algebra on \(W\). Indeed, both mapping problems amount to choosing a linear
+map \(W\to A\). If \(P\) is semifree, each differential still uses only
+earlier letters after taking the special envelope. Hence \(\Us(P)\) is
+already a suitable associative model. We obtain
+\begin{equation}\label{eq:matrix}
+ \boxed{\DRep^{\Jord}_{\End(V)^+}(J)
+       \simeq(\LL G_V)\big((\LL\Us)(J)\big).}
+\end{equation}
+
+\head{Why the inner derived symbol matters}
+There is a map \(\Us(P)\to\Us(J)\). We could replace the inner term in
+\eqref{eq:matrix} by \(\Us(J)\) if this map were known to be a
+quasi-isomorphism. The ordinary description of the maps out of \(\Us(J)\)
+alone gives no such guarantee.
+\key{Counting the definitions}{Formula~\eqref{eq:matrix} computes
+construction I for one particular family of targets. It uses the special
+envelope. Both constructions on the next page use the module envelope.}
+
+\topic{The three constructions}{II and III. Two ways to derive actions}{sec:mod}
+Both constructions start from the same classical question. Which operators
+make \(J\ltimes V\) a Jordan algebra? The answer is encoded in \(G_V(\Um(J))\).
+The choice is whether to resolve \(J\) before forming its module envelope.
+
+\begin{defn}[II. Jordan-derived module representations]\label{def:two}
+Take a semifree DG Jordan resolution \(P\qis J\). Put \(E=\Um(P)\),
+then take a semifree associative DG resolution \(R\qis E\). Define
+\begin{equation}\label{eq:two}
+         \boxed{\Dmod(J):=(\LL G_V)\big((\LL\Um)(J)\big)\simeq G_V(R).}
+\end{equation}
+Write \(\HR^{\mathrm{mod}}_i(J;V)=H_i(G_V(R))\).
+\end{defn}
+In \(E\), a letter \(\ell_a\) has degree \(|a|\) and \(d\ell_a=\ell_{da}\).
+The relations come from carrying out the split extension in graded vector
+spaces. The precise sign rule appears on page~\pageref{sec:signs}.
+A free Jordan algebra can already have relations among its action operators.
+For instance \([\ell_x,\ell_{x^2}]=0\). Hence freeness of \(P\) by itself
+does not justify treating \(E\) as a free associative resolution.
+
+\begin{defn}[III. Derived representations of the ordinary envelope]\label{def:three}
+Form \(A=\Um(J)\) directly. Choose a semifree associative resolution
+\(S\qis A\). For this comparison construction we use the shorthand
+\begin{equation}\label{eq:three}
+                  \boxed{\Dord(J):=(\LL G_V)(\Um(J))\simeq G_V(S).}
+\end{equation}
+\end{defn}
+This is the derived representation algebra of the associative algebra \(A\)
+in the sense of Berest, Khachatryan and Ramadoss (BKR). The superscript
+“ord” identifies which envelope is used. The outer functor is still derived.
+
+\head{The comparison}
+The map \(P\to J\) gives \(\Um(P)\to\Um(J)\). Applying \(\LL G_V\) yields
+\begin{equation}\label{eq:alpha}
+                  \alpha_{J,V}\colon\Dmod(J)\longrightarrow\Dord(J).
+\end{equation}
+If the envelope map is a quasi-isomorphism, then \(\alpha_{J,V}\) is an
+equivalence. For an ordinary free Jordan algebra one may take \(P=J\),
+so II and III agree. We will calculate an example in which they differ.
+
+\more{What survives in degree zero?}{sec:classical}
+In a nonnegative DG algebra \(K\), degree-zero elements are cycles. Any DG
+map from \(K\) into an ordinary algebra \(C\) sends positive degrees to zero.
+It must therefore kill \(dK_1\), and it factors uniquely through
+\(H_0(K)=K_0/dK_1\). Conversely a map from this quotient gives a DG map.
+
+Apply the observation twice to the fixed-target construction. Each row
+below describes the same set for every ordinary \(C\). The subscripts
+\(\cdga\) and \(\dgJ\) denote maps of commutative and Jordan DG algebras,
+respectively.
+\[
+\begin{aligned}
+ \Hom_{\Com}(H_0F_B(P),C)
+ &\cong \Hom_{\cdga}(F_B(P),C)\\
+ &\cong \Hom_{\dgJ}(P,B\otimes C)\\
+ &\cong \Hom_{\Jord}(J,B\otimes C)\\
+ &\cong \Hom_{\Com}(F_B(J),C).
+\end{aligned}
+\]
+Rings with naturally identical sets of maps to every \(C\) are isomorphic.
+Indeed, take \(C\) equal to each of the two rings and transport its identity
+map. Naturality under composition makes the resulting maps inverse.
+The same reasoning gives \(H_0G_V(R)\cong G_V(H_0R)\).
+
+\head{Why the envelope commutes with this truncation}
+All degree-zero operator words in \(\Um(P)\) use only \(P_0\).
+A degree-one word has exactly one degree-one letter \(\ell_z\). Its
+differential replaces that letter by \(\ell_{dz}\). The ideal of boundaries
+therefore imposes precisely \(\ell_{dP_1}=0\), so
+\(H_0\Um(P)\cong\Um(H_0P)=\Um(J)\).
+Combining the calculations gives
+\[
+ \begin{array}{rcl}
+ H_0\Dfix(J)&\cong& F_B(J),\\
+ H_0\Dmod(J)&\cong& G_V(\Um(J)),\\
+ H_0\Dord(J)&\cong& G_V(\Um(J)).
+ \end{array}
+\]
+Under these identifications \(H_0(\alpha_{J,V})\) is the identity.
+
+\key{Two different comparisons}{The half-action of page~\pageref{sec:half}
+gives \(\Um(J)\to\Us(J)\), \(\ell_a\mapsto\iota(a)/2\).
+Use this map at \(P\), then apply \(\LL G_V\) to obtain a map from II to I
+for matrix targets. The map from II to III keeps the module law fixed
+and changes when we take the envelope. Only the latter comparison always
+induces the identity on classical module coordinates.}
+
+\more{What does the derived algebra represent?}{sec:points}
+Equations \eqref{eq:f} and \eqref{eq:g} described solutions over a test
+ring \(C\). There is a useful way to read their derived analogues once we
+allow \(C\) to have a differential. The example in the next section uses
+only the explicit resolution formulas, so you can skip this page on a first
+pass.
+
+\head{A relation can hold up to a specified boundary}
+Consider a CDGA map \(k[x]\otimes\Lambda(y)\to C\) with \(dy=x^2\).
+Its data consist of elements \(a\in C_0,\ b\in C_1\) satisfying
+\[
+          x\mapsto a,\qquad y\mapsto b,\qquad da=0,\qquad db=a^2.
+\]
+In an ordinary ring \(b\) must be zero, so \(a^2=0\). In a DG algebra,
+\(a^2\) may be a nonzero boundary. The element \(b\) specifies how it is a
+boundary. For instance take \(C\) to be this same CDGA and use the identity
+map. Then \(b=y\) witnesses that \(x^2\) vanishes in homology.
+Additional resolving letters require these choices to satisfy further
+compatibilities.
+
+\head{The three mapping problems}
+Write \([X,Y]_{\mathcal C}\) for maps in the homotopy category of DG
+algebras of the indicated kind, where quasi-isomorphisms have been made
+invertible. Informally these are homotopy classes of maps taken after the
+necessary replacements. Put \(M_C=\End(V)\otimes C\).
+The derived versions of the two adjunctions give
+\[
+\begin{aligned}
+ [\Dfix(J),C]_{\cdga}
+      &\cong [J,B\otimes C]_{\dgJ},\\
+ [\Dmod(J),C]_{\cdga}
+      &\cong [(\LL\Um)(J),M_C]_{\mathsf{dgAss}},\\
+ [\Dord(J),C]_{\cdga}
+      &\cong [\Um(J),M_C]_{\mathsf{dgAss}} .
+\end{aligned}
+\]
+For II the source on the right can itself have higher homology. For III
+the source on the right is an ordinary associative algebra. Both are
+tested by derived maps. For II we model these by actual DG algebra maps
+\(R\to M_C\), using the associative resolution in Definition~\ref{def:two}.
+
+\key{What the brackets omit}{These sets describe connected components
+of derived mapping spaces. They give a useful interpretation of the
+formulas. The full mapping spaces retain higher homotopies as well.
+See [JQ, Theorems 3.3 and 6.3] and [BKR, Section 2].}
+
+% The square-zero line.
+\topic{The square-zero line}{One algebra, three answers}{sec:line}
+Take \(\Jzero=ke,\ e^2=0\) and \(V=k\). For I, use \(B=k\) with its
+ordinary multiplication. For brevity write \(\dfix,\dm,\doo\) for the three
+coordinate CDGAs in this example. Here is the calculation we will prove.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+ & Construction & \(H_0\) & \(H_1\)\\
+\midrule
+I   & Fixed target \(k\) & \(k[x]/(x^2)\) & \(0\)\\
+II  & Jordan-derived modules & \(k[t]/(t^3)\) & \(k\omega\)\\
+III & Ordinary envelope, then BKR & \(k[t]/(t^3)\) & \(0\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Here \(k\omega\) denotes a one-dimensional vector space and \(t\omega=0\).
+The \(H_0\) column follows from Sections~\ref{sec:env} and \ref{sec:classical}.
+For \(H_1\), let us do the two easier rows first.
+
+\head{I. Preserving the product}
+Start the Jordan resolution with \(P'=\FJ(x,y)\), where \(|x|=0,\ |y|=1\),
+\(dx=0,\ dy=x^2\). Send \(x\) to \(e\) and \(y\) to zero.
+The degree-zero quotient has only \(x\) left, with \(x^2=0\). Indeed,
+every longer parenthesized word in \(x\) contains a pair \(xx\). Thus
+\(H_0(P')=\Jzero\), and we can complete \(P'\) using letters of degree at
+least two. After taking \(k\)-coordinates, the initial CDGA is
+\[
+                 F_k(P')=k[x]\otimes\Lambda(y),\qquad dy=x^2 .
+\]
+Its degree-one differential is injective. Later letters of degree at least
+two cannot create degree-one cycles. Hence \(H_1(\dfix)=0\).
+
+\head{III. Resolving the ordinary envelope}
+We have \(\Um(\Jzero)=k[t]/(t^3)\). Begin its associative resolution with
+\(\Tu(t,h)\), \(|t|=0,\ |h|=1,\ dh=t^3\). Again the zeroth homology is correct
+and the target has no positive homology. Complete with letters of degree at
+least two. After scalar abelianization we start with
+\(k[t]\otimes\Lambda(h)\), \(dh=t^3\). The same injectivity argument proves
+\(H_1(\doo)=0\).
+
+In both computations every later letter introduces scalar coordinates of
+the same degree as the letter. Such coordinates can supply new boundaries
+in degree one, but the vector space of cycles there is already zero.
+
+\trail{Caution}{The two initial models suffice for \(H_1\). Neither argument
+discards the higher generators when computing \(H_2\). See page~\pageref{sec:h2}
+for a class that would be lost that way.}
+
+\more{II. Start with the Jordan resolution}{sec:weight}
+Give \(x\) weight one and \(y\) weight two. Add weights in a product.
+The weight counts the number of copies of \(x\) after formally replacing
+each \(y\) by \(x^2\). A differential lowers homological degree by one and
+preserves weight. Write \(E_{i,w}\) for degree \(i\), weight \(w\).
+
+\head{Why it is safe to calculate in weight three}
+In weights one, two and three the initial Jordan model \(P'\) has exactly
+the following nonzero pieces and maps, with \(x^3=x(x^2)\).
+\[
+\begin{array}{c|ccc}
+  \text{weight} & 1&2&3\\ \hline
+  \text{degree }1 & 0 & ky & k(xy)\\
+  d & & \downarrow\ \cong & \downarrow\ \cong\\
+  \text{degree }0 & kx & kx^2 & kx^3
+\end{array}
+\]
+There is no degree-two word of weight at most three. These pieces already
+have the homology of \(\Jzero\). We can choose homogeneous cycles at each
+later step and add letters only in weights at least four. No product of
+nonnegative weights can bring them back into the range shown.
+
+\head{The first operators in the derived envelope}
+Complete to \(P\qis\Jzero\) and put \(E=\Um(P)\). Name four operators
+\[
+ t=\ell_x,\qquad s=\ell_{x^2},\qquad v=\ell_y,\qquad r=\ell_{xy}.
+\]
+Their pairs (degree, weight) are \((0,1),(0,2),(1,2),(1,3)\).
+Crucially, the module laws allow \(s\) to differ from \(t^2\).
+Inserting \(a=b=x\) in \eqref{eq:m1} and \eqref{eq:m2} gives
+\[
+        ts=st,\qquad \ell_{x^3}=st+2st-2t^3=3ts-2t^3 .
+\]
+As \(d\ell_a=\ell_{da}\), we get \(dv=s,\ dr=3ts-2t^3\).
+Both defining operator identities involve three source inputs, counting
+repetitions. In weight three those inputs can only be \(x,x,x\). Thus the
+two relations just written are complete in this weight. In particular,
+\[
+ E_{0,3}=\spanof{t^3,ts},\qquad
+ E_{1,3}=\spanof{tv,vt,r},\qquad E_{2,3}=0.
+\]
+The braces list basis elements. In \(E\) the difference \(tv-vt\) is a
+nonzero cycle, since both terms differentiate to \(ts\).
+
+\more{Resolving a commutator before taking scalars}{sec:class}
+The relation \(ts=st\) in \(E\) is an actual relation among operators.
+To resolve it in associative algebras, introduce a new degree-one letter
+\(c\) of weight three. Form the free associative DG algebra
+\begin{equation}\label{eq:A}
+ A=\Tu(t,s,v,r,c),\qquad dv=s,\quad dr=3ts-2t^3,\quad dc=ts-st,
+\end{equation}
+with \(dt=ds=0\). Send \(c\) to zero in \(E\), the other letters to their
+namesakes. This is a chain map precisely because \(ts-st=0\) in \(E\).
+
+\head{Check the model before taking coordinates}
+In weight three, the differential in \(A\) has columns indexed by \(tv,vt,r,c\).
+In the ordered basis \(t^3,ts,st\) the matrix is
+\[
+ \begin{array}{c|rrrr}
+          &tv&vt&r&c\\ \hline
+ t^3 &0&0&-2&0\\
+ ts  &1&0&3&1\\
+ st  &0&1&0&-1
+ \end{array}
+ \qquad
+ \ker d=\spanof{c-tv+vt}.
+\]
+There is no degree-two word in this weight. The matrix has rank three,
+and the displayed cycle maps to \(-tv+vt\), a generator of \(H_1(E)_3\).
+In lower weights the map is already an isomorphism of complexes. Thus
+\(A\to E\) can be completed without any new letters of weight at most three.
+This uses the degree-by-degree construction on page~\pageref{sec:resolve},
+choosing bases separately in each weight.
+
+\head{Now pass to scalar coordinates}
+In \(G_k(A)\), the products \(ts,st\) coincide and so do \(tv,vt\). In the
+bases \(tv,r,c\) and \(t^3,ts\) the differential becomes
+\[
+ \begin{array}{c|rrr}
+      &tv&r&c\\ \hline
+ t^3 &0&-2&0\\
+ ts  &1&3&0
+ \end{array}
+ \qquad
+ \ker d=kc .
+\]
+There is still no boundary into degree one in this weight. Accordingly,
+\(\omega=[c]\ne0\) in \(H_1(\dm)_3\). The comparison with III already fails.
+
+\key{Where the class came from}{The letter \(c\) was needed to resolve an
+associative relation. That relation vanishes automatically in scalar
+coordinates, so its resolving letter becomes a cycle. The weight check proves
+it survives. Section~\ref{sec:all} proves that it spans the entire \(H_1\).}
+
+\topic{Quillen homology}{What a zero-product target detects}{sec:quillen}
+The scalar target \(k\) used in Section~\ref{sec:line} has \(1\cdot1=1\).
+One can also put the zero product on the same vector space. Write \(Z(W)\)
+for a finite-dimensional vector space \(W\) with \(uv=0\) for all \(u,v\).
+Changing the target this way gives a particular instance of I.
+
+\head{First take ordinary maps}
+Every product must map to zero, so a homomorphism \(J\to Z(W)\)
+is precisely a linear map \(J\to W\) killing the subspace
+\(J^2=\operatorname{span}_k\{ab:a,b\in J\}\). Such maps factor uniquely
+through
+\[
+                  Q(J)=J/J^2 .
+\]
+The quotient is called the space of \term{indecomposables}. For example, in
+the nonunital polynomial algebra \(xk[x]\), every \(x^j\) with \(j\ge2\)
+is a product. Only the class of \(x\) remains in \(Q\).
+
+\head{Then resolve the source}
+For \(P\qis J\), the differential preserves \(P^2\) by the product rule.
+Under the derived-indecomposables convention, the Jordan Quillen homology
+of \(J\) is \(H_i^{Q,\Jord}(J)=H_i(Q(P))\). In particular
+\(H_0^{Q,\Jord}(J)=J/J^2\). All structure constants of \(Z(W)\) vanish,
+so \eqref{eq:coords} just says \(X_\ell(ab)=0\). Hence
+\[
+ \DRep^{\Jord}_{Z(W)}(J)\simeq
+      \Sym_{\mathrm{gr}}\!\big(W\dual\otimes Q(P)\big).
+\]
+The differential is induced by the one on \(Q(P)\). Taking homology gives
+\begin{equation}\label{eq:q}
+ \HR_*^{\Jord}(J;Z(W))\cong
+ \Sym_{\mathrm{gr}}\!\big(W\dual\otimes H_*^{Q,\Jord}(J)\big).
+\end{equation}
+For the last step, tensor powers over a field commute with homology by
+the Künneth formula. One way to see this is to split each complex into
+representatives of its homology and pairs \(u\mapsto du\) on which the map
+is an isomorphism. A tensor product containing such a pair is contractible
+and contributes no homology. In characteristic zero, averaging over permutations
+with the graded signs projects a tensor power onto its symmetric part.
+This projection commutes with the differential, proving the formula in each
+symmetric degree.
+
+\key{Try the two scalar targets}{With source \(\Jzero\), a map to \(Z(k)\)
+can send \(e\) to any element. Its coordinate ring is \(k[x]\). A map to
+ordinary \(k\) has coordinate ring \(k[x]/(x^2)\). The zero product on the
+target is the essential hypothesis in \eqref{eq:q}.}
+
+% Optional proofs.
+\appendix
+\topic{Further proofs}{Computing all of first homology}{sec:all}
+The weight-three calculation proves that II and III differ. To prove
+\(H_1(\dm)=k\omega\) we must exclude classes at every other weight.
+We will show that the model \(A\) of \eqref{eq:A} already has enough
+degree-one letters. We then exhibit one degree-two letter that makes
+\(t\omega=0\). This appendix can be skipped on a first reading.
+
+\head{The graded Jordan identities}\label{sec:signs}
+In a DG Jordan algebra \(ab=(-1)^{|a||b|}ba\) and the differential obeys
+\eqref{eq:leibniz}. For the product law, polarize the Jordan identity by
+replacing the repeated variable by a sum of three variables. Taking the
+part linear in each of \(a,b,d\), keeping \(c\) in the other slot, and
+dividing by two gives
+\[
+ ((ab)c)d+((ad)c)b+((bd)c)a
+             =(ab)(cd)+(ad)(bc)+(bd)(ac).
+\]
+This is the ordinary formula. In the graded formula each term picks up
+the sign of the rearrangement of its inputs from \(a,b,c,d\), counting
+a minus sign for each interchange of two odd inputs.
+For example the order \(a,d,c,b\) gives the sign
+\((-1)^{|d|(|b|+|c|)+|b||c|}\).
+The fully polarized rule avoids substituting odd variables into a formula
+derived by identifying several inputs.
+
+For modules use the split product on homogeneous pairs of degrees \(i,j\),
+\[
+ (a,u)(b,v)=(ab,\ \ell_a v+(-1)^{ij}\ell_b u).
+\]
+Expand the polarized identity with a single vector input. It suffices here
+to record the result when at most one of the three algebra inputs is odd.
+Taking the vector input to be a formal degree-zero symbol, we obtain
+\begin{align}
+ [\ell_a,\ell_{bc}]+[\ell_b,\ell_{ac}]+[\ell_c,\ell_{ab}]&=0,\label{eq:pol1}\\
+ \ell_{(ab)c}
+ &=\ell_{ab}\ell_c+\ell_{bc}\ell_a+\ell_{ac}\ell_b\notag\\
+ &\quad-\ell_b\ell_c\ell_a-\ell_a\ell_c\ell_b.\label{eq:pol2}
+\end{align}
+One can check the second formula by replacing \(a\) in \eqref{eq:m2} by
+\(a+b\), renaming the other input \(c\), and keeping the cross terms after
+division by two. The ordering in the last two words matters.
+
+\trail{Scope}{The next two pages use only formulas with at most one odd
+algebra input. For arbitrary graded inputs the full signed relations are in
+[JQ, Theorem A.2].}
+
+\more{Why one generator gives two action operators}{sec:powers}
+Let \(F=\FJ(kx)\) for a degree-zero letter \(x\). We need the facts
+\[
+        F=xk[x],\qquad \Um(F)=k[t,s],\quad t=\ell_x,\quad s=\ell_{x^2}.
+\]
+The right side is a polynomial ring on two independent letters.
+In particular the second action operator cannot be replaced by \(t^2\).
+
+\head{Powers in a Jordan algebra}
+For \(a\) in an ordinary Jordan algebra put \(p=L_a,\ q=L_{a^2}\), using
+the regular action \(L_b(u)=bu\). Define \(a_n=p^{n-1}a\) for \(n\ge1\).
+The Jordan identity gives \(pq=qp\), so \(qa_n=p^{n-1}qa=a_{n+2}\).
+Apply \eqref{eq:m2} to \(a,b=a_n\) in the regular action. This gives
+\[
+ L_{a_{n+2}}=qL_{a_n}+2L_{a_{n+1}}p-2pL_{a_n}p.
+\]
+Inductively \(L_{a_n}=R_n(p,q)\) for the polynomials
+\[
+ R_1=p,\qquad R_2=q,\qquad
+ R_{n+2}=2pR_{n+1}+(q-2p^2)R_n.
+\]
+Substitution gives \(R_n(z,z^2)=z^n\) by induction. On the span of
+the \(a_m\), the operator \(q\) equals \(p^2\). Thus \(a_na_m=a_{n+m}\).
+Every word in \(x\) therefore reduces to a power. These powers are independent
+in the free algebra because their images in \(xk[x]\) are independent.
+
+\head{The same recurrence on an arbitrary module}
+Apply \eqref{eq:m1} and \eqref{eq:m2} to the operators on an arbitrary
+\(F\)-module. We obtain \([t,s]=0\) and \(\ell_{x^n}=R_n(t,s)\).
+Thus \(k[t,s]\to\Um(F)\) is onto. To check injectivity let left and
+right multiplication by \(x\) on the vector space \(k[u,v]\) be multiplication
+by \(u\) and \(v\), respectively. They commute, giving an associative
+bimodule. Symmetrizing its associative square-zero extension makes
+\(\ell_{x^n}\) act by multiplication by \((u^n+v^n)/2\).
+
+In detail, the associative product on the extension is
+\[
+ (f,m)(g,n)=(fg,\ f(u)n+m\,g(v)).
+\]
+Averaging the two orders of multiplication gives the claimed action.
+Hence \(t,s\) act by \((u+v)/2,(u^2+v^2)/2\).
+These generate \(k[u+v,uv]\) since \(uv=2t^2-s\) under this substitution.
+The elementary symmetric polynomials \(u+v,uv\) are algebraically independent
+(their monomials have distinct leading terms in lexicographic order).
+The substitution is injective, as required.
+
+\more{Why the five-letter model suffices in degree one}{sec:lift}
+Return to \(P\qis\Jzero\), \(E=\Um(P)\), and the map \(A\to E\) from
+page~\pageref{sec:class}. We can take all Jordan generators after \(x,y\)
+in degrees at least two. By the previous page, \(E_0=k[t,s]\). Also
+\[
+ H_0(A)=\Tu(t,s)/\langle s,\ 3ts-2t^3,\ ts-st\rangle
+          \cong k[t]/(t^3)\cong H_0(E).
+\]
+We must show that the map on \(H_1\) is onto, in every weight.
+
+\head{Step 1. Lift every degree-one word}
+Forget the differential in \(P\) and quotient out degrees at least two.
+This gives \(P_0\ltimes P_1\), so \(P_1\) is a module over \(P_0\).
+Put \(p(u)=xu,\ q(u)=x^2u\). Every degree-one word has one
+\(y\). Follow its parentheses from \(y\) outwards. Each multiplication is
+by a power of \(x\), which acts through a polynomial in the commuting
+operators \(p,q\). Thus these words are spanned by \(p^i q^j y\).
+
+For a degree-one element \(u\), use \eqref{eq:pol2} with
+\((a,b,c)=(x,x,u)\) and \((x,u,x)\), respectively. The resulting identities are
+\begin{align*}
+ \ell_{qu}&=s\ell_u+2\ell_{pu}t-2t\ell_u t,\\
+ \ell_{p^2u}&=2\ell_{pu}t+s\ell_u-\ell_u t^2-t^2\ell_u.
+\end{align*}
+In the first equality one \(q\) is replaced by at most one \(p\). In the
+second, two \(p\)'s are replaced by at most one. Induct on \(i+2j\).
+Starting with \(\ell_y=v,\ \ell_{py}=r\), we express every
+\(\ell_{p^iq^jy}\) as a sum of words with \(v\) or \(r\) between words in
+\(t,s\). A degree-one word in \(E\) contains exactly one degree-one letter.
+Hence \(A_1\to E_1\) is surjective.
+
+\head{Step 2. Correct a lift to get a cycle}
+Lift a cycle of \(E_1\) to \(z\in A_1\). Then \(dz\) maps to zero in
+\(E_0=k[t,s]\). The kernel of \(\Tu(t,s)\to k[t,s]\) is generated by \(ts-st\).
+Write \(dz=\sum_i f_i(ts-st)g_i\) for words with scalar coefficients.
+The corrected lift
+\[
+                   z-\sum_i f_i c g_i
+\]
+is closed, since \(dc=ts-st\), and has the same image because \(c\mapsto0\).
+This proves surjectivity on \(H_1\). We may now complete \(A\to E\)
+using only degrees at least two and weights at least four.
+
+\more{The last boundary and the full answer}{sec:upper}
+Take scalar coordinates in \eqref{eq:A} and set \(\eta=r-3tv\). We get
+\[
+ G_k(A)=k[t,s]\otimes\Lambda(v,\eta,c),\qquad
+ dv=s,\quad d\eta=-2t^3,\quad dc=0.
+\]
+The factor \(k[s]\otimes\Lambda(v)\) has only \(H_0=k\), by the
+one-equation calculation on page~\pageref{sec:dg}. It may therefore be
+removed when computing homology over a field. In the remaining algebra
+a degree-one element \(f(t)\eta+g(t)c\) is closed precisely when \(f=0\).
+Since \(d(\eta c)=-2t^3c\),
+\begin{equation}\label{eq:bound}
+                 H_1(G_k(A))=(k[t]/(t^3))\cdot[c].
+\end{equation}
+Here \([c]\) is a module generator. So far the three possible vector-space
+generators are \([c],t[c],t^2[c]\). Later degree-two generators may impose
+additional boundaries. No later generator can introduce a new degree-one word.
+
+\head{One boundary eliminates two candidates}
+In \(E\), substitute \(y,x,x\) into \eqref{eq:pol1}. This gives
+\([v,s]+2[t,r]=0\). Lift the expression to the free algebra \(A\).
+The differential of \([v,s]\) is zero, whereas
+\[
+  d(2[t,r])=2[t,3ts-2t^3]=6t(ts-st).
+\]
+Since \(d(tc)=t(ts-st)\), the expression
+\([v,s]+2[t,r]-6tc\) is a cycle mapping to zero in \(E\). We may adjoin
+a degree-two, weight-four letter \(b\), map it to zero, and set
+\[
+                   db=[v,s]+2[t,r]-6tc .
+\]
+Every class killed by this attachment maps to zero in \(H_1(E)\), so the
+completion argument still applies. In scalar coordinates both commutators vanish
+and \(db=-6tc\). Hence \(t[c]=0\), and also \(t^2[c]=0\).
+
+\key{Conclusion}{The class \([c]\) survives by the weight-three calculation
+on page~\pageref{sec:class}. Equation~\eqref{eq:bound} and the boundary above
+exclude every other class. Thus \(H_1(\dm)=k\omega\), \(\omega=[c]\),
+\(t\omega=0\), while \(H_1(\doo)=0\). This proves the full table on
+page~\pageref{sec:line}.}
+
+\trail{Reading the comparison}{The map \(\alpha_{\Jzero,k}\) is the identity on
+\(k[t]/(t^3)\) in degree zero and sends \(\omega\) to zero in degree one.
+It cannot be an equivalence.}
+
+\topic{Further proofs}{A class hidden in the fixed-target case}{sec:h2}
+The fixed-target calculation gave \(H_1(\dfix)=0\). Is the simpler CDGA
+\(k[x]\otimes\Lambda(y)\), \(dy=x^2\), enough for every degree?
+We can disprove this by computing just weight four.
+
+\head{A cycle created by different parentheses}
+In the initial Jordan model \(\FJ(x,y)\), there are exactly two independent
+words of degree one and weight four,
+\[
+                    (x^2)y,\qquad x(xy).
+\]
+They are independent because they use three inputs and the first Jordan
+relation beyond graded commutativity has four inputs. In degree zero,
+\(d((x^2)y)=x^2x^2\) and \(d(x(xy))=x(x(x^2))\). These are equal by the
+Jordan identity with both inputs \(x\), and are nonzero by evaluation in
+\(xk[x]\). Hence the kernel is spanned by
+\[
+                       u=(x^2)y-x(xy).
+\]
+The only possible degree-two word of weight four is \(y^2=0\) by graded
+commutativity. Thus \(u\) is a nonzero homology class at this stage.
+
+\head{A new letter changes its role after taking coordinates}
+Add a degree-two generator \(z\) of weight four with \(dz=u\). This kills
+the class of \(u\). In this weight \(kz\) is now the entire degree-two space,
+and \(dz\ne0\). All higher degrees in weight four are zero. Together with
+the lower weights on page~\pageref{sec:weight}, this proves that the remaining
+resolution can be chosen in weights strictly greater than four.
+
+Now take scalar coordinates. Both parenthesizations have the same image in
+a commutative associative algebra, so
+\[
+                d z=x^2 y-x(xy)=0 \quad\text{in }F_k(P).
+\]
+No degree-three element has weight four, so \(z\) cannot be a boundary in
+this weight. We have proved
+\[
+                    H_2(\dfix)_4=k\cdot[z]\ne0.
+\]
+We have computed a single weight. A further calculation in [JQ, Theorem 7.3]
+gives the stronger result \(H_2(\dfix)=k\cdot[z]\) in all weights, with
+\(x[z]=0\).
+\trail{Moral}{A single equation can compute the classical coordinate ring
+perfectly and still miss a higher class. Here the missing information is the
+difference between two ways to parenthesize a product.}
+
+% Exercises and detailed solutions.
+\topic{Practice}{Eight exercises}{sec:ex}
+Problems 1--4 use only the classical material. Problems 5--8 use homology.
+Worked solutions start on the next page.
+\renewcommand{\thedefn}{\arabic{defn}}
+\head{Classical representations}
+
+\begin{exer}[The smallest possible size]\label{ex:size}
+Suppose \(T^3=0\) but \(T^2\ne0\). Choose \(v\) with \(T^2v\ne0\). Prove
+that \(v,Tv,T^2v\) are independent. What does this say about the two
+matrix tests on \(k^2\) for \(\Jzero\)?
+\end{exer}
+\begin{exer}[An idempotent]\label{ex:idem}
+Take \(J=ke\) with \(e^2=e\), still without requiring a unit-preserving
+map or action. Find every scalar special representation and every scalar
+module action. Which module actions are half-actions? What changes if
+the unit must be sent to the identity operator in each problem?
+\end{exer}
+\begin{exer}[A second coordinate ring]\label{ex:two}
+Take the commutative associative algebra with basis \(a,b\) and
+\(a^2=b,\ ab=b^2=0\). Compute \(F_k(J)\) by writing the images as \(u,v\).
+Then compute \(F_{Z(k)}(J)\). Explain the difference.
+\end{exer}
+\begin{exer}[Direction of the arrow]\label{ex:arrow}
+For \(\Jzero\), determine the map \(k[t]/(t^3)\to k[x]/(x^2)\)
+induced by the half-action. Compute its kernel and explain why the arrow
+on solutions runs in the opposite direction.
+\end{exer}
+\head{Resolutions and homology}
+\begin{exer}[An actual boundary]\label{ex:bound}
+Let \(D=k[t]\otimes\Lambda(\eta,c)\), \(d\eta=-2t^3,\ dc=0\),
+with \(\eta,c\) of degree one. Compute \(d(\eta c)\), then find a basis of
+\(H_1(D)\). How does the answer change after adding \(b\) of degree two
+with \(db=-6tc\)?
+\end{exer}
+\begin{exer}[The matrix check]\label{ex:kernel}
+Recompute the two kernels on page~\pageref{sec:class} by solving linear
+equations. Find the image of the first kernel generator under scalar
+abelianization. Why does a kernel alone fail to determine homology in general?
+\end{exer}
+\begin{exer}[A free source]\label{ex:free}
+For \(J=\FJ(kx)\) and \(V=k\), find \(H_0\) for all three constructions
+with matrix target in I. Which constructions agree in every degree?
+\end{exer}
+\begin{exer}[A change of target]\label{ex:zero}
+Compute \(H_1^{Q,\Jord}(\Jzero)\) in weight two. Find a representative for
+the corresponding class of \(H_1\DRep^{\Jord}_{Z(k)}(\Jzero)\).
+What happens to that representative for the ordinary target \(k\)?
+\end{exer}
+
+\more{Solutions to the classical problems}{sec:answers1}
+\head{1. The shortest possible chain}
+Assume \(\alpha v+\beta Tv+\gamma T^2v=0\). Apply \(T^2\) to obtain
+\(\alpha T^2v=0\), hence \(\alpha=0\). Applying \(T\) to the remaining relation
+gives \(\beta=0\), and then \(\gamma=0\). Thus \(\dim V\ge3\).
+On \(k^2\), \(T^3=0\) implies \(T^2=0\), so the two tests give the same
+field-valued solutions for \(\Jzero\). They still give different equations.
+For example \(T=\eps I_2\) over \(k[\eps]/(\eps^3)\) passes only the cube test.
+
+\head{2. Three allowed eigenvalues}
+A scalar homomorphism satisfies \(x^2=x\), so \(x=0,1\). For an action,
+the commutator condition is automatic. Setting \(a=b=e\) in \eqref{eq:m2}
+gives
+\[
+                t-3t^2+2t^3=t(1-t)(1-2t)=0 .
+\]
+The module values are \(0,1/2,1\). Halving the two homomorphisms gives
+\(0,1/2\). Requiring the unit \(e\) to act as \(1\) leaves only \(1\) in
+each problem. In particular the half-action attached to a unital
+homomorphism does not satisfy that extra unital module requirement.
+
+\head{3. Eliminating a variable}
+For the ordinary scalar target, the equations on the three products give
+\[
+ F_k(J)=k[u,v]/(v-u^2,uv,v^2)\cong k[u]/(u^3).
+\]
+Substitute \(v=u^2\). The last two relations become \(u^3=0,\ u^4=0\),
+of which the second follows from the first. For \(Z(k)\), every product
+of images is zero. The sole constraint is \(v=0\), so the coordinate
+ring is \(k[u]\). Equivalently \(J^2=kb\), leaving one free coordinate on
+\(Q(J)\).
+
+\head{4. Pulling back coordinate functions}
+An image \(x\) of \(e\) in the special problem produces the action \(t=x/2\).
+Thus the ring map sends \(t\mapsto x/2\). It is onto, and
+\(a+bt+ct^2\mapsto a+bx/2\) shows its kernel is \((t^2)\).
+A solution over \(C\) is a map \(k[x]/(x^2)\to C\). Precomposing with the
+ring map gives \(k[t]/(t^3)\to C\), precisely the induced module solution.
+
+\more{Solutions to the homological problems}{sec:answers2}
+\head{5. One boundary and its multiples}
+The signed product rule gives \(d(\eta c)=(d\eta)c-\eta\,dc=-2t^3c\).
+A general degree-one cycle is \(g(t)c\), because
+\(d(f(t)\eta+g(t)c)=-2t^3 f(t)\) and \(k[t]\) has no zero divisors.
+The original boundaries are precisely \(k[t]t^3c\). Representatives for
+a basis are \(c,tc,t^2c\). After adjoining \(b\), the degree-two terms are
+\(f(t)\eta c+g(t)b\). The boundaries now form \(k[t]tc\), leaving just
+\([c]\) as a basis of \(H_1\).
+
+\head{6. Solving the two systems}
+Write a vector of the first matrix as \((a,b,d,f)\) in the order
+\(tv,vt,r,c\). Its equations are
+\[
+                  -2d=0,\qquad a+3d+f=0,\qquad b-f=0 .
+\]
+Hence \((a,b,d,f)=f(-1,1,0,1)\). Under scalar abelianization the cycle
+\(-tv+vt+c\) maps to \(c\). In the second matrix the equations
+\(-2d=0,\ a+3d=0\) force the coefficients of \(r,tv\) to vanish, leaving
+\(c\) free. In either case the degree-two space in this weight is zero.
+If it were nonzero, we would also have to quotient by its differential image.
+
+\head{7. One free image versus two free operators}
+Construction I has a single unconstrained image of \(x\), so \(H_0=k[u]\)
+and all higher groups vanish. Page~\pageref{sec:powers} gives the module
+envelope \(k[t,s]\). Its scalar abelianization is itself. Thus both II and
+III have \(H_0=k[t,s]\). The Jordan input is free, so \(P=J\) works and
+II and III agree in every degree. This reasoning alone gives no vanishing
+theorem for their positive homology.
+
+\head{8. The differential sees the product}
+Through weight two we have \(x,y\) with \(dy=x^2\). Passing to \(Q(P)\)
+kills \(x^2\), leaving \(y\) closed. There is no degree-two letter or word
+of weight two. Hence \(H_1^{Q,\Jord}(\Jzero)_2=k\cdot[y]\).
+The coordinate of \(y\) gives the class for \(Z(k)\) as well. For the
+ordinary target \(k\), its differential is the nonzero polynomial \(x^2\).
+It is no longer a cycle.
+
+\topic{Reference}{Formula index and further reading}{sec:ref}
+Choose a semifree Jordan resolution \(P\qis J\) and semifree associative
+resolutions \(R\qis\Um(P)\) and \(S\qis\Um(J)\).
+\par\smallskip
+{\renewcommand{\arraystretch}{1.44}
+\begin{tabularx}{\linewidth}{@{}lXlr@{}}
+\toprule
+ & \textbf{Question} & \textbf{Model} & \textbf{Page}\\
+\midrule
+I & Maps to a fixed Jordan target \(B\) & \(F_B(P)\) & \pageref{sec:fixed}\\
+I & Same question with \(B=\End(V)^+\) & \(G_V(\Us(P))\) & \pageref{sec:sp}\\
+II & Actions with the Jordan source resolved & \(G_V(R)\) & \pageref{def:two}\\
+III & Representations of the ordinary module envelope & \(G_V(S)\) & \pageref{def:three}\\
+\bottomrule
+\end{tabularx}}
+
+\head{Two arrows out of construction II}
+\[
+\begin{tikzcd}[column sep=1.8em,row sep=2.0em]
+ & (\LL G_V)(\LL\Um(J))
+     \arrow[dl,"\ell_a\mapsto\iota(a)/2"']
+     \arrow[dr,"P\to J"] &\\
+ (\LL G_V)(\LL\Us(J)) && (\LL G_V)(\Um(J))
+\end{tikzcd}
+\]
+The left arrow compares two classical representation laws. The right arrow
+compares two ways of deriving the module problem. With \(J=\Jzero\), \(V=k\),
+the left arrow on \(H_0\) sends \(t\mapsto x/2\). The right arrow is an
+isomorphism on \(H_0\) and kills \(\omega\) on \(H_1\).
+
+\head{Sources and reading order}
+{\small
+\term{[JQ]}\enspace\emph{Jordan Quillen Homology and Derived Representations:
+Envelopes, TAG--CE Comparisons, and Obstructions}. Manuscript dated
+9 December 2026. The conventions and calculations in these notes follow this text.
+
+\begin{itemize}[leftmargin=1.35em]
+\item Sections 3--5 give the classical problems and the matrix comparison.
+Definition 6.2 and Section 6.1 distinguish II from III.
+\item Theorems 7.3 and 7.4 and Corollary 7.6 give the square-zero calculations.
+Appendix B justifies completion in a prescribed range of degrees and weights.
+\item Theorem 11.2 treats the zero-product target.
+Proposition 15.1 constructs the derived half-action map.
+\end{itemize}
+\term{[BKR]}\enspace Y. Berest, G. Khachatryan and A. Ramadoss,
+\emph{Derived representation schemes and cyclic homology},
+Advances in Mathematics \textbf{245} (2013), 625--689.
+See Section 2 for the associative representation functor.
+\href{https://doi.org/10.1016/j.aim.2013.06.020}{DOI 10.1016/j.aim.2013.06.020}
+\enspace\textperiodcentered\enspace \href{https://arxiv.org/abs/1112.1449}{arXiv:1112.1449}.\par}
+
+\end{document}

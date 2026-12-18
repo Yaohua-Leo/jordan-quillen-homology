@@ -1,0 +1,12 @@
+(6, 6, 1) 5 width 2732
+Rows and nonzeros (13816, 2732) 4007341 time 2.0
+(6, 6, 1) 5 rank 2732 remaining upper 0 time 2.6
+(5, 4, 4) 5 width 4157
+Rows and nonzeros (19124, 4157) 9338620 time 2.3
+(5, 4, 4) 5 rank 4157 remaining upper 0 time 4.3
+(6, 5, 1, 1) 5 width 9101
+Rows and nonzeros (44365, 9101) 48981705 time 8.9
+(6, 5, 1, 1) 5 rank 9101 remaining upper 0 time 23.6
+(6, 4, 3) 5 width 11055
+Rows and nonzeros (53020, 11055) 74665411 time 13.7
+(6, 4, 3) 5 rank 11055 remaining upper 0 time 36.5

@@ -1,0 +1,89 @@
+Jordan derived traces. Exact verification with Python 3.14.3
+
+[verify_traces.py]
+Second trace-relation projection ranks for lengths 3 through 12 verified.
+Rooted trees and special expansion through five letters: [(1, 1), (1, 1), (3, 3), (15, 11), (105, 55)]
+Quartic and quintic ranks 4, 40, 50. All ten quintic identities hold.
+Five-letter rooted ranks (40, 85, 85, 95) and pairing ranks (15, 19)
+Five-letter cyclic homology 16, transgression 10, detected image 6.
+Five-letter scalar projection ranks: (10, 10, 9)
+Matching boundaries in homological degrees 1 and 2 through weight 9 verified.
+Principal relations: 28 ranks and dimensions verified.
+Six-vertex isomorphism classes: 156 kernel histogram: [(0, 111), (1, 33), (2, 10), (3, 1), (4, 1)]
+PASS
+
+[albert_point.py]
+Invariant form and 98658 polarized operator columns verified over Z.
+X*Y + Z^2 = 0, g = -8i u9 - 8 u10, pairings -16 and -32i.
+13-dimensional subalgebra closed and restricted derivative onto.
+Six-term functional kills every ideal column and takes value -8.
+Eighteen-term functional kills both product ideals and gives 7/2 + 1/2 = 4.
+Associative ideal identity, three cyclic expansions and both signs verified.
+PASS
+
+[matrix_sizes.py]
+checked 25 graphs
+checked 50 graphs
+checked 75 graphs
+checked 100 graphs
+checked 125 graphs
+checked 150 graphs
+Size-three ranks agree with all 156 stable images.
+Size-two deficits: [(0, 59), (1, 16), (2, 14), (3, 8), (4, 9), (5, 7), (6, 6), (7, 4), (8, 8), (9, 4), (10, 6), (11, 3), (12, 6), (13, 4), (15, 2)]
+PASS
+
+[albert_graphs.py]
+F4 tensor decompositions and invariant dimensions through degree six verified.
+The 76 trace products span a 61-dimensional space in each slot.
+verified 25 graphs
+verified 50 graphs
+verified 75 graphs
+verified 100 graphs
+verified 125 graphs
+verified 150 graphs
+All 156 weight-six pairing spaces detected. PASS
+
+[seven_letters.py]
+Missing spaces in lengths 5 and 6, rooted then cyclic: (5, 30, 1, 5)
+Rooted differential and stacked map, cyclic differential and stacked map: (114, 114, 25, 26)
+The explicit lift has 80 nonzero bracelet coordinates after unnormalized expansion.
+PASS
+
+[classify_seven.py]
+Lower certificate: 13230 zero tests; value on twice the cycle: -21
+Eight isomorphism types in the indicated interval.
+3+4 (14, 13, 70, 71, 0)
+one_twice (34, 33, 194, 195, 0)
+incident (34, 33, 183, 184, 0)
+disjoint (34, 33, 181, 182, 0)
+forbid_03 (30, 28, 137, 139, 0)
+forbid_12 (30, 29, 154, 155, 0)
+forbid_16_26 (36, 33, 167, 170, 0)
+forbid_16_01 (35, 33, 181, 183, 0)
+forbid_01_02 (34, 33, 181, 182, 0)
+inside_ (26, 25, 114, 114, 1)
+inside_01 (30, 29, 148, 148, 1)
+inside_26 (31, 29, 141, 142, 1)
+inside_35 (30, 29, 148, 148, 1)
+inside_46 (31, 29, 141, 142, 1)
+inside_01_26 (36, 33, 173, 175, 1)
+inside_01_35 (35, 33, 181, 182, 1)
+inside_01_46 (36, 33, 176, 178, 1)
+inside_26_35 (36, 33, 176, 178, 1)
+inside_26_46 (36, 33, 176, 178, 1)
+inside_35_46 (36, 33, 173, 175, 1)
+inside_01_26_35 (42, 37, 207, 211, 1)
+inside_01_26_46 (42, 37, 207, 211, 1)
+inside_01_35_46 (42, 37, 207, 211, 1)
+inside_26_35_46 (42, 37, 207, 211, 1)
+inside_01_26_35_46 (49, 41, 238, 245, 1)
+One-edge specialization ranks: (207, 207)
+PASS
+
+[albert_boundary.py]
+Koszul columns and augmentation: 173 174
+All boundary columns and augmentation: 177 177
+All 542 rows of the integer boundary certificate agree.
+PASS
+
+All seven checks passed.

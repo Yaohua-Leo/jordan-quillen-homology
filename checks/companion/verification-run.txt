@@ -1,0 +1,308 @@
+Rank arithmetic, rooting and predicted characters agree for all 496 flag blocks.
+This step reads saved ranks. It does not eliminate any large matrix.
+
+>>> python linear_letter.py
+Rows of (1-w-w^2) C0 + C2 on the 7 by 7 rectangle:
+1 0 0 1 1 1 2
+0 0 1 2 3 5 8
+0 1 3 6 12 21 37
+1 2 6 15 32 64 123
+1 3 12 32 80 174 362
+1 5 21 64 174 419 937
+2 8 37 123 362 937 2257
+At (6,6): C0, C2, R*H: 29941 14446 29942
+C0 coefficients
+1 1 2 3 5 7 11
+1 3 7 14 26 45 75
+2 7 21 48 103 198 366
+3 14 48 130 310 669 1349
+5 26 103 310 823 1941 4255
+7 45 198 669 1941 4999 11811
+11 75 366 1349 4255 11811 29941
+Actual vs predicted with one linear letter through total degree 13: [((6, 6, 1), 6016, 6015)]
+Difference in [6,6,1] multiplicities: 651 650
+Residual product formula at (6,6,1):
+(6, 6, 1) 6016 6015
+(7, 5, 1) 5148 5148
+(7, 6, 0) 868 868
+(8, 5, 0) 651 651
+PASS linear_letter.py 0.2s
+
+>>> python characters.py
+Full flags: [7007, 9009]
+Rooted: [1287, 5720, 6435, 2574]
+Rank 2 [0, 0, 0, 0]
+Rank 3 [21, 0, 15, 3]
+Rank 4 [504, 280, 540, 120]
+(2,) [(6, 5, 1), (6, 4, 2), (6, 4, 1, 1), (5, 4, 3), (4, 4, 4)] 9482
+(1, 1) [(6, 6), (6, 5, 1), (6, 3, 3), (5, 5, 1, 1), (5, 4, 3)] 6534
+(2, 2) [(6, 2, 2), (5, 5), (5, 4, 1), (5, 3, 2), (4, 4, 2), (4, 4, 1, 1)] 1557
+Mark complex [16016, 123266, 317460, 370370, 205205, 45045, 0, 0, 0, 0, 0, 0, 0, 0]
+Predicted nonempty intersection homology, degree 0 [1, 2, 3]
+Predicted nonempty intersection homology, degree 1 [3, 4, 5, 6, 7, 8, 9]
+Predicted nonempty intersection homology, degree 2 [8, 9, 10, 11, 12]
+Predicted nonempty intersection homology, degree 3 []
+Weight 19: external coefficients [-1292, -1292, -1294] adjoint Euler terms indexed by x-count {9: 1, 10: 1}
+Thirteen-flag candidates 59 Counter({5: 17, 6: 14, 4: 13, 7: 11, 3: 4})
+Corollary 161.64 rational ranks [81, 81, 82, 83, 84]
+Corollary 161.161 Pieri determinant -2 and all 24 printed bound identities checked
+28-column reconstruction ranks [28, 28]
+(161.100) leading, Schur complement, full determinants mod 31: 13 22 7
+PASS characters.py 0.4s
+
+>>> python quartic.py
+Normal words in lengths 0-12: [1, 2, 4, 8, 11, 16, 20, 22, 23, 20, 16, 8, 0]
+Overlaps in lengths 4-11: [0, 6, 10, 18, 14, 14, 8, 8]
+Quartic checks in lengths 4-11: [5, 16, 62, 180, 499, 1204, 2754, 5788]
+Tables (158.6)-(158.7) and the six marked values agree, f = {'xxxyxxyxyyy': Fraction(1, 12), 'xxxyxxyyxyy': Fraction(1, 24), 'xxxyxyxyyxy': Fraction(-1, 24)}
+PASS quartic.py 1.9s
+
+>>> python balanced.py
+Unordered pairs (including diagonal), diagonal, all oriented cuts: 1920 10 10164
+Triples by shortest length: [(1, 1666), (2, 790), (3, 402), (4, 46)]
+Squared discrepancies: ['0', '0', '0', '0']
+Two evaluations: -3 -12
+Rooted checks: ['1', '1', '0']
+(4,4) exterior dimension 107, rank mod 1009 107, Q-quotient dimension <= 0
+(5,4) exterior dimension 212, rank mod 1009 212, Q-quotient dimension <= 0
+(5,5) exterior dimension 454, rank mod 1009 454, Q-quotient dimension <= 0
+(6,5) exterior dimension 896, rank mod 1009 896, Q-quotient dimension <= 0
+(7,5) exterior dimension 1648, rank mod 1009 1648, Q-quotient dimension <= 0
+(6,6) exterior dimension 1910, rank mod 1009 1909, Q-quotient dimension <= 1
+(7,6) exterior dimension 3770, rank mod 1009 3770, Q-quotient dimension <= 0
+The central 12th-weight component is exactly a line over Q.
+PASS balanced.py 13.9s
+
+>>> python ledger.py
+Matching 644 pairs 1 exceptional 49 missing 0
+Matching 6611 pairs 1 exceptional 17 missing 2
+Matching 644 pairs 2 exceptional 167 missing 4
+Matching 6611 pairs 2 exceptional 82 missing 36
+Matching 644 pairs 3 exceptional 194 missing 76
+Matching 6611 pairs 3 exceptional 114 missing 157
+Matching 644 pairs 4 exceptional 78 missing 234
+Matching 6611 pairs 4 exceptional 57 missing 256
+Matching 644 pairs 5 exceptional 7 missing 218
+Matching 6611 pairs 5 exceptional 9 missing 165
+Flags 5 7 actual dimension 11 predicted 11 difference {}
+Flags 6 11 actual dimension 55 predicted 55 difference {}
+Flags 7 15 actual dimension 330 predicted 330 difference {}
+Flags 8 22 actual dimension 2345 predicted 2345 difference {}
+Flags 9 30 actual dimension 19089 predicted 19089 difference {}
+Flags 10 42 actual dimension 175203 predicted 175203 difference {}
+Flags 11 56 actual dimension 1785840 predicted 1785840 difference {}
+Flags 12 77 actual dimension 19996515 predicted 19996515 difference {}
+Flags 13 101 actual dimension 243719685 predicted 243719685 difference {}
+Flags 14 135 actual dimension 3209405771 predicted 3209389755 difference {(6, 6, 1): 1, (6, 5, 1, 1): 1, (6, 4, 3): 1, (5, 4, 4): 1}
+Plane and higher evaluations
+1 1 1 0
+2 4160 4160 0
+3 801996 801957 39
+4 33962076 33960632 1444
+5 620920590 620899555 21035
+6 6666928974 6666745014 183960
+Number of checked blocks 496
+PASS ledger.py 1.9s
+
+>>> python local_cycles.py
+Six flags: 10 quintics. Seven flags: 210 old + 15 new.
+Pointed terms of the signed lift: 156 coefficient norm 156
+[((((0, 3), 1), (2, 4, 5, 6)), 1), ((((0, 4), 1), (2, 3, 5, 6)), 1), ((((0, 5), 1), (2, 3, 4, 6)), 1), ((((0, 6), 1), (2, 3, 4, 5)), 1)]
+PASS local_cycles.py 0.9s
+
+>>> python projection_boundaries.py
+6 flags, mark choices tested 15 nonempty before reduction 9
+7 flags, mark choices tested 21 nonempty before reduction 15
+PASS projection_boundaries.py 0.9s
+
+>>> python low_arms.py
+Arity 1 patterns 1 0 Jordan, ideal and quotient 1 0 1 quartic ideal character {}
+Arity 2 patterns 1 0 Jordan, ideal and quotient 1 0 1 quartic ideal character {}
+Arity 3 patterns 1 0 Jordan, ideal and quotient 3 0 3 quartic ideal character {}
+Arity 4 patterns 2 1 Jordan, ideal and quotient 11 1 10 quartic ideal character {(4,): 1}
+Arity 5 patterns 3 2 Jordan, ideal and quotient 55 10 45 quartic ideal character {(5,): 1, (4, 1): 1, (3, 2): 1}
+Arity 6 patterns 6 5 Jordan, ideal and quotient 330 99 231 quartic ideal character {(6,): 1, (5, 1): 2, (4, 2): 4, (4, 1, 1): 1, (3, 3): 1, (3, 2, 1): 2, (2, 2, 2): 1}
+Arity 7 patterns 11 12 Jordan, ideal and quotient 2345 980 1365 quartic ideal character {(7,): 1, (6, 1): 3, (5, 2): 7, (5, 1, 1): 4, (4, 3): 5, (4, 2, 1): 10, (4, 1, 1, 1): 2, (3, 3, 1): 4, (3, 2, 2): 6, (3, 2, 1, 1): 3, (2, 2, 2, 1): 2}
+Inverse coefficient 1 -1 {(1,): -1}
+Inverse coefficient 2 -1 {(2,): -1}
+Inverse coefficient 3 1 {(3,): 1}
+Inverse coefficient 4 3 {(3, 1): 1}
+Inverse coefficient 5 10 {(3, 2): 1, (2, 2, 1): 1}
+Inverse coefficient 6 45 {(4, 1, 1): 1, (3, 3): 1, (3, 2, 1): 1, (2, 2, 2): 1, (2, 2, 1, 1): 1}
+Inverse coefficient 7 231 {(4, 2, 1): 2, (4, 1, 1, 1): 1, (3, 2, 2): 2, (3, 2, 1, 1): 2, (3, 1, 1, 1, 1): 1, (2, 2, 2, 1): 1}
+Inverse coefficient 8 1351 {(5, 2, 1): 1, (5, 1, 1, 1): 1, (4, 4): -1, (4, 3, 1): 2, (4, 2, 2): 1, (4, 2, 1, 1): 4, (4, 1, 1, 1, 1): 1, (3, 3, 2): 1, (3, 3, 1, 1): 2, (3, 2, 2, 1): 4, (3, 2, 1, 1, 1): 3, (3, 1, 1, 1, 1, 1): 1, (2, 2, 2, 1, 1): 1}
+Arm bases and all low-degree bounds agree. First forced third Tor: [4,4].
+PASS low_arms.py 1.0s
+
+>>> python cherry.py
+Functional on v and C7 v 0 16
+63 (0, 0)
+54 (0, 0)
+531 (112/135, 0)
+441 (0, 0)
+432 (1/5, 3/5)
+Fourth-power ranks [1, 3, 12, 8, 11, 25, 8, 8, 23, 23, 20, 3, 11, 12, 16, 5, 0, 5, 2, 0, 0, 0]
+Inverse coefficient 1 -1 {(1,): -1}
+Inverse coefficient 2 -1 {(2,): -1}
+Inverse coefficient 3 1 {(3,): 1}
+Inverse coefficient 4 3 {(3, 1): 1}
+Inverse coefficient 5 10 {(3, 2): 1, (2, 2, 1): 1}
+Inverse coefficient 6 45 {(4, 1, 1): 1, (3, 3): 1, (3, 2, 1): 1, (2, 2, 2): 1, (2, 2, 1, 1): 1}
+Inverse coefficient 7 231 {(4, 2, 1): 2, (4, 1, 1, 1): 1, (3, 2, 2): 2, (3, 2, 1, 1): 2, (3, 1, 1, 1, 1): 1, (2, 2, 2, 1): 1}
+Inverse coefficient 8 1351 {(5, 2, 1): 1, (5, 1, 1, 1): 1, (4, 4): -1, (4, 3, 1): 2, (4, 2, 2): 1, (4, 2, 1, 1): 4, (4, 1, 1, 1, 1): 1, (3, 3, 2): 1, (3, 3, 1, 1): 2, (3, 2, 2, 1): 4, (3, 2, 1, 1, 1): 3, (3, 1, 1, 1, 1, 1): 1, (2, 2, 2, 1, 1): 1}
+Inverse coefficient 9 8484 {(6, 1, 1, 1): 1, (5, 4): -1, (5, 2, 2): 2, (5, 2, 1, 1): 4, (5, 1, 1, 1, 1): 3, (4, 4, 1): 2, (4, 3, 2): 1, (4, 3, 1, 1): 6, (4, 2, 2, 1): 5, (4, 2, 1, 1, 1): 6, (4, 1, 1, 1, 1, 1): 2, (3, 3, 3): 1, (3, 3, 2, 1): 5, (3, 3, 1, 1, 1): 7, (3, 2, 2, 2): 3, (3, 2, 2, 1, 1): 5, (3, 2, 1, 1, 1, 1): 3, (2, 2, 2, 2, 1): 2, (2, 2, 2, 1, 1, 1): 2, (2, 2, 1, 1, 1, 1, 1): 1}
+Upper and lower dimensions agree at 372.
+PASS cherry.py 8.1s
+
+>>> python module_trees.py
+Raw trees 107 components 25 Counter({'substitutions': 149, 'contexts': 57, 'zero': 6})
+Weight/degree -> raw, relations, dimension, differential rank {(4, 0): [9, 6, 3, 0], (4, 1): [9, 3, 6, 3], (4, 2): [2, 0, 2, 2], (5, 0): [20, 17, 3, 0], (5, 1): [25, 15, 10, 3], (5, 2): [9, 1, 8, 7], (5, 3): [1, 0, 1, 1]}
+Weight-five determinant -60 and the displayed lift of u agree.
+PASS module_trees.py 1.1s
+
+>>> python monogenic.py
+Scalar Groebner tests: 22
+Rational ordered block tests: 384
+Two-y quotient tests: 160
+PASS monogenic.py 3.0s
+
+>>> python massey.py
+Moment determinant 576*(a*c - h**2)**2
+Matrix([[0, -3, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, -2, 0, -1, 0, 0, 0, 0, 0], [0, 0, 0, -1, 0, -2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, -3, 0, 0, 0], [0, 0, 0, 2*a, 2*h, 0, 0, 0, 0, 0], [0, 0, 0, 2*h, 2*c, 0, 0, 0, 0, 0], [-2*a, 0, 0, 0, 0, 0, 0, 1, 0, 0], [-4*h, 0, 0, 0, 0, 0, 0, 0, 1, 0], [-2*c, 0, 0, 0, 0, 0, 0, 0, 0, 1], [-6*a*c, 0, 0, 0, 0, 0, 0, 0, h, a]])
+Sextic test: 157 words, ranks 86 and 87.
+First rank 921 first cycle support 433 maximum 72
+Second rank, residual 157 1
+Actual three-bar support, test coordinate 1328 9/16
+All signed-cycle tests passed.
+PASS massey.py 0.9s
+
+>>> python fourth_fold.py
+(4, 5, 1) raw 348 rows 3860 final 22 elapsed 0.14
+(5, 4, 1) raw 348 rows 3870 final 22 elapsed 0.18
+(5, 5, 0) raw 43 rows 711 final 1 elapsed 0.19
+(6, 3, 1) raw 195 rows 2497 final 11 elapsed 0.21
+(6, 4, 0) raw 35 rows 583 final 1 elapsed 0.21
+(7, 2, 1) raw 53 rows 933 final 1 elapsed 0.22
+(7, 3, 0) raw 12 rows 260 final 0 elapsed 0.22
+(8, 1, 1) raw 5 rows 117 final 0 elapsed 0.22
+(8, 2, 0) raw 2 rows 36 final 0 elapsed 0.22
+(5, 5, 1) raw 494 rows 8090 final 16 elapsed 0.32
+(6, 4, 1) raw 377 rows 6553 final 10 elapsed 0.39
+(6, 5, 0) raw 43 rows 974 final 1 elapsed 0.4
+(7, 3, 1) raw 155 rows 3342 final 3 elapsed 0.42
+(7, 4, 0) raw 23 rows 630 final 0 elapsed 0.42
+(8, 2, 1) raw 28 rows 832 final 0 elapsed 0.43
+(8, 3, 0) raw 5 rows 166 final 0 elapsed 0.43
+Dimensions 409 equations 52860 nonzero 44670
+Common denominator 4
+Fold (5, 5, 1) (16, 10)
+Fold (6, 4, 1) (10, 8)
+Fold (7, 3, 1) (3, 2)
+Fold (8, 2, 1) (0, 0)
+Fold (6, 5, 0) (1, 1)
+Fold (7, 4, 0) (0, 0)
+Fold (8, 3, 0) (0, 0)
+(4, 4, 2) raw 1099 rows 9834 final 89 elapsed 0.58
+(5, 3, 2) raw 809 rows 7745 final 62 elapsed 0.74
+(5, 4, 1) raw 348 rows 3870 final 22 elapsed 0.78
+(6, 2, 2) raw 320 rows 3772 final 18 elapsed 0.83
+(6, 3, 1) raw 195 rows 2497 final 11 elapsed 0.85
+(5, 4, 2) raw 1595 rows 21705 final 68 elapsed 1.77
+(6, 3, 2) raw 901 rows 13982 final 35 elapsed 2.1
+Dimensions 1121 equations 92678 nonzero 87583
+Common denominator 12
+Fold (6, 3, 2) (35, 27)
+Fold (5, 4, 2) (68, 42)
+All fold traces agree over Q.
+PASS fourth_fold.py 2.6s
+
+>>> python mixed.py
+Balanced (4, 5) (80, 75)
+Balanced (5, 4) (79, 75)
+Balanced (7, 5) (291, 287)
+Balanced coefficients {(2, 1): 1, (3, 0): 1, (2, 2): 1, (3, 1): 1, (3, 3): 1, (4, 2): 1, (2, 5): 1, (3, 4): 2, (4, 3): 1, (2, 6): 1, (3, 5): 2, (4, 4): 2, (5, 3): 1, (3, 6): 2, (4, 5): 5, (5, 4): 4, (6, 3): 1, (3, 7): 2, (4, 6): 6, (5, 5): 6, (6, 4): 2, (3, 8): 3, (4, 7): 5, (5, 6): 7, (6, 5): 6, (7, 4): 2, (4, 8): 8, (5, 7): 13, (6, 6): 12, (7, 5): 4, (5, 8): 23, (7, 6): 6, (8, 5): 1}
+H rectangle [[1, 1, 1, 1, 1, 1], [1, 3, 5, 7, 9, 11], [2, 6, 13, 24, 39, 57], [2, 10, 28, 61, 116, 199], [3, 15, 49, 128, 282, 547], [3, 21, 81, 237, 586, 1276], [4, 28, 121, 402, 1106, 2644], [4, 36, 176, 639, 1921, 5016]]
+Upper target (8, 5) 8887 87 4487
+Upper target (7, 6) 11728 -94 5817
+Upper target (5, 8) 7883 75 3979
+Exact endpoint dimensions 6 6 2822 2877
+Exact endpoint dimensions 7 5 2531 2485
+Exact endpoint dimensions 8 4 1613 1546
+Positive endpoint upper (8, 5) 4487
+Positive endpoint upper (7, 6) 5817
+Positive endpoint upper (5, 8) 3979
+All positive endpoint multiplicity tests passed.
+PASS mixed.py 2.0s
+
+>>> python albert.py
+Jordan identity and trace invariance verified on the basis over Z.
+Albert matrix at newly chosen triples mod 1009: [[468, 721, 651, 134], [609, 628, 387, 645], [310, 473, 565, 500], [40, 755, 251, 40]]
+New determinant 755
+Determinant of the separate matrix printed on p.799 307
+Dihedral multiplicity 333 0
+Dihedral multiplicity 644 363
+PASS albert.py 1.0s
+
+>>> python cubic_trace.py
+Counter({0: 56, -8: 8}) Counter({'xyz': -32, 'xzy': -32}) -1/256
+PASS cubic_trace.py 0.3s
+
+>>> python beck_relations.py --verify
+Both marked operator rows vanish over the integers in all three syzygies.
+PASS beck_relations.py --verify 0.3s
+
+>>> python cutoff_ledger.py
+The chosen lower binary relations are minimal and the sextic raises rank 86 to 87.
+Type 661 columns 426 quadratic row 415 rank bound 413 kernel bound 13
+Type 76 columns 160 quadratic row 151 rank bound 151 kernel bound 9
+Type 544 columns 730 quadratic row 750 rank bound 726 kernel bound 4
+Content (5, 4, 4) dimension 1372 lowering ranks [840, 1322] gains by m=0,1,2 [3, 1, 0] total 4
+Type 643 columns 1896 quadratic row 1932 rank bound 1887 kernel bound 9
+Content (6, 4, 3) dimension 840 lowering ranks [379, 735] gains by m=0,1,2 [6, 2, 1] total 9
+Type 6511 columns 1658 quadratic row 1706 rank bound 1643 kernel bound 15
+Content (6, 5, 1, 1) dimension 1036 lowering ranks [588, 728, 931] gains by m=0,1,2 [9, 5, 1] total 15
+Verified all widths, projected independence and endpoint arithmetic. Use --recompute to rebuild the quadratic faces.
+PASS cutoff_ledger.py 1.3s
+
+>>> python polynomial.py
+Alternating target, source, nonzeros: 2182 6210 29970
+Alternating rank and determinant in pivot order mod 1009: 2182 1007
+5 [0, 0, 1, 2, 4, 8] Specht {(3, 2): 1, (3, 1, 1): 1, (2, 2, 1): 1} dimension 16
+6 [0, 0, 1, 1, 3, 6, 9, 10, 18] Specht {(4, 2): 1, (3, 3): 2, (3, 2, 1): 2, (2, 2, 2): 1, (2, 2, 1, 1): 1} dimension 65
+7 [0, 0, 0, 0, 1, 2, 3, 4, 6, 10, 17] Specht {(4, 3): 1, (4, 2, 1): 1, (3, 3, 1): 1, (3, 2, 2): 1, (2, 2, 2, 1): 1} dimension 105
+(2, 2, 2, 2) quartic coordinates, cut rank, boundary rank: 956 39 911
+8 [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 3, 6] Specht {(4, 2, 2): 1} dimension 56
+(5, 4) quartic coordinates, cut rank, boundary rank: 178 13 165
+PASS polynomial.py 74.2s
+
+>>> python tetrahedron.py --all --exchange
+Rows, nonzero rows, rational rank, rank mod 1009 312 264 65 65
+Idempotent and positive commutator tests 1248 324
+Vandermonde monomials, value 24 -12
+Profile (0, 0, 0, 0) graphs 42 counts [(1, 1), (2, 8), (3, 18), (4, 12), (5, 3)] width [(1, 2), (2, 23), (3, 43), (4, 21), (5, 3)] ranks [(1, 2), (2, 23), (3, 43), (4, 21), (5, 3)]
+Profile (0, 0, 0, 1) graphs 200 counts [(2, 11), (3, 59), (4, 85), (5, 40), (6, 5)] width [(2, 66), (3, 249), (4, 239), (5, 70), (6, 5)] ranks [(2, 66), (3, 249), (4, 239), (5, 70), (6, 5)]
+Profile (0, 0, 1, 1) graphs 143 counts [(2, 9), (3, 38), (4, 61), (5, 29), (6, 6)] width [(2, 62), (3, 189), (4, 195), (5, 51), (6, 6)] ranks [(2, 62), (3, 189), (4, 195), (5, 51), (6, 6)]
+Profile (0, 0, 1, 2) graphs 504 counts [(3, 55), (4, 183), (5, 191), (6, 67), (7, 8)] width [(3, 416), (4, 844), (5, 544), (6, 113), (7, 8)] ranks [(3, 416), (4, 844), (5, 544), (6, 113), (7, 8)]
+Profile (0, 1, 2, 3) graphs 229 counts [(4, 39), (5, 88), (6, 77), (7, 22), (8, 3)] width [(4, 328), (5, 385), (6, 210), (7, 36), (8, 3)] ranks [(4, 327), (5, 385), (6, 210), (7, 36), (8, 3)]
+All graphs 1118
+Full rank at 2 vertices 273
+Full rank at 3 vertices 5688
+PASS tetrahedron.py --all --exchange 8.4s
+
+>>> python marked.py --verify
+Bimodule widths: [16862, 7892, 5292]
+Contexts by weight: [(2, 7424), (3, 5536), (4, 1858), (5, 1016), (6, 270), (7, 112), (8, 23), (9, 6)]
+Rows, lower nonzeros, target nonzeros, clearing factor: 16245 563679 122 8
+Checked all context dot products. Target value: 192
+PASS marked.py --verify 0.7s
+
+>>> python native661.py --verify
+1.27 Checked all integer pairings: (53919, 61596)
+1.27 Checked all integer pairings: (53919, 61596)
+1.27 Checked all integer pairings: (105117, 61596)
+9.64 All sextic columns: 129635
+Three independent integral functionals, all four annihilator lists verified.
+PASS native661.py --verify 10.1s
+
+PASS standard 22 programs and the independent table checks.
+Run the separate full-rank commands in README.md to regenerate matrix ranks.

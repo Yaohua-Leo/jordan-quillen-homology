@@ -1,0 +1,864 @@
+% !TeX program = xelatex
+% Standalone source. Compile with XeLaTeX until references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,enumitem,fancyhdr,needspace,etoolbox,xcolor}
+\definecolor{ink}{RGB}{25,54,78}
+\usepackage[colorlinks,allcolors=ink,unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=2pt}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sch}{\mathbb S}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+
+\newcommand{\bs}{B}
+\newcommand{\adj}{\mathcal A}
+\newcommand{\rd}{\mathbb T}
+\newcommand{\hf}{\mathcal W}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\Tens}{\operatorname{T}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sg}{\operatorname{Sym}_{\gr}}
+\newcommand{\E}{\mathcal E}
+
+\fancyhead[L]{\small\itshape Ordinary descent for Jordan algebras}
+\hypersetup{pdftitle={Ordinary descent for the Lie homology of Jordan algebras},pdfauthor={}}
+\title{\vspace{-1.5em}\bfseries Ordinary descent for the Lie homology\\ of Jordan algebras}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+Applying the Tits--Allison--Gao Lie functor to a resolution of a
+Jordan algebra gives a natural comparison with the Lie algebra of
+the ordinary source. We characterize when this comparison induces
+isomorphisms on the external adjoint multiplicities in homology.
+For an algebra on one generator this holds exactly for a free or
+a unital algebra. In every other monogenic case the map is
+noninjective in each degree at least three. On the zero-product
+algebra on $V$ we construct split subspaces
+$(\Sym^3 V)^{\otimes r}\otimes\Sym^i V$ of the kernel in degree
+$2r+i$ for $r\geq1$ and $i=1,2$. Their projections to Jordan
+Quillen homology are still split injective. The proof uses a
+corrected insertion on Lie chains and two explicit target
+algebras for detecting its iterates.
+\end{abstract}
+
+\section{The two maps from a resolution}
+Let $J$ be an ordinary Jordan algebra over a field $k$ of
+characteristic zero. Units are optional, and maps need not
+preserve them. The Tits--Allison--Gao Lie algebra $\g(J)$ carries
+an external $\s$-action \cite{KM,DK}. Write $W=L(2)=\s$ for its
+three-dimensional adjoint module and
+$\adj(M)=\Hom_{\s}(W,M)$ for the multiplicity space. On a
+connective differential graded Jordan algebra $A$ put
+\[
+ T(A)=\adj\big(\overline C_*^{\CE}(\g(A);k)\big),
+ \qquad Q(A)=A/A^2 .
+\]
+We use the reduced Chevalley--Eilenberg complex with trivial
+coefficients. A connective semifree replacement $q\colon P\to J$
+gives a diagram
+\begin{equation}\label{eq:two}
+       T(J)\ \xleftarrow{\ \beta_J\ }\ \rd(J)=T(P)\
+              \xrightarrow{\ \alpha\ }\ sQ(P).
+\end{equation}
+The left arrow is induced by $q$. The right arrow is the projection
+to suspended indecomposables and computes a map to Jordan Quillen
+homology. We call the assertion that $\beta_J$ is a
+quasi-isomorphism \emph{ordinary adjoint descent}. It concerns the
+left arrow only. On a free algebra the identity resolution gives
+descent whatever the higher homology of the Lie algebra.
+
+Set $A_i(J)=H_i Q(P)$ and $K_n(J)=\ker H_n\beta_J$.
+We identify $H_n(sQ(P))$ with $A_{n-1}(J)$. The conventions and
+independence of resolution are given in Section~\ref{sec:tag}.
+
+\begin{theorem}\label{th:mono}
+An ordinary Jordan algebra generated by one element has ordinary
+adjoint descent if and only if it is free on one generator or has a
+unit, including the zero algebra. Otherwise $K_n(J)$ has nonzero
+image under $H_n\alpha$ for every $n\geq3$.
+\end{theorem}
+
+For a vector space $V$ let $Z(V)$ be the algebra with zero product.
+The second result describes simultaneous failures in all higher
+degrees even when no weights of the input other than one are present.
+
+\begin{theorem}\label{th:tensors}
+For $r\geq1$, $i\in\{1,2\}$ and $n=2r+i$ there are natural maps
+\[
+ M_{r,i}(V)\longrightarrow K_n(Z(V))
+       \xrightarrow{H_n\alpha} A_{n-1}(Z(V))
+       \longrightarrow M_{r,i}(V),\qquad
+ M_{r,i}(V)=(\Sym^3 V)^{\otimes r}\otimes\Sym^i V ,
+\]
+whose composite is the identity. Their common input weight is
+$3r+i$. In degree three the first map is an isomorphism, and
+$H_3 T(Z(V))=0$.
+\end{theorem}
+
+In particular for $l=\dim V<\infty$ the kernel in degree $2r+i$
+has dimension at least
+$\binom{l+2}{3}^r\binom{l+i-1}{i}$.
+The proof of Theorem~\ref{th:mono} uses a two-periodic action
+of operators on a square-zero ideal. The tensor statement requires
+a detector that retains the order of the insertions. We construct
+it on binary trees by pairing adjacent internal vertices.
+
+\section{Lie chains and homotopy invariance}\label{sec:tag}
+Use homological grading, $d(sx)=-s(dx)$, and the Koszul rule
+for all permutations. For homogeneous inputs let
+\[
+ \sigma_A\colon \Sg^3 A\longrightarrow\Lambda^2_{\gr} A,\qquad
+ \sigma_A(abc)=\sum_{\cyc(a,b,c)}\!\!\!\epsilon\,(ab)\wedge c .
+\]
+Here $abc$ on the left denotes the symmetric tensor and
+$\epsilon$ is the Koszul sign of the cyclic permutation. Write
+$\bs(A)=\coker\sigma_A$, with symbol $\{a,b\}$, and
+$D_{\{a,b\}}=[L_a,L_b]$ for the supercommutator of multiplications.
+The signed TAG construction \cite[\S2]{Shang} is
+\[
+       \g(A)=(W\otimes A)\oplus\bs(A).
+\]
+For $x,y\in W$ and $b\in\bs(A)$ the brackets are
+\begin{align*}
+ [x\otimes u,y\otimes v]&=[x,y]\otimes uv+
+                   \tfrac12\kappa(x,y)\{u,v\},\\
+ [b,x\otimes u]&=x\otimes D_bu,\\
+ [b,\{u,v\}]&=\{D_bu,v\}+(-1)^{|b||u|}\{u,D_bv\},
+\end{align*}
+where $\kappa$ is the Killing form. The graded Jordan identity
+says that each $D_b$ is a derivation and that the signed cyclic
+sum of $[L_{uv},L_w]$ vanishes. The tensor differential respects
+the defining quotient and brackets. Every homogeneous Jordan
+derivation acts on $\bs(A)$ by the two-slot rule and on $\g(A)$
+by Lie derivations. This follows by applying the product rule
+to $\sigma_A$ and to each of the bracket formulas. These actions
+respect graded commutators.
+
+Our CE differential on $\bigoplus_{p\geq1}\Sg^p(s\g)$ is the
+coderivation with components $sx\mapsto-s(dx)$ and
+$(sx)(sy)\mapsto(-1)^{|x|}s[x,y]$. Length $p$ and internal
+degree $j$ contribute to total degree $p+j$. All external modules
+are sums of finite-dimensional simple modules, so $\adj$ is exact.
+Brackets of two equal Cartan directions generate $\bs(A)$.
+Brackets of a Cartan and a raising direction, and their external
+translates, generate $W\otimes A^2$. The other brackets have values
+in these same spaces. Thus $\g(A)_{\rm ab}=W\otimes Q(A)$, which
+defines the right arrow of \eqref{eq:two}.
+
+\begin{lemma}\label{lem:hom}
+The functors $\bs,\g,T$ preserve quasi-isomorphisms between
+connective cofibrant Jordan algebras. The groups and maps in
+\eqref{eq:two} are independent of the chosen replacement, with
+natural identifications on homology.
+\end{lemma}
+\begin{proof}
+In the transferred model structure \cite{Hin}, first consider the
+extension adjoining a disk $dx=y$, $|x|=|y|+1\geq1$.
+The degree-one derivation $h$ taking $y$ to $x$ and zero on
+$x$ and the old algebra satisfies $[d,h]=N$, where $N$ counts
+disk letters. By the derivation rule this also holds on the cyclic
+quotient and on TAG. Weight zero is the original complex, and
+on weight $m>0$ the operator $h/m$ contracts the complex.
+Filtered colimits are exact and commute with the functors in
+question, so $\bs$ and $\g$ preserve trivial cofibrations by cell
+attachment and retraction. For a weak equivalence $f$ between
+cofibrant objects factor $(f,\id)$ out of their coproduct as a
+cofibration followed by a trivial fibration. Both restrictions of
+the cofibration are trivial cofibrations. Two-out-of-three gives
+the assertion for $f$. CE chains preserve the resulting equivalence
+by the length filtration and exact symmetric powers.
+
+Comparisons lift against the surjective replacements. Two such
+lifts agree on homology by a cylinder on the cofibrant domain,
+since its projection is a weak equivalence between cofibrant
+objects. The same holds for $Q$, left adjoint to the zero-product
+functor, which preserves fibrations and trivial fibrations.
+This proves independence and naturality.
+\end{proof}
+
+\section{The descent criterion}
+Put $\hf_j=H_j\bs(P)$ for $j>0$ and $\hf=\bigoplus_{j>0}\hf_j$.
+Write $V_a=H_aT(J)$. There is an exact criterion for descent
+without any assumption on the higher homology of free Lie models.
+
+\begin{theorem}\label{th:criterion}
+The arrow $\beta_J$ is a quasi-isomorphism if and only if
+$\hf=0$ or every $V_a$ vanishes. In all cases $H_n\beta_J$ is an
+isomorphism for $n=1,2$ and a surjection for $n=3$. There is an
+exact sequence
+\begin{equation}\label{eq:edge}
+ H_4\rd(J)\to V_4\to Q(J)\otimes\hf_1\to
+          H_3\rd(J)\to V_3\to0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Connectivity and the cokernel presentation give $H_0\bs(P)=\bs(J)$.
+The internal Lie homology of the underlying differential, before
+applying CE chains, is
+\[
+            H_*(\g(P),d)=\g(J)\oplus\hf .
+\]
+The cross bracket is zero. Indeed an adjoint vector acting on a
+positive class would give an equivariant map from an adjoint
+module to a trivial one, and the remaining summand of $\g(J)$ is
+generated by brackets of adjoint vectors. The bracket internal to
+$\hf$ need not be computed.
+
+The map on CE chains is onto length by length. On its kernel $M$
+filter by increasing length. Take internal homology first. The map
+in internal degree zero is an isomorphism and the positive kernel
+consists of tensors with at least one $\hf$ factor. Taking the
+bracket differential gives
+\[
+ E^2_{p,j}(M)=
+    \bigoplus_{\substack{a+b=p\\a,b\geq1}}
+      V_a\otimes H_b^{\CE}(\hf;k)_j,\qquad
+ d^s\colon(p,j)\longmapsto(p-s,j+s-1).
+\]
+Here the index $b$ is CE length on the graded Lie algebra and
+$j$ denotes its internal degree. The filtration is finite in each
+total degree. Since $j\geq b$, the first possible contribution is
+$(2,1)$, namely $Q(J)\otimes\hf_1$. No higher differential meets
+it, giving \eqref{eq:edge} and the low-degree assertions.
+
+If both factors have nonzero homology, let $a_0$ be the first
+index of a nonzero $V_a$ and $j_0$ the least positive degree of
+$\hf$. Then $H_1^{\CE}(\hf;k)_{j_0}=\hf_{j_0}$ by positivity.
+The nonzero term at $(a_0+1,j_0)$ survives since all potential
+sources are below $j_0$ and targets are to the left of $a_0+1$.
+If either family in the criterion vanishes, the entire second
+page is zero.
+\end{proof}
+
+\begin{corollary}\label{cor:unit}
+Ordinary unital algebras have adjoint descent.
+\end{corollary}
+\begin{proof}
+For a unit $e$, the cyclic relation on $e,e,a$ gives
+$\{e,a\}=0$. The map $x\mapsto x\otimes e$ embeds $\s$ in
+$\g(J)$ when $J\ne0$, and its inner action is the external one.
+In particular the action is zero on $\bs(J)$, since inner Jordan
+derivations kill $e$. Insertion is a chain homotopy for an inner
+action on CE chains. Hence external homology has only trivial type,
+and Theorem~\ref{th:criterion} applies. The zero algebra is immediate.
+\end{proof}
+
+\subsection{The first cyclic classes}
+For an ordinary free presentation $G\onto J$ put
+$S(A)=\ker(\sigma_A)$.
+\begin{lemma}\label{lem:cyc}
+There is a natural description
+\[
+   \hf_1(J)=\coker\big(S(G)\longrightarrow S(J)\big).
+\]
+For $J=Z(V)$ this gives $\hf_1=\Sym^3 V$, in weight three.
+If $dy_{ab}=ab$ in the resolution, a representative of $abc$
+is $b_{abc}=\sum_{\cyc}\{y_{ab},c\}$.
+\end{lemma}
+\begin{proof}
+Choose $P_0=G$ by attaching relation cells and then cells killing
+successive homology. In the two exact sequences obtained by
+splitting $\sigma_P$ at its image, both $\Sg^3P$ and
+$\Lambda^2_{\gr}P$ have homology only in degree zero.
+It follows that $\hf_1$ is the kernel of
+$H_0(\im\sigma_P)\to\Lambda^2 J$, and the first space is the
+quotient of $\Sym^3J$ by the image of $H_0 S(P)$.
+The latter image equals that of $S(G)$ since every degree-zero
+element is closed. This proves the formula.
+
+On a free algebra the weight-three map on cubics sends $abc$ to
+$\sum_{\cyc}(ab)\otimes c$ in $\Sym^2V\otimes V$, followed by the
+inclusion as an exterior pair of weights two and one. Symmetric
+multiplication gives three times the identity, so the map is
+injective. Every higher input weight dies on projecting to $Z(V)$.
+The representative follows by lifting the displayed cyclic sum to
+$\sum_{\cyc} y_{ab}\wedge c$.
+\end{proof}
+
+\section{The exact third kernel on zero products}\label{sec:3}
+Put $U=W\otimes V$, $C=\Lambda^2V$. The ordinary Lie algebra of
+$Z(V)$ is $U\oplus C$ with $C$ central and
+$[w_a,w'_b]=\tfrac12\kappa(w,w')(a\wedge b)$, where
+$w_a=w\otimes a$. Give $U,C$ weights one and two respectively.
+
+\begin{lemma}\label{lem:low}
+The external adjoint part of ordinary third Lie homology is zero,
+as is that of fourth homology in weight four.
+\end{lemma}
+\begin{proof}
+Extend the field to choose an orthonormal basis $e_i$ for
+$\kappa/2$ and an invariant volume form $\epsilon$ on $W$.
+Write
+\[
+ \Omega_{bc}=\sum_i(e_i)_b\wedge(e_i)_c,\qquad
+ \zeta_w(ab)=\sum_{i,j}\epsilon(w,e_i,e_j)(e_i)_a\wedge(e_j)_b .
+\]
+Then $\zeta$ identifies $\Sym^2 V$ with $\adj(\Lambda^2 U)$.
+The maps
+\begin{align*}
+ \Psi(a;b\wedge c)(w)&=w_a\wedge\Omega_{bc},\\
+ \Phi(ab;c\wedge d)(w)&=\zeta_w(ab)\wedge\Omega_{cd}
+\end{align*}
+from $V\otimes C$ and $\Sym^2V\otimes C$ onto
+$\adj(\Lambda^3 U)$ and $\adj(\Lambda^4 U)$ are surjective.
+Indeed in external tensor degrees four and five the orthogonal
+invariant tensor theorem for $\mathrm{SO}_3$ \cite{Weyl}
+gives products of two metrics and products of a metric and a
+volume form, respectively. In degree five the output can be
+moved into the volume by alternating on four slots in a
+three-space. Alternation of the input slots gives exactly the
+two formulas above.
+
+Order the central factors last. Taking the three brackets of
+$\Psi$ gives
+\[
+   d_3\Psi(a;b\wedge c)=-3a\otimes(b\wedge c)
+       +b\otimes(a\wedge c)-c\otimes(a\wedge b).
+\]
+This is $-(2\id+3A)$ for the normalized alternating projector
+$A$ onto $\Lambda^3V$. In $d_4\Phi$ the bracket inside $\zeta$
+vanishes, the bracket inside $\Omega$ contributes $3\id$,
+and the four cross brackets contribute
+\begin{align*}
+ T_0(ab;c\wedge d)
+   ={}&bd\otimes(a\wedge c)-bc\otimes(a\wedge d)\\
+      &+ad\otimes(b\wedge c)-ac\otimes(b\wedge d).
+\end{align*}
+Applying this formula twice cancels the mixed terms in pairs and
+gives $T_0^2=4\id$. Thus $3\id+T_0$ has inverse
+$(3\id-T_0)/5$. Both composites are invertible, so by surjectivity
+both CE maps are isomorphisms on these spaces. This descends
+over $k$ by faithful scalar extension.
+
+In length three the weight-three term has injective outgoing map
+and the weight-four term has surjective incoming map. At weight
+five the incoming map is $d_3\otimes\id_C$ followed by exterior
+multiplication on the two central factors, hence is onto.
+The weight-six term has only trivial external type. At length
+four in weight four the outgoing map just proved invertible
+has zero kernel.
+\end{proof}
+
+By Lemma~\ref{lem:cyc}, the middle tensor in \eqref{eq:edge} is
+$V\otimes\Sym^3V$ and has weight four. The preceding connecting
+map is zero by Lemma~\ref{lem:low}, so
+\begin{equation}\label{eq:actual}
+  K_3(Z(V))=H_3\rd(Z(V))\cong V\otimes\Sym^3V .
+\end{equation}
+This calculation takes account of the preceding boundary in
+\eqref{eq:edge}. We next give representatives with a left inverse
+in every degree.
+
+\section{Corrected insertion on Lie chains}\label{sec:insert}
+Suppose $q\colon P\to J$ is semifree and $b\in\bs(P)_1$ is closed.
+The differential of $D_b$ as a derivation is $D_{db}=0$. There
+is a degree-two derivation $u_b$ of $P$ such that
+\begin{equation}\label{eq:du}
+               [d,u_b]=D_b.
+\end{equation}
+Indeed, more generally let $f\colon P\to R$ be any Jordan chain
+map and $I\subset R$ an acyclic dg ideal. Every closed
+$f$-derivation $h\colon P\to I$ of degree $l$ is $[d,v]$ for
+an $f$-derivation of degree $l+1$. On a new generator $e$ the
+equation is
+\[
+          d v(e)=h(e)+(-1)^{l+1}v(de).
+\]
+The right side is closed by the equations on earlier generators.
+Choose a primitive in $I$ and extend by the relative Leibniz rule.
+For \eqref{eq:du} use $f=\id_P$ and $I=\ker q$. In graded
+applications the choices can preserve a prescribed weight shift.
+
+Let $I_b$ denote multiplication by $sb$ on reduced CE chains.
+For a degree-$l$ derivation $u$ write $\widehat u$ for the
+derivation on the suspended symmetric algebra sending $sx$ to
+$(-1)^l s u_{\g}(x)$. The CE convention above gives
+\[
+ [d_{\CE},I_b]=-I_{db}+\widehat{D_b},\qquad
+ [d_{\CE},\widehat u]=\widehat{[d,u]} .
+\]
+In the first identity the bracket terms pair the inserted factor
+with each old factor. The second follows from the Lie derivation
+rule. Thus
+\begin{equation}\label{eq:k}
+ k_b=I_b-\widehat u_b,\qquad
+ \beta_J k_b=0,\qquad
+ \alpha k_b=-sQ(u_b)s^{-1}\alpha
+\end{equation}
+defines a closed operator of degree two on $\rd(J)$. The first
+vanishing uses the positive degrees of $b$ and the values of $u_b$.
+Insertion raises length and the second operator acts slotwise,
+which proves the projection formula. The operator on $Q(P)$ is
+a chain map because $D_b$ takes values in products.
+
+We will also use \eqref{eq:k} after mapping to a convenient target
+$R\onto J$ with acyclic kernel, without assuming it cofibrant.
+If $f\colon P\to R$ lies over $J$ and $U$ is a derivation of $R$
+of degree two with $[d,U]=D_{\bs(f)b}$, then $fu_b-Uf$ is a
+closed $f$-derivation into the acyclic kernel. Its primitive takes
+$P^2$ to $R^2$ by the product rule. Consequently
+\begin{equation}\label{eq:compare}
+        H Q(f)\, H Q(u_b)=H Q(U)\, H Q(f).
+\end{equation}
+This identity needs no assumption that ordinary indecomposables of
+$R$ compute Jordan Quillen homology.
+
+\subsection{Two initial cycles}
+For degree-zero cycles $u,v$ and $dy=uv$ we use the adjoint cycles
+in degrees one and two given by
+\begin{align}
+ \eta_1(u)(w)&=s(w\otimes u),\nonumber\\
+ \eta_2(y;u,v)(w)&=s(w\otimes y)+
+ \tfrac12\big(s(a\otimes u)s(a'\otimes v)
+              +s(a\otimes v)s(a'\otimes u)\big).
+ \label{eq:seeds}
+\end{align}
+In the second formula use the inverse image of $w$ under
+$[\, ,\,]\colon\Lambda^2 W\iso W$, writing it as $a\wedge a'$
+and extending linearly. The symbol parts of the two brackets
+cancel by skew symmetry. Their product parts give $s(w\otimes uv)$
+and cancel the linear differential. The unsuspended projections
+are $\bar u$ and $\bar y$. We may add the second formulas linearly
+when $dy$ is a sum of products.
+
+\section{A tensor detector on decorated trees}\label{sec:trees}
+For $Z(V)$ start $P$ on $V$ in weight one and on degree-one
+letters $y_{ab}$ of weight two, linear in $a\odot b\in\Sym^2 V$,
+with $dy_{ab}=ab$.
+In each successive degree $j+1$, $j\geq1$, adjoin the vector
+space of \emph{all} degree-$j$ cycles in the preceding stage with
+differential the inclusion. All weight components are preserved.
+Every positive cycle now has a specified primitive linear in that
+cycle, since degree $j$ chains have stabilized by stage $j$.
+This is a functorial resolution for linear maps of $V$. Use these
+primitives in \eqref{eq:du}. The construction of the derivations
+is then linear in the cubic and natural in $V$.
+
+Write $\sigma=abc\in\Sym^3V$ and $b_\sigma$ as in
+Lemma~\ref{lem:cyc}. Send
+$\sigma_1\otimes\cdots\otimes\sigma_r\otimes w$ to the class of
+\begin{equation}\label{eq:word}
+        k_{b_{\sigma_1}}\cdots k_{b_{\sigma_r}}\eta_i(w)
+\end{equation}
+using $\eta_2(ab)=\eta_2(y_{ab};a,b)$ and the analogous first
+cycle. Composition acts from the right. This defines the first
+map of Theorem~\ref{th:tensors} by \eqref{eq:k}. Each operator
+raises degree by two and weight by three.
+
+\subsection{A target with binary and ternary operations}
+Let $O$ be the commutative magmatic operad truncated to arities
+at most three. It is a quotient of $\J$. For a graded space $X$
+put
+\[
+  B_0(X)=\Sg^2 X\oplus(\Sg^2 X\otimes X),\qquad
+  O(X)=X\oplus B_0(X).
+\]
+A ternary operation records the first pair of the bracketing.
+Define $C$ recursively by $C=V\oplus sB_0(C)$, using finite trees,
+and put $R=O(C)$. On $R$ the operator $S$ is zero on $C$ and
+sends $z\in B_0(C)$ to its generator $Sz$ in $C$.
+
+\begin{lemma}\label{lem:target}
+The formulas $dv=0$ and $d(Sz)=z-S(dz)$ give a dg Jordan
+algebra $R$ with a surjective quasi-isomorphism $q_R\colon R\to Z(V)$.
+The indecomposables of $R$ are $C$, with differential denoted
+by $\partial$. There is a natural comparison $f\colon P\to R$
+sending $v$ to $v$ and $y_{ab}$ to $S(ab)$.
+\end{lemma}
+\begin{proof}
+Compute $dz$ by the derivation rule on the inputs of $z$ of lower
+weight. Differentiating a word with at least four input generators
+preserves this lower bound on the number of slots, so the rule
+respects the truncation. In particular $dB_0(C)\subset B_0(C)$.
+The map $q_R$ retains only leaves. On $B_0(C)$ the defining
+identity gives $dS+Sd=\id$, and applying $S$ gives the same on
+$sB_0(C)$. On leaves both operators are zero. Inducting by weight
+gives $d^2(Sz)=dz-dS(dz)=Sd^2z=0$ since the square of the
+odd derivation is a derivation. Thus $S$ contracts the kernel
+of $q_R$. Products span exactly $B_0(C)$. For every new generator
+$e$ of positive degree put $f(e)=Sf(de)$. The contraction proves
+the differential identity, with all choices natural.
+\end{proof}
+
+Use $b=\bs(f)b_\sigma$ on $R$. There is a degree-two $O$-derivation
+$U_\sigma$ constructed on $e\in C$ by
+\[
+             U_\sigma(e)=S\big(D_b(e)+U_\sigma(de)\big).
+\]
+The argument is closed in $\ker q_R$ by induction, so $[d,U_\sigma]=D_b$.
+The values lie in $C$. The same symbol denotes its action on $Q(R)$.
+The formula for $d(Sz)$ gives
+\begin{equation}\label{eq:tree}
+        U_\sigma(Sz)=S D_b(Sz)+S U_\sigma(z).
+\end{equation}
+Indeed $SU_\sigma(Sdz)=0$. For a leaf $v$ one has
+$U_\sigma(v)=SD_b(v)$. Thus $U_\sigma$ sums a local replacement
+over the roots of all decorations and the leaves.
+
+\subsection{A functional killing the differential}
+Expand a ternary decoration into two binary vertices and mark the
+edge joining them. This identifies a decorated generator with a
+binary tree carrying a matching of internal edges. For $h$ internal
+vertices and $a$ marked edges the weight is $h+1$ and the degree
+is $h-a$. Call the tree a comb if all its internal vertices lie
+on one path from the root to the bottom pair of leaves. Along
+that path write each ordinary side leaf before the continuing
+branch. At the bottom symmetrize the two leaf labels by
+$\nu(xy)=(x\otimes y+y\otimes x)/2$.
+
+The differential $\partial$ preserves the expanded tree and adds
+one matching edge between unpaired vertices. In fact the term
+$z$ in $d(Sz)$ vanishes after taking indecomposables. In $-S(dz)$
+a child root composes with its parent only when both are binary.
+All lower contractions propagate through the root. On a comb the
+coefficient joining decoration $j$ to the next is $(-1)^j$,
+counting the root as one and each ternary decoration once. Each
+suspension passed contributes a minus sign and each ordinary
+side leaf has degree zero.
+
+Fix $r\geq1$, $i=1,2$ and put $N=3r+i$. In weight $N$ select
+combs as follows. If $i=2$, leave their expanded root unpaired
+and omit it from the following division. Divide the remaining
+$3r$ consecutive vertices from root to bottom into triples.
+Require one marked edge internal to each triple and no other
+marks. On the chain group in degree $2r+i-1$ define $F_{r,i}$
+to read the $N$ labels from the bottom upwards, normalizing the
+bottom pair by $\nu$. On every other shape, weight or matching
+let the map be zero.
+
+\begin{lemma}\label{lem:boundary}
+The map $F_{r,i}$ to $V^{\otimes N}$ vanishes on boundaries.
+\end{lemma}
+\begin{proof}
+A contributing predecessor must have one empty triple with the
+other triples already matched as required. There are exactly two
+ways to complete it. Their initial positions are consecutive
+binary decorations, so the signs are opposite. The expanded
+leaf tensor is identical. All other predecessors contribute zero.
+\end{proof}
+
+Define $\pi_{r,i}\colon V^{\otimes(3r+i)}\to M_{r,i}(V)$ recursively.
+For $r=0$ use the projection onto $\Sym^iV$. For $(r,i)=(1,1)$
+send the word $x_1x_2x_3x_4$ to $(x_1x_2x_4)\otimes x_3$.
+For every remaining $r>0$ take $x_1x_2x_4$ as the first symmetric
+cubic, then apply $\pi_{r-1,i}$ to
+\[
+              \nu(x_3x_5)\otimes x_6\otimes\cdots\otimes x_{3r+i}.
+\]
+At $(1,2)$ only the normalized pair remains. Put
+$D_{r,i}=\pi_{r,i}F_{r,i}$, with $D_{0,i}$ the identification
+of the initial leaf or suspended pair with its labels.
+
+\begin{proposition}\label{pr:evaluation}
+Write $e_1(v)=v$ and $e_2(ab)=S(ab)$. Then
+\[
+ D_{r,i}U_{\sigma_1}\cdots U_{\sigma_r}e_i(w)
+     =(-1)^r a_{r,i}\,\sigma_1\otimes\cdots\otimes\sigma_r\otimes w,
+ \qquad a_{r,1}=3\cdot6^{r-1},\quad a_{r,2}=6^r .
+\]
+\end{proposition}
+\begin{proof}
+Put $y_{pq}=S(pq)$ in $R$. By \eqref{eq:tree} the replacement
+for $\sigma=pqt$ at a decoration subtree $x$ or a leaf is
+\[
+      \sum_{\cyc(p,q,t)}
+          \big(S(y_{pq}(tx))-S(t(y_{pq}x))\big).
+\]
+The first term forks at the root. The second forks at the middle
+vertex whenever $x$ is internal. Expanding a side leaf above the
+bottom pair also creates a fork. No pre-existing fork can disappear.
+The surviving terms therefore use the negative term at a bottom
+leaf of a comb or at the initial single leaf.
+
+At a replaced bottom leaf $a$ with partner $b'$ the new tensor
+starts with $(p,q,a,t,b',\ldots)$ before symmetrization. The new
+three vertices form a valid final triple. Slots $1,2,4$ recover
+$\sigma$, and $\nu$ applied to slots $3,5$ restores the old
+bottom pair. The three cyclic terms and the two choices of leaf
+give $-6$ times the old evaluation. On a single leaf there is
+just one position and the factor is $-3$. The sign is unchanged
+by the other leaves, all of degree zero. These counts distinguish
+positions even for repeated labels. Iteration proves the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:tensors}]
+Use $a_{r,i}^{-1}D_{r,i}\,HQ(f)$ on $A_{2r+i-1}(Z(V))$.
+It is well defined by Lemma~\ref{lem:boundary}.
+Equation~\eqref{eq:compare} replaces each $Q(u_b)$ by $U_\sigma$
+after applying $HQ(f)$. The $r$ minus signs in \eqref{eq:k}
+cancel those of Proposition~\ref{pr:evaluation}. This gives
+the desired left inverse to \eqref{eq:word}. For $(r,i)=(1,1)$
+the injective map exhausts \eqref{eq:actual} by equality of finite
+dimensions and then by filtered unions. Naturality follows from
+the chosen linear primitives, or from comparison of replacements
+as in Lemma~\ref{lem:hom}.
+\end{proof}
+
+\section{A periodic target for one relation}\label{sec:period}
+Fix $m\geq2$ and put $J_m=xk[x]/(x^m)$, with $x$ of weight
+one. We will construct $R\onto J_m$ with a derivation that shifts
+indecomposables by two degrees. This $R$ is a new target, unrelated
+to the tree algebra of Section~\ref{sec:trees}.
+
+Let $u,v$ be independent indeterminates and write
+\[
+ p=(u+v)/2,\quad F=(u-v)^2/4,\quad
+ R_n=(u^n+v^n)/2,\quad D_n=(u^n-v^n)/(u-v).
+\]
+The symmetric ring is $S=k[p,F]$. Put $U=S/(R_m,FD_m)$.
+The identities
+\begin{equation}\label{eq:rec}
+ R_{a+b}=R_aR_b+FD_aD_b,\qquad
+ D_{a+b}=R_aD_b+R_bD_a
+\end{equation}
+follow by multiplication. In particular $R_{m+j}=0$ in $U$
+for $j\geq0$.
+
+\begin{lemma}\label{lem:ann}
+Multiplication by $R_n$ for the action of $x^n$ makes $U$ a
+Jordan module over $J_m$. Its annihilators satisfy
+\[
+           \operatorname{ann}_U F=(D_m),\qquad
+           \operatorname{ann}_U D_m=(F).
+\]
+For $B=J_{2m}$ the ideal $T=(x^m)\subset B$ identifies as a
+$B$-module with $U/(F)$ generated in weight $m$.
+\end{lemma}
+\begin{proof}
+In the plus algebra of upper triangular matrices over $k[u,v]$
+the powers of $\operatorname{diag}(u,v)$ act on $Se_{12}$ by
+$R_n$. This realizes the module before passing to the quotient,
+and \eqref{eq:rec} gives descent. The polynomials $R_m,D_m$ are
+coprime since a common factor would divide $u^m$ and $v^m$ in
+$k[u,v]$. Also $F$ is prime in $S$ and $R_m(p,0)=p^m$.
+Thus $F,D_m$ are both regular modulo $R_m$. Cancelling either
+of them in the quotient by $(FD_m)$ proves the formulas.
+Finally $U/(F)=k[p]/(p^m)$, and $p^a\mapsto x^{m+a}$
+intertwines the actions for $0\leq a<m$.
+\end{proof}
+
+Form the graded split null extension
+\[
+ R=B\ltimes\bigoplus_{j\geq1} U e_j,\qquad |e_j|=j ,
+\]
+with $B$ acting through $J_m$. Give $B$ zero differential and put
+\begin{align}
+ de_1&=x^m,& de_{2s}&=F e_{2s-1},&
+ de_{2s+1}&=D_m e_{2s}\quad(s\geq1).\label{eq:period}
+\end{align}
+The first map means reduction modulo $F$ into $T$ and the other
+maps are $U$-linear. Assign weights
+\[
+   \mathrm{wt}(e_{2s+1})=m+s(m+1)\ (s\geq0),\qquad
+   \mathrm{wt}(e_{2s})=1+s(m+1)\ (s\geq1).
+\]
+
+\begin{lemma}\label{lem:shift}
+The projection $R\to J_m$ is a surjective quasi-isomorphism.
+The differential on $Q(R)$ is zero and its basis consists of
+$\bar x,\bar e_1,\bar e_2,\ldots$. The formulas
+\[
+      v_0(x^n)=D_n e_2,\qquad v_0(ae_j)=ae_{j+2}\quad(a\in U)
+\]
+define a degree-two derivation of weight shift $m+1$ satisfying
+$[d,v_0]=D_{\{e_1,x\}}$.
+\end{lemma}
+\begin{proof}
+The differential on the ideal is $B$-linear and its image in
+degree zero annihilates the ideal. This proves Leibniz. The
+product $FD_m$ vanishes and the annihilator identities show
+exactness in all positive degrees. The quotient in degree zero is
+$B/T=J_m$. In positive degrees the decomposables have coefficients
+$(p,F)$ by $R_1=p$ and $R_2=p^2+F$. Every entry of
+\eqref{eq:period} is decomposable.
+
+The second identity in \eqref{eq:rec} proves the derivation rule on
+powers. It descends since $D_{2m}=2R_mD_m=0$, $R_{2m}=0$ in $U$.
+The shift is $U$-linear and the positive ideal has zero product,
+which treats mixed and positive pairs. On $x^n$ the commutator is
+$FD_n e_1=(R_{n+1}-pR_n)e_1=[L_{e_1},L_x]x^n$.
+On $e_1$ one has $dv_0(e_1)=D_m e_2=v_0(x^m)$ and on later
+generators the period-two shift commutes with $d$. The inner
+derivation kills the whole positive ideal. Since $p,F$ are
+generated by the two multiplication operators above, these
+checks on generators suffice.
+\end{proof}
+
+\begin{theorem}\label{th:pow}
+For $r\geq1$ the spaces $K_{2r+1}(J_m)$ and $K_{2r+2}(J_m)$
+contain classes of weights $1+r(m+1)$ and $m+r(m+1)$, respectively,
+whose images under $H\alpha$ are nonzero.
+\end{theorem}
+\begin{proof}
+First observe that $\{x^i,x^{N-i}\}=0$ for $1\leq i<N$ in the
+cyclic quotient of any ordinary Jordan algebra. By power
+associativity \cite{Mc}, the cyclic relation on three positive
+powers summing to $N$ gives $g_{a+b}=g_a+g_b$ for
+$g_i=\{x^i,x^{N-i}\}$ and $a+b<N$. Thus $g_i=i g_1$, while
+$g_{N-1}=-g_1$. This proves the claim, including $N=2$ by
+skew symmetry.
+
+Take a homogeneous semifree resolution $P\to J_m$ beginning with
+$x,y$, $|y|=1$, $dy=x^m$. The free one-generator algebra is
+$xk[x]$, so only positive homology remains to be killed.
+The symbol $b=\{y,x\}$ is closed by the power identity. There
+is a comparison $f\colon P\to R$ over $J_m$ sending $x$ to $x$
+and $y$ to $e_1$. On each later generator one takes a primitive
+in the acyclic projection kernel, preserving weight.
+
+Use the cycles $\eta_1(x)$ and $\eta_2(y;x,x^{m-1})$ of
+\eqref{eq:seeds}. The first application of $k_b$ maps to zero
+on ordinary chains. Equations \eqref{eq:k} and \eqref{eq:compare}
+and Lemma~\ref{lem:shift} give, after removing the suspension,
+\[
+       HQ(f)\,H\alpha[k_b^r\eta_1]=(-1)^r\bar e_{2r},\qquad
+       HQ(f)\,H\alpha[k_b^r\eta_2]=(-1)^r\bar e_{2r+1}.
+\]
+These classes are nonzero and have the asserted weights.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mono}]
+Power associativity writes a monogenic algebra as $xk[x]/I$.
+The subspace $I$ is an ideal of $k[x]$, since it is stable under
+multiplication by $x$ and by scalars. If $I=0$ the source is free.
+Otherwise $I=(x^m h(x))$ with $m\geq1$ and $h(0)\ne0$.
+Chinese remaindering restricted to the ideal generated by $x$ gives
+\[
+        J\cong xk[x]/(x^m)\ \times\ k[x]/(h).
+\]
+The second factor may be zero. For $m=1$ the product is unital,
+so Corollary~\ref{cor:unit} applies. For $m\geq2$ the first factor
+is a retract and has no unit. Naturality for its inclusion and
+projection makes the classes in Theorem~\ref{th:pow} survive
+both in $K_n(J)$ and after applying $H_n\alpha$.
+\end{proof}
+
+\section{Detection without a retract}
+Write $F(V)=F_{\J}(V)$ and $F_{\geq m}(V)=\bigoplus_{j\geq m} F_j(V)$
+for the ideal defined by generator weight.
+The retract argument also proves failure in all degrees $n\geq3$
+for every nonzero free input truncation $F(V)/F_{\geq m}(V)$
+with $m\geq2$, by splitting a line in $V$. Here we give a different
+example in which no such nilpotent retract can occur.
+
+\begin{proposition}\label{pr:reduced}
+Let $J$ be the augmentation ideal in the commutative algebra on
+$a_0,\ldots,a_m$ modulo all squarefree monomials of degree $m$,
+with $m\geq2$. The algebra $J$ is reduced, and $K_n(J)$ has
+nonzero image under $H_n\alpha$ for every $n\geq3$.
+\end{proposition}
+\begin{proof}
+Restriction to the coordinate polynomial rings on all subsets
+of $m-1$ variables gives an injection. Indeed every surviving
+monomial has support of size at most $m-1$, and its coefficient
+is detected by one such restriction. In particular $J$ has no
+nonzero nilpotent element.
+
+Let $r_i$ be the normalized polarization of the $m$th Jordan
+power on the variables except $a_i$. It evaluates to their
+product, which is zero in $J$. Begin a resolution on the $a_i$
+by adjoining $dy_i=r_i$ and the remaining defining cells as
+needed. Polarizing $\{z^m,z\}=0$ gives
+$\sum_i\{r_i,a_i\}=0$ in the free cyclic quotient. Thus
+$b'=\sum_i\{y_i,a_i\}$ is closed. The homomorphism sending
+all $a_i$ to $x$ in $J_m$ lifts to a comparison of resolutions
+sending all $y_i$ to $y$. The later equations can be solved in
+the target augmentation kernel. The resulting map sends $b'$
+to $(m+1)b$ with $b$ as in Theorem~\ref{th:pow}.
+
+Take degree-one and degree-two seeds projecting to $\bar a_0$
+and $\bar y_0$. For the second seed write $r_0$ as a sum of
+products and use \eqref{eq:seeds} linearly. After composing the
+comparison with the periodic target, \eqref{eq:compare} holds
+with $U=(m+1)v_0$, because the target kernel over $J_m$ is acyclic
+and the derivation difference has positive degree. Thus the two
+evaluations in the proof of Theorem~\ref{th:pow} are multiplied
+by $(m+1)^r$. They are nonzero, which proves the proposition.
+\end{proof}
+
+The examples distinguish two issues. The criterion of
+Theorem~\ref{th:criterion} decides whether descent holds, using the
+first surviving term in the homology of a kernel complex.
+The corrected insertion supplies classes in kernels of the maps
+on homology themselves. The two explicit target algebras ensure
+that the preceding connecting homomorphisms cannot account for
+these classes.
+
+\Needspace{15\baselineskip}
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{DK} V. Dotsenko and I. Kashuba,
+The three graces in the Tits--Kantor--Koecher category,
+\emph{Orbita Math.} \textbf{2} (2025), 83--101.
+\href{https://doi.org/10.2140/om.2025.2.83}{doi:10.2140/om.2025.2.83}.
+\bibitem{Hin} V. Hinich, Homological algebra of homotopy algebras,
+\emph{Comm. Algebra} \textbf{25} (1997), 3291--3323.
+\href{https://arxiv.org/abs/q-alg/9702015}{arXiv:q-alg/9702015}.
+See also the \href{https://arxiv.org/abs/math/0309453}{erratum}.
+\bibitem{KM} I. Kashuba and O. Mathieu,
+On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://doi.org/10.1016/j.aim.2021.107690}{doi:10.1016/j.aim.2021.107690}.
+\href{https://arxiv.org/abs/1910.06841v1}{arXiv:1910.06841v1}.
+Numbering of propositions and lemmas refers to the preprint.
+\bibitem{Mc} K. McCrimmon, \emph{A Taste of Jordan Algebras}, Universitext,
+Springer, New York, 2004.
+\bibitem{Shang} S. Shang, The $\mathbb Z_2$-graded dimensions of the free Jordan
+superalgebra $J(D_1\mid D_2)$,
+\href{https://arxiv.org/abs/2211.09393v1}{arXiv:2211.09393v1} (2022).
+\bibitem{Weyl} H. Weyl, \emph{The Classical Groups. Their Invariants and
+Representations}, Princeton University Press, Princeton, 1939.
+\end{thebibliography}
+\end{document}

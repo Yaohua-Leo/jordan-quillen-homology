@@ -1,0 +1,153 @@
+Lie homology and Yoneda products for free Jordan algebras
+Verification record
+
+Evidence and scope
+
+This record combines the completed component calculations. Each part can
+be run on its own. The shorter checks do not reconstruct every matrix.
+The claims over characteristic zero use the proofs in the article, including
+rank saturation, the integral pairings, and the local lifting arguments.
+A nonzero modular pairing of two arbitrary modular representatives would
+not by itself imply the corresponding pairing over the rationals.
+
+A. The stable arity calculation
+
+The cyclic calculations contain 496 blocks with 5 through 14 flags and
+372 rooted coefficients. All blocks were built in the original arity
+calculation. The numerical files are retained in arity13/data. The
+unmixed checks through eleven flags cover 183 blocks. The two exceptional
+cyclic types, their ordered minor residues and their full-tree pairings
+modulo 101 are
+
+   shape         first minor     second minor     pairing
+   6,6,1,1                12               37          80
+   6,4,4                  82               61          12
+
+The scalar Albert trace pairing gives determinant 755 modulo 1009.
+The four rooted multiplicities give multilinear dimension 16,016.
+On three ordinary generators the adjoint multiplicity is 39.
+
+The two-flag tests have a third nonzero value, 49 modulo 101, for the
+old (5,5,1,1) form on the (6,6,1,1) cycle. This integral form satisfies
+204 automorphism tests and all 345 signed sums. The two signed centroid
+matrices for (6,5,1) and (5,4,3) have ranks 493 of 493 and 792 of 794.
+Two independent rational (5,4,3) forms extend on the full tree spaces.
+All 345 old and 1605 new pointed sums were checked by integer arithmetic
+after clearing denominators. The primitive adjoint constituent is (5,4,4),
+of multilinear dimension 2574 and multiplicity-space dimension three on
+three generators.
+
+B. Two generators
+
+The two coefficient recurrences agree. In degree nineteen the predicted
+dimension 262658 exceeds the actual dimension 262656. In content (10,9)
+the alternating external half-weight coefficients are -231,-231,-232.
+The 159 small CE tests have zero residual dimension.
+
+In weight nineteen, type (10,9) with external highest weight two, the
+ranks in the quotient through eleven in lengths five through twelve are
+
+   902858  1254568  985728  470786  135611  21729  1595  33.
+
+In the central quotient Q the fourth differential has rank at least 441670.
+The stored Schur minor orders and residues checked by CPU elimination are
+
+   d5 through eleven       13080    78
+   d4 through fourteen     12970    53
+   d4 in Q                 12984    73
+   d9 weight twenty           94    82
+   d8 weight twenty         3027    87
+   d7 weight twenty         3778    28
+   d6 weight twenty         5425    65
+   d5 weight twenty         2177    79
+
+The determinant type at weight twenty has d5 rank 501967 in the quotient
+through twelve. The 1201878-entry cycle and the 1202191-entry covector
+satisfy the two full boundary equations. The first marking pairs to 10
+modulo 101 with the stored covector.
+
+The all-shape calculation in plane/ranks.csv has 90 two-row or one-row
+shapes and eight source degrees, for a total of 720 bounds. There are
+265 zero bounds, 214 positive diagonal bounds and 241 further minors.
+The sums of the local and additional orders are 34346480 and 325841.
+Each of the 720 bounds was obtained in the finite calculation, including
+a separate ordering for the distinguished type in the upper lengths.
+The reference indices for every additional minor are in pivots.json.gz.
+The six corrected variation ranks are 3, 6, 10, 20, 36 and 72.
+
+C. Integral certificates
+
+The two weight-18 cochains kill all 4738069 four-chain columns and all
+270474 external and 1181851 colour lowering images. Two full cycles
+have zero boundary, also in the exterior square of associative words.
+The pairing is diagonal with entries 483840000 and 1451520000.
+Its determinant is 702303436800000000.
+
+The two-cocycle cup of weights six and twelve in the specified component
+of weight eighteen has a primitive equal to half the recorded integer
+cochain. The identity was checked on all 4738069 four-chain columns.
+The eight weight-17 cochains kill all 99640 colour lowering images
+and 675976 four-chain columns. The eight selected evaluations are
+independent over the integers.
+
+The exact gauge calculation gives 372904 inputs, 380396 registers,
+5378152 terms and 137446 outputs. The propagated common denominator
+divides 96. The largest absolute row sum bound times 96 is
+246582123517232244. These are construction checks. The integral
+identities above are independent of rational reconstruction.
+
+D. The coproducts
+
+The full ranks in weight eighteen, shape (9,9), external L(4), ordered
+by source lengths one through twelve, are
+
+   0  0  13238  86112  213129  274408  203844  89522  22430  2850  136  1.
+
+The two lower bounds for d4 at cutoffs 14 and 15 are 83112 and 86112.
+Both integral cochains in C give the matching full upper bound. The
+resulting multiplicities in degrees three and four are two and one.
+The lifted determinant cycle has zero boundary in 805969 coordinates.
+The auxiliary covector kills all 299242 projected boundary columns.
+Its evaluation on the double contraction is 92 modulo 101. The direct
+integral cochains give 60 and 33 on the same contraction modulo 101.
+Using the trace for the first deletion gives -60 and -33.
+
+The single weight-18 fourth class has a closed marked image. The
+weight-17 L(6) differential has rank at least 23150. The eight integral
+functionals give 50, 93, 49, 47, 3, 72, 95 and 86 modulo 101.
+
+For the invariant parent, the two-by-three cut of weights 12 and 8
+pairs to 93 modulo 101. The other four additional contractions give
+the following rank certificates. The last three entries are ordered
+Schur minor residues modulo 101.
+
+    m   n      d4      d5    augmented d4      d4    d5    augmented
+    3  17  113211  260344          113212      51    28         87
+    4  16   47978  101418           47979      32    57         72
+    5  15   17319   33319           17320      70    71         33
+    6  14    4444    7769            4445      28    89         54
+
+Each pair of unaugmented ranks adds to the full fourth chain width.
+Together with the 2 and 18 case, these checks give six nonzero profiles
+and contraction rank 60.
+
+E. Relation modules and central extensions
+
+The rational check through the second layer has coefficient rank ten
+in thirteen variables. The independent all-weight check has 578
+nonzero equations and the same rank. The 29-dimensional module passes
+1392 equivariance equations and 465 representation equations. The two
+cochains pass respectively 23124 and 27780 pair tests, and 45300 and
+57420 triple tests. A closed ten-term three-cycle gives residual 3/10.
+After conversion to the coupled basis, the two cohomology scalars are
+46 and 43 modulo 101. Their product times 93 is 33 modulo 101.
+
+The weight-18 first-layer test has 108 nonzero coefficient rows of rank
+three. The four primitive equations have ranks 10, 5, 1883 and 900.
+The pairings are 88, 20, 40 and 38 modulo 101. With coefficients
+-10, -7, -10 and 7 their sum is 58. The resulting four-cocycle kills
+all 481819 five-chain columns in the quotient through twelve.
+
+The lifting criteria, the Frobenius quotient, and the sharp central
+kernel bounds are mathematical deductions in the article. They are
+not outputs of an automated proof assistant.

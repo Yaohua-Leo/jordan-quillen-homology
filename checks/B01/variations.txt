@@ -1,0 +1,10 @@
+Quadratic operator identities hold in the free word algebra.
+Prefix recurrence checked directly for j = 1 through 32.
+rank 3 first four Schur lower bounds [21, 48, 162, 303] asymptotic coefficient 1/240
+rank 4 first four Schur lower bounds [504, 1280, 4752, 9759] asymptotic coefficient 1/5040
+rank 5 first four Schur lower bounds [5670, 15840, 64152, 143505] asymptotic coefficient 1/241920
+rank 6 first four Schur lower bounds [41580, 126720, 555984, 1345617] asymptotic coefficient 1/19958400
+rank 7 first four Schur lower bounds [228690, 755040, 3567564, 9288279] asymptotic coefficient 1/2490808320
+rank 8 first four Schur lower bounds [1019304, 3624192, 18347472, 51131223] asymptotic coefficient 1/435891456000
+rank 9 first four Schur lower bounds [3864861, 14723280, 79505712, 236141334] asymptotic coefficient 1/101624979456000
+385 rank and weight checks passed.

@@ -1,0 +1,5 @@
+ n  dim C  dim Sym2  dim P  rank R      Q5      Q6  rank Q5   rank low
+ 5     40        85     55      30      10       0       10         10
+ 6    420       585    330     255     150      30      150        165
+Multilinear word embedding ranks [1, 1, 3, 11, 55, 330]
+All root composites vanish over Z. The low columns span ker R over Q.

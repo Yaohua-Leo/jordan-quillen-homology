@@ -1,0 +1,946 @@
+% !TeX program = xelatex
+% Standalone. Compile with XeLaTeX until cross-references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,longtable,enumitem,fancyhdr,xcolor,needspace,etoolbox}
+\definecolor{ink}{RGB}{24,54,84}
+\usepackage[unicode,bookmarksnumbered,colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlist{leftmargin=1.7em,topsep=4pt,itemsep=2pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\SJ}{\mathsf{SJ}}
+\newcommand{\Ass}{\mathsf{Ass}}
+\newcommand{\Com}{\mathsf{Com}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\CEH}{H^{\mathrm{CE}}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\slie}{\mathfrak{sl}_2}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\toiso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\ms}{\textup{[MS]}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+
+\fancyhead[L]{\small\itshape Independent computations for the Jordan comparison}
+\hypersetup{pdftitle={Independent computations for the first Jordan comparison obstruction}}
+\title{\vspace{-1em}\bfseries Independent computations for the first\\ Jordan comparison obstruction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.3em}
+\begin{abstract}
+We describe finite calculations for the first free adjoint third
+homology, its Schur character and the transition between two
+comparison groups at nilpotence class six. The reconstruction starts
+from polarized Jordan trees. The only numerical inputs taken from
+other papers are specified below. The calculations give a second
+route to the main ranks of \ms, including the four-row test on
+the actual Jordan regular ideal. We also give a comparison with
+the Kashuba--Mathieu character equations and a record of checks
+on several subsidiary computations.
+\end{abstract}
+
+\section{Statement, conventions and logical dependencies}
+Write \(P=\J\) over a characteristic-zero field. All modular
+computations use integral matrices or reductions of rational maps
+at primes where their coordinate systems are defined.
+Write \([u]\) for a Specht module and \(S_u(V)\) for its Schur
+evaluation. A string such as \(6511\) stands for \((6,5,1,1)\).
+Let
+\[
+ \cH(V)=\Hom_{\slie}\big(L(2),\CEH_3(\TAG(F_P(V)),k)\big),
+ \qquad G=Q^r_P\cH .
+\]
+The coefficients of Lie homology are trivial. The external
+\(\slie\)-action is used to extract a multiplicity.
+The objects \(\cH(n)\), \(G(n)\) below are the multilinear
+coefficients. For the resolved map \(\alpha\) to the suspension
+of derived Jordan indecomposables, set
+\(D(A)=\cH\circ_P H_0(A)\). The comparison sequence is
+\begin{equation}\label{eq:sequence}
+ 0\to\coker H_4\alpha_A\to D(A)\to\ker H_3\alpha_A\to0.
+\end{equation}
+All uses of \(\alpha\) in this note refer to this resolved comparison.
+
+\begin{theorem}[Finite conclusion with the comparisons of \ms]\label{th:main}
+The free adjoint third coefficient vanishes through arity twelve. In
+arity thirteen
+\[
+ \cH(13)=G(13)=[661]\oplus[6511]\oplus[643]\oplus[544].
+\]
+Its multilinear dimension is \(16016\). On \(A_N=F_P(V)/F_{>N}\)
+with ordinary generators of weight one, the weight-thirteen term
+of \(D(A_N)\) belongs entirely to the left endpoint of
+\eqref{eq:sequence} for \(1\leq N\leq5\) and maps isomorphically to
+the right endpoint for \(N\geq6\).
+\end{theorem}
+
+The comparison inputs are Theorem 30.2, Theorems 94.6 and 95.2,
+Corollaries 95.5--95.6, Proposition 159.7, Theorem 161.82 and
+Propositions 161.88--161.89 of \ms. The centroid filtration is
+Proposition 161.171. The proof below does not use the nonzero
+determinants of the 24 joint gluing matrices on p.~810 as input.
+It also avoids the two tetrad lifts in the original proof of the
+four-row cutoff. It does not certify the original, unavailable
+matrix files.
+
+\subsection{How the estimates are used}
+For consecutive differentials with rational middle dimension \(b\),
+two modular rank lower bounds \(r,s\) give
+\[
+ \dim_{\Q} H\leq b-r-s .
+\]
+If the difference is zero, both ranks are exact over \(\Q\).
+A residual one gives only an upper bound of one. Nonvanishing
+requires a separate argument. For a quotient or a kernel we use
+a basis only after establishing its dimension over \(\Q\) and
+checking the required pivot ranks at the selected prime. In particular
+a modular null vector alone need not lift. The tables supplied in
+the verification package separate ranks from conclusions about
+characteristic zero.
+
+\section{A tree complex for the first arity}\label{sec:tree}
+Let \(\mathcal O\) be the quasi-free cyclic dg operad with trivalent
+commutative product in degree zero, the polarized quartic relator in
+degree one and the quintic and sextic attachments in degree two.
+At five flags \(J_i\) denotes the sum of the three pairings with
+middle branch \(i\). The first differential takes a vector of sum
+zero to \(\sum a_i J_i\).
+The first homology of the complex with just this relator is the
+space of identities among relations modulo the boundaries of two
+relators. Adding the two low attachments removes their input and
+output consequences. In the least remaining arity nothing is lost
+by passage to indecomposables, since every proper substitution
+comes from a smaller arity. By the comparisons of \ms, in rooted
+arity \(n\geq7\) the first such indecomposable space is \(G(n)\).
+Vanishing of \(\cH\) in arities below seven is the separate
+low-input assertion used in \S95. A right module over a reduced
+operad is generated, by induction on arity, by lifts of its
+indecomposables. This justifies the passage to actual homology
+in the first arity, but does not identify all later
+\(\cH(n)\) with \(G(n)\).
+
+\subsection{Constructing the low attachments}
+A term \((i\mid a,b,c,d)\) is a pointing of a five-valent vertex
+with its other four branches unordered. On six flags take a
+partition into two triples \(X,Y\). For each cyclic order
+\((a,b,c)\) of \(X\) use the difference
+\[
+ (bc\mid a,Y)-(a\mid bc,Y).
+\]
+Sum the three differences and subtract the expression with \(X,Y\)
+exchanged. Expansion cancels identically. The ten unordered splits
+give rank ten. On seven flags graft a binary vertex into these
+cycles. There are \(210\) independent old cycles.
+
+For the new attachment enumerate the five-branch configurations on
+seven flags, with either a three-leaf branch or two two-leaf
+branches. Antisymmetrize on the first three flags and symmetrize
+on the last four. Replace a pointing by four times itself minus
+the other four pointings. Solve for the rational kernel of
+trivalent expansion and choose a vector independent of the grafted
+cycles. Its orbit and the old cycles have rank \(225\).
+The functions in \src{local_cycles.py} check the two expansion
+identities over \(\Z\) after clearing denominators. The new orbit
+therefore supplies all fifteen missing dimensions by Corollary
+95.5 of \ms. A different lift modulo the old cycles gives the
+same image when both families are included.
+
+\subsection{The centroid and its two maps}
+For \(N\) labelled leaves put
+\(B_N=\sum_{1\leq j<N/2}\operatorname{ch}P(j)\).
+The vertex of a tree at which every branch has fewer than \(N/2\)
+leaves is its center, unless there is an equal splitting edge,
+in which case the midpoint of that edge is the center.
+Filter by the homological degree at this center, assigning zero
+to an equal edge. The associated differential resolves each branch.
+In degrees zero and one, when all branches have vanishing first
+homology, the bottom row suffices. Incoming differentials of
+length greater than one would require negative branch degree.
+An outgoing such differential cannot leave center degree one.
+On this row the three widths are the degree-\(N\) parts of
+\begin{align*}
+ T_0&=h_3[B_N]+\mathbf 1_{2\mid N}\,h_2[\operatorname{ch}P(N/2)],\\
+ T_1&=s_{41}[B_N],\\
+ T_2&=(s_{51}+s_{33}+s_{511})[B_N].
+\end{align*}
+The formulas include unordered equal halves. Dropping the edge term
+would already change the middle homology computation. All branches
+required here have at most seven ordinary leaves. The input characters
+through seven agree with \cite[Proposition 4.2]{DH}. Associative word
+expansion is faithful in this range. The calculation in
+\src{low_arms.py} verifies their ranks over \(\Q\) and modulo \(101\),
+including the underlying word subspaces. The small branch hypothesis
+above follows inductively, starting in the arities of the attachments.
+
+We use dual maps
+\[
+ M_1\colon T_0^*\to T_1^*,\qquad M_2\colon T_1^*\to T_2^*
+\]
+on each Specht multiplicity space. In the first map expand the
+pointing difference and recenter each trivalent tree. In the
+second map expand the actual six- and seven-flag cycles. A term
+whose relator leaves the center is dropped because its
+center-degree loss is greater than one. In the second map one
+may evaluate on an overcomplete list of generators of \(T_2\).
+Accordingly the column \src{tested_rows} counts evaluations, not
+the dimension of \(T_2\).
+
+\subsection{Coordinates and implementation}
+Use the seminormal convention
+\(s_i e_T=r^{-1}e_T+(1+r^{-1})e_{s_iT}\) for the axial distance
+\(r=c(i+1)-c(i)\), omitting nonstandard terms.
+For consecutive letters in a branch let \(b_T\) be the associative
+word sum of the binary pattern \(T\) normalized by \(1/2\) at each
+product. For a Young module \(V_\lambda\) the branch evaluations
+are represented by
+\[
+ V_\lambda/\bigcap_T\ker \rho_\lambda(b_T).
+\]
+Indeed the branch is the left submodule of the regular word
+representation generated by these sums, and an equivariant map
+extends to the regular representation. Its value at the identity
+determines the map. Restriction to a consecutive interval splits
+over tableaux on the complement. The code row-reduces on each
+such block. Distinct arms commute, so the compression can be
+performed independently. Splitting a product uses the average of
+the two concatenation orders. Relabelling uses adjacent swaps.
+Averaging over equal-length branches imposes the stabilizer.
+For pointed maps take the quotient by the common diagonal and
+fix its basis by setting the mean in one orbit of branches to zero.
+
+All denominators in these reductions are units at the working
+prime, as the branch ranks show, and the group averages use
+\(p>N\). The rational ambient multiplicities come independently
+from power sums and the Murnaghan--Nakayama rule in
+\src{centroid_characters.py}. All zero and one term multiplicities
+are compared with the actual coordinate widths.
+The proof of \(M_2M_1=0\) is the integral cancellation of the
+local cycles followed by the filtration. Direct matrix multiplication
+is also checked on small blocks. In large blocks additional probe
+vectors test the implementation and supply no dimension argument.
+
+The files \src{centroid.py} and \src{run_centroid.py} assemble
+the maps. In \src{large_centroid.py} we first select columns of
+\(M_1^{\mathsf T}\) at pivots and retain the complementary columns
+of \(M_2\). Because the old images are in the kernel this suffices
+for the rank. Mixing excess rows into a smaller test matrix can
+only lower its rank. The mixed rows are used only for a lower
+bound. The accelerated rank calculation uses signed byte entries
+in \(0,\ldots,100\) and integer accumulators. In the rank updates
+at most \(1024\) products enter a sum. In the more general GPU
+multiplications the bound is \(100000\cdot100^2<2^{31}\).
+The auxiliary single-precision CPU panel update has absolute
+partial sums below \(2^{24}\). Reductions are performed by integer
+arithmetic. No singular-value threshold is involved.
+
+
+\section{Results on free inputs}
+\label{sec:results}
+The ledger covers every partition at the flag counts shown.
+The second column counts multiplicity spaces, including zero-width
+ones. The dimension of \(H_0\) is the multilinear dimension of
+\(P(N-1)\), since a choice of output restricts the cyclic module
+without changing its vector space.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Flags \(N\)&Blocks&\(\dim H_0\)&\(\dim H_1\)&Rooted arity\\
+\midrule
+5&7&11&0&4\\
+6&11&55&0&5\\
+7&15&330&0&6\\
+8&22&2345&0&7\\
+9&30&19089&0&8\\
+10&42&175203&0&9\\
+11&56&1785840&0&10\\
+12&77&19996515&0&11\\
+13&101&243719685&0&12\\
+14&135&3209405771&16016&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example at ten flags a separate calculation in
+\src{ten_flags.py} also reproduces the orbit-matrix ranks in
+(161.12) of \ms\ modulo \(1009\). At fourteen flags the two
+residual cases have the following data. The degree-zero column
+includes the equal-edge term.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\(\lambda\)& \(T_0\)&\(T_1\)&\(r\)&\(s\)&\(T_1-r-s\)&\(T_0-r\)\\
+\midrule
+\([6611]\)&3269&16292&3045&13246&1&224\\
+\([644]\)&4522&20834&4155&16678&1&367\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Two extra columns}
+For a short proof of both lower bounds, apply the dual two-flag
+construction of the accompanying note \emph{Two distinguished flags
+in the first Jordan obstruction}, Sections 2--4. Only a part of that
+note is needed. In a one-relator tree take the difference of the
+coefficients at two incident bare legs and apply a balanced alternating
+form to the other three branches. Sum over the choices of the two
+legs using the vertical Pieri embedding. The result annihilates
+two-relator boundaries and both local attachments. The first
+assertion follows by evaluating a Jordan identity in an old branch.
+The second is the integral six- and seven-flag computation in
+\src{projection_boundaries.py}. It is independent of the desired
+fourteen-flag nonvanishing.
+
+Correct this cochain by a coboundary on noncentral relations as
+in Section 4 of that note. On \([6611]\) use the balanced form of
+type \([66]\), and on \([644]\) use the old type \([633]\).
+The original first ranks are exact. The multiplicities in the
+dihedral representation are \(224\) and \(363\), both attained
+in the special image by the reversible-word theorem and restriction
+to three rows. Four independent Albert evaluations add the missing
+lower bound on \([644]\). Thus \(T_0-r\) is a lower bound on
+\(H_0\) in both rows as well as an upper bound.
+The detecting columns then increase the two original first ranks
+to \(3046\) and \(4156\) modulo \(101\). For example, the dot
+products of the corresponding test vectors with the old \([66]\)
+and the first \([633]\) column are \(67\) and \(34\). The same
+vectors pair to zero with every column of \(M_1\).
+The balanced forms lift by the separate equality of rational and
+modular dimensions proved there. Hence the augmented ranks also
+increase over \(\Q\), proving nonzero homology.
+This argument uses neither the full character assertion of
+Theorem 161.173 nor the later pure-spine decisions. Those decisions
+use the comparison with the marked Beck edge after the two
+multiplicities have been established.
+
+The corner removals from \([6611]\) are \([661],[6511]\), and
+those from \([644]\) are \([643],[544]\).
+Their Specht dimensions are \(1287,5720,6435,2574\), respectively.
+Their dimensions at ordinary rank three are \(21,0,15,3\),
+and at rank four they are \(504,280,540,120\).
+This proves the first assertion of Theorem~\ref{th:main}.
+
+\subsection{Comparison with the character prediction}
+In a completed ring of symmetric functions with a Laurent variable
+\(t\) for half the external weight, form the series
+\[
+ F=\exp\left(-\sum_{r\geq1}
+ \frac{\psi_r((t+1+t^{-1})A+B)}{r}\right).
+\]
+Here \(\psi_r(p_i)=p_{ri}\) on power sums and \(\psi_r(t)=t^r\).
+The unknowns \(A,B\) have zero constant term. In the convention
+of \cite[Conjecture 2.2]{DH}, set
+\[
+ [t^0]F-[t^1]F=1,\qquad [t^1]F-[t^2]F=-p_1 .
+\]
+At each new weight the two new terms enter as \(-B_n\)
+and \(-A_n\), respectively. This determines the prediction
+without any measured rank. The character comparison uses the
+output restriction of the independently calculated \(H_0\).
+Through arity twelve it gives agreement on every partition.
+In arity thirteen the differences are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\([661]\)&\([6511]\)&\([643]\)&\([544]\)\\
+\midrule
+Actual multiplicity&651&2884&3284&1338\\
+Predicted multiplicity&650&2883&3283&1337\\
+\bottomrule
+\end{tabular}
+\end{center}
+All remaining differences are zero. Thus the discrepancy character
+agrees with the first adjoint third coefficient. This equality does
+not exclude cancelling contributions from higher rows.
+The predicted multilinear dimension is \(3209389755\).
+On an ordinary three-plane the actual dimension in weight thirteen
+is \(801996\), compared with \(801957\) predicted. The special
+dimension there is \((3^{13}+3^7)/2=798255\) by reversal,
+leaving \(3741\) exceptional dimensions.
+
+The short note \emph{A degree-thirteen test of the Kashuba--Mathieu
+character prediction} proves the isolated \([661]\) discrepancy
+without any high-dimensional linear algebra. In content \((6,6,1)\)
+the discrepancy is \(6016-6015=1\). This is an independent check
+on the character convention. In contrast, the two-generator
+discrepancy in \cite[Proposition 4.4 and Remark 4.5]{DH} has actual
+dimension \(262656\) and prediction \(262658\) in weight nineteen.
+Direct multiplication in \src{characters.py} gives external
+coefficients \((-1292,-1292,-1294)\) at weights \(0,1,2\) in
+the half-weight convention. The adjoint Euler contribution is
+\(2\), one in each content \((9,10),(10,9)\).
+This determines a parity excess, without identifying an individual
+even CE degree.
+
+\section{Independent tests of the two surviving types}\label{sec:tests}
+\subsection{The determinant}
+On the old plane take \(h(w)=(w+w^*)/2\), where \(*\) reverses a
+binary word. The functional of \ms, \S157, is reconstructed in
+\src{balanced.py}. The defining relations on \(h(u),h(v),h(w)\)
+are tested before any modular reduction. For old content \((6,6)\)
+there are \(10164\) oriented cuts and \(1920\) unordered pairs
+including ten diagonal ones. The \(2904\) triples divide into
+\(1666,790,402,46\) according to shortest length. In each part the
+sum of squared discrepancies is zero over \(\Q\).
+The values on \((xxxyxy,yyyxxy)\) and \((y,xyxxyyyxxyx)\)
+are \(-3,-12\). With the prescribed Killing normalization the
+first gives the value \(-12e\) in \S160.
+
+Independently the balanced relation matrix in that content has
+rank \(1909\) on \(1910\) exterior coordinates modulo \(1009\).
+The adjacent content \((7,5)\) has full rank \(1648\).
+The nonzero form gives the reverse bound. This isolates the
+determinant line. The binary Beck calculation of Theorem 98.5
+puts second Tor in weights at most six. Exactness of (97.1)
+therefore lifts the old determinant in weight twelve to a
+nonzero marked class in weight thirteen. This step does not
+require the full parent table.
+
+The further old-substitution check in \src{marked.py} uses
+\(16862,7892,5292\) bimodule coordinates. It constructs
+\(16245\) lower contexts with \(563679\) nonzero coefficients.
+The target has \(122\) nonzero coefficients. The saved integral
+functional has support \(13681\), kills every lower context and
+pairs to \(192\) with the primitive target in our normalization.
+Its coefficients can be checked with \src{marked.py --verify}.
+There is no need to reproduce a specific unavailable functional.
+
+\subsection{The exceptional line}
+This is a cross-check via the matching description of \ms,
+\S\S161.58--161.59. Use \(\mathcal J,\mathcal S,\mathcal C\)
+for the genuine, special and dihedral matching complexes.
+Put \(\mathcal I=\ker(\mathcal J\to\mathcal S)\) and
+\(\mathcal D=\mathcal C/\mathcal S\). These local symbols
+are separate from \(D(A)\) in \eqref{eq:sequence}.
+For a cyclic shape \(\nu\) on \(h\) flags let \(c_\nu\) be
+its multiplicity in the dihedral permutation representation.
+Compute it by the group average. If \(d_\nu\) is its missing
+multiplicity, impose
+\[
+ \max(0,c_\nu-[\mathcal J_0:\nu])\leq d_\nu\leq c_\nu,\qquad
+ \sum_{\nu\searrow\mu}d_\nu=
+ \frac{\dim[\mu]+\chi_\mu(\mathrm{rev})}{2}-[\SJ(h-1):\mu].
+\]
+Here \(\nu\searrow\mu\) is removal of one corner.
+The special input is Appendix C of
+\cite{MSP}, transcribed in \src{special-appC.json}.
+The other inputs are the computed cyclic characters and the
+reversal permutation. Interval propagation determines all these
+integers for \(9\leq h\leq13\). For example the genuine minus
+special dimensions in rooted arities eleven and twelve are
+\(431365\) and \(7302867\).
+For \(q\) pairs on fourteen flags, restrict the compressed
+\(14-q\) flag module to the singleton and pair slots, inflate
+through the within-pair flips, insert the sign of pair permutation
+and induce to \(S_{14}\). The resulting multiplicities on \([644]\)
+are
+\[
+\begin{array}{c|rrrrr}
+q&1&2&3&4&5\\\hline
+\mathcal I_q&49&167&194&78&7\\
+\mathcal D_q&0&4&76&234&218
+\end{array}
+\]
+
+The four Albert values give
+\(\rank d_2^\mathcal I\leq49-4=45\).
+For the incoming face, the eleven-flag exceptional source is
+generated by the indicated insertions. The verification
+\src{calibrate.py} compares exact Albert responses with
+Pieri coordinates, giving dimensions two and three in the
+two ambiguous fields \([533],[4331]\). The other fields attain
+their respective dimensions. In twelve flags impose the
+relations for opening two pairs in opposite orders and the
+quartic path on \([4431],[43311]\). This gives a space through
+which the actual insertion maps factor. In this presentation
+\src{exceptional.py} gives rational rank \(121\) on \(194\)
+incoming columns at \([644]\). Even as an upper bound on the
+actual incoming rank it gives
+\(167-45-121=1\) as a lower bound on \(H_2(\mathcal I)\).
+No assertion about unrelated thirteen-flag generation is needed.
+
+For the missing part, \src{missing.py} constructs the dihedral
+fixed vectors annihilated by the word images of the binary trees.
+Their exact widths agree with the preceding character argument.
+The matrices in \src{missing_faces.py} give ranks \(162,72\)
+modulo \(1009\) on the two consecutive maps
+\(218\to234\to76\). The sum fills the middle term,
+so \(H_4(\mathcal D)[644]=0\). In particular
+\(H_3(\mathcal S)[644]\to H_3(\mathcal C)[644]\) is injective.
+The exterior calculation of Theorem 161.163 of \ms\ gives a
+single reversible multiplicity. The genuine cubic lift in (161.63)
+hits it. Of the \(64\) signed words, \(56\) contribute zero and
+eight contribute \(-8\), in the unscaled coordinates.
+The two cyclic orders each contribute \(-32\), giving
+\(-64/(4^3 2^3 2^5)=-1/256\). The code checks each term
+by exterior expansion and by a five-rowed minor.
+Thus the special connecting map into \(H_2(\mathcal I)[644]\)
+is zero. The ideal class survives in the genuine matching group,
+and the path quotient does not remove it on a three-plane by
+Proposition 106.3 of \ms.
+
+
+\section{The nilpotent transition}\label{sec:cut}
+Set \(F=F_P(V)\), \(E=\Um(F)\) and \(I_h=F_{\geq h}\).
+In weight \(13\) the first fibre of \(A_N\) is \(G(13)\circ V\), since
+all thirteen arguments must have weight one. The subspace
+\(W_N=\im(H_3^Q(A_N)\to D(A_N))\) decreases with \(N\)
+under the natural identifications. This is the left endpoint of
+\eqref{eq:sequence}. It suffices to compute \(W_5\) and \(W_6\).
+
+\subsection{Five steps}
+In the root-cut model the low boundary maps the quintic and sextic
+families into \(\Sym^3 A_5\otimes A_5\). Keep only the terms where
+the output flag is incident to the quartic vertex, and discard a
+branch product if its size exceeds five. In the dual calculation set
+the value at the output pointing equal to zero to fix the common
+diagonal. The widths and attained modular ranks are
+\[
+\begin{array}{c|rrrr}
+ &661&6511&643&544\\\hline
+ \text{width}&2732&9101&11055&4157\\
+ \text{rank at }101&2732&9101&11055&4157 .
+\end{array}
+\]
+The calculation in \src{cutoff.py} uses all four rooted types.
+Their newer attaching maps vanish modulo the lower faces.
+By Proposition 161.88 of \ms, \(W_5=D(A_5)_{13}\) in this
+weight. This also handles \(N<5\). It proves the weight-thirteen
+assertion without requiring the stronger all-weight claim
+for arbitrary class-five algebras.
+
+\subsection{The ordinary ideal at six steps}
+Now \(13<2\cdot7\). The one-ideal calculation in Proposition 159.7
+of \ms\ identifies \(H_{i+1}^Q(A_6)_{13}\) with
+\(\Tor_i^E(k,I_7)_{13}\) for \(i\geq1\).
+Write \(X=V\oplus\Sym^2V\) for the minimal generators of \(E\).
+The relevant part of the right minimal resolution, tensored by
+the actual ideal, has terms
+\[
+ C_2=\bigoplus_{j=3}^{6} R_2(j)(V)\otimes F_{13-j},
+ \quad C_1=(V\otimes F_{12})\oplus(\Sym^2V\otimes F_{11}),
+ \quad C_0=F_{13}.
+\]
+Here \(R_2(j)\) is second self-Tor for the free Beck algebra at
+old weight \(j\). The first third self-Tor generator has weight
+eight. Thus there is no incoming third chain at this weight.
+The map \(C_1\to C_0\) is onto. Express the path to a generator
+in any tree by a word in the minimal operators and remove its
+first letter. The remaining element has weight eleven or twelve.
+
+For clarity the four lists of relation generators used in \(C_2\)
+are
+\[
+ [3],\quad [31],\quad [32]+[221],\quad
+ [411]+[33]+[321]+[222]+[2211].
+\]
+The computation \src{low_arms.py} checks the argument of Theorem
+161.133 of \ms. The inverse character of the free Beck algebra uses
+the induction product and the restriction of \(P(j+1)\) to \(S_j\).
+The signed dimensions at weights three through eight are
+\(1,3,10,45,231,1351\). The fourth-power ideals in ordinary
+arities five through seven have rational dimensions \(10,99,980\).
+Subtracting from \(55,330,2345\) gives \(45,231,1365\).
+The marked balanced upper bound on \(R_2\), together with
+minimality, forces equality through weight seven. The inverse
+character in weight eight has the negative term \(-[44]\)
+of dimension \(14\), exactly the entire possible difference.
+This also gives the claimed absence of an incoming chain.
+
+\subsection{A lower bound from the true quadratic row}
+Only the \(\Sym^2V\otimes F_{11}\) projection of the second
+differential is needed for a lower bound. For each unordered
+triple of nonempty ordinary trees in operator weight \(j\), use
+the genuine relation
+\[
+ r(a,b,c)=\sum_{\rm cyc}[L_{ab},L_c].
+\]
+Express its multipliers on the minimal generators by
+\[
+ L_{(ab)c}=L_{ab}L_c+L_{ac}L_b+L_{bc}L_a
+             -L_aL_cL_b-L_bL_cL_a.
+\]
+Cut after the first letter, retaining it only when quadratic.
+Apply the suffix to a coefficient of weight \(13-j\).
+Testing redundant relators is valid. A positive left multiple
+has zero first cut in the envelope because the suffix still
+contains the relation. A right multiple is absorbed by the ideal
+coefficient. Thus every column tested belongs to the genuine
+image, even when the relator list is not minimal.
+
+Here is how the computation in \src{true_cut.py} keeps the
+exceptional directions of \(F_{11}\). A functional on it is
+obtained by rooting the twelve-flag cyclic space, whose dual
+is the kernel of the first centroid map. Its full dimension is
+known by Section~\ref{sec:results}. For each cyclic type \(\mu\)
+remove one box to a rooted type \(\nu\), then add the two letters
+of the first operator as a horizontal strip ending at the tested
+\(\lambda\). The resulting charts are the dual target coordinates.
+A scalar factor common to one column is harmless.
+
+To test these functionals, keep an ordinary trivalent center
+and choose an arm of size \(r\) containing the distinguished
+compressed position. Its other two arms supply arbitrary operations.
+The chosen arm must accommodate the compressed position, the
+\(j-2\) letters of the suffix and \(r-j+1\) additional letters.
+Insert the last group by all strings of linear and quadratic
+multipliers. Moving suffix multipliers across the invariant
+pairing reverses their order. On this short arm, multiplying by
+one letter adds it at either end of its associative word.
+A symmetric pair is inserted at either end in both orders.
+The common powers of two can be suppressed since each ordinary
+letter contributes the same total denominator. Restore the
+original labels after the horizontal insertion. The two other
+arms supply the tableau prefix, so the small operators act on
+the growth paths after that prefix. These are evaluations on
+actual Jordan trees. We require only a lower bound, hence
+omitting other layouts is harmless. In particular, replacing
+the whole long coefficient by its special image would be a
+different computation.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Type&\(C_2\)&Quadratic row&\(j=3\)&\(4\)&\(5\)&\(6\)&Total rank bound\\
+\midrule
+661&426&415&205&124&66&18&413\\
+76&160&151&85&46&19&1&151\\
+544&730&750&282&208&149&87&726\\
+643&1896&1932&816&555&324&192&1887\\
+6511&1658&1706&756&497&249&141&1643\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four middle entries give successive rank gains modulo \(101\).
+The bounds are checked against the rational source multiplicities
+by \src{cutoff_ledger.py --recompute}.
+
+\subsection{Filling the three kernel bounds}
+For \([544],[643],[6511]\) the table bounds the multiplicities of
+\(\Tor_2^E(k,I_7)\) by \(4,9,15\).
+To construct matching lower bounds, let \(J=r(x^3,y^2,y)\)
+denote the binary sextic relation. In content \((3,3)\) the
+\(157\) operator words have a lower ideal of rank \(86\).
+Adjoining \(J\) raises this to \(87\).
+For a marked letter \(t\) put \(e(w)=w+w^{\rm rev}\), doubling
+palindromes, and
+\[
+ h_m=e(x^m yxt)-e(x^{m+1}yt),\qquad 0\leq m\leq2 .
+\]
+For each \(m\), the file \src{binary-syzygies.json} exhibits
+an integral first-cut syzygy with leading slot a nonzero multiple
+of \(J\otimes h_m\). Both operator rows vanish by direct integer
+evaluation. The linear-in-\(t\) realization is faithful by
+Macdonald's theorem. These are actual cycles, not just leading
+symbols. Assign \(t\) weight \(5-m\). Every ideal coefficient
+now has weight \(13-j\geq7\). The first fibre of this weighted
+source in weight thirteen is zero, because its weight-one plane
+has zero \(G(13)\) evaluation. After substituting any Jordan
+word of weight \(5-m\) for \(t\), naturality gives zero
+transgression, exactly as in the argument of Theorem 161.210
+of \ms.
+
+Project the coefficients to \(I_7/I_8=F_7\). The surviving
+component is \(S_{33}(V)\otimes F_7\). Embed \(F_7\) in words
+and realize \(S_{33}\) by degree-three products of two-row
+minors, with the Pl\"ucker relation in four variables. Project
+to weight \(\lambda\) modulo the simple lowerings from the
+adjacent higher weights. In \src{lowerings.py} the codimensions
+of the lowering spans equal the rational skew-tableau counts
+\(f^{\lambda/(3,3)}\), so the reductions are valid.
+\[
+\begin{array}{c|rrr|rrr}
+ \lambda&\text{weight space}&\text{lowerings}&
+      f^{\lambda/(3,3)}&m=0&m=1&m=2\\\hline
+ 544&1372&1322&50&3&1&0\\
+ 643&840&735&105&6&2&1\\
+ 6511&1036&931&105&9&5&1
+\end{array}
+\]
+These ranks use the full word space in the test, explaining
+the different ambient dimensions from the smaller three-letter
+model on p.~847. The gains reach all three upper bounds.
+The connecting image on those types is zero.
+
+\subsection{The determinant at six steps}
+For the old plane with one new linear letter the old determinant
+\([66]\) has possible parents \([661]\) and \([76]\).
+On these parents the multiplicities in \(V\otimes F_{12}\)
+and \(F_{13}\) coincide and are \(651\) and \(217\),
+respectively. These numbers follow from reversal and the
+one-linear-letter theorem. The first homology of the ideal
+complex therefore has old determinant multiplicity at most
+\[
+ (415-413)+(151-151)=2.
+\]
+It is \(H_2^Q(A_6)\) in this weight.
+
+On the other hand, start with the weight-thirteen quartic
+root space \(A_6\otimes\Sym^3 A_6\) in content \((6,6,1)\).
+The next differential is zero because two branches of size at
+most six cannot have weight thirteen. We constructed three
+independent integral functionals modulo the lower attaching
+families. The full tests in \src{native661.py --verify} are
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+List checked against all three functionals&Size\\
+\midrule
+Native quartic coordinates&61596\\
+Quintic substitutions&105117\\
+Sextic substitutions&129635\\
+Single replacements from \((7,5,1)\)&53919\\
+Single replacements from \((5,7,1)\)&53919\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last four lists pair to zero over the integers.
+The last two ensure the old \(\slie\)-invariance, hence the
+determinant type in degree twelve. The three columns have rank
+three modulo \(101\). The independent file
+\src{native661-witness.txt} stores a sparse table in word
+coordinates and requires no identification with the unavailable
+anchors of \ms.
+
+The quotient before the new attaching map thus has multiplicity
+at least three and the quotient after it has multiplicity at most
+two. Its possible new source has multiplicity one, the \([661]\)
+term. The attaching rank is therefore exactly one, with both
+other inequalities equalities. This puts \([661]\) in the
+actual third kernel. Together with the other three types it
+proves \(W_6=0\) in weight thirteen and completes the proof of
+Theorem~\ref{th:main}.
+
+
+\section{Further verifications and a consequence for markings}
+\label{sec:more}
+\subsection{The number of negative marks}
+On a fixed parent \([\lambda]\) suppose that the available
+negative space at one marked input is the single old type
+\([\mu]\) under \(S_{12}\). By the accompanying two-flag
+calculation this is \([651]\) on \([6611]\) and \([543]\)
+on \([644]\). Keep the output fixed. Let \(r_m\) be the
+dimension of the sum from \(m\) distinct marked inputs.
+\begin{proposition}\label{prop:marks}
+The ranks using only the actual negative images are as follows.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(m\)&0&1&2&3&4&5&6\\
+\midrule
+\(6611\)&0&1155&2310&3423&4356&5115&5742\\
+\(644\)&0&2112&4224&6084&7440&8278&8724\\
+\midrule
+\(m\)&7&8&9&10&11&12&13\\
+\midrule
+\(6611\)&6237&6601&6839&6965&7007&7007&7007\\
+\(644\)&8925&8995&9009&9009&9009&9009&9009\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus nine negative marks suffice on \([644]\), and eleven are
+necessary and sufficient on the entire coefficient. With both
+signs available only two marks are necessary.
+\end{proposition}
+\begin{proof}
+For \(m\geq1\) restrict to \(S_m\times S_{13-m}\). On a type
+\([\alpha]\boxtimes[\beta]\) the sum map has domain and target
+multiplicities
+\[
+ a_{\alpha,\beta}=\sum_{\alpha\searrow\gamma}
+    c^{\mu}_{\gamma,\beta},\qquad
+ b_{\alpha,\beta}=\sum_{\lambda\searrow\nu}
+    c^{\nu}_{\alpha,\beta}.
+\]
+The first formula induces the space at one mark from the
+stabilizer of that mark, the second fixes the output.
+Hence \(\sum f^\alpha f^\beta\min(a_{\alpha,\beta},b_{\alpha,\beta})\)
+is an upper bound, with \(f^\alpha=\dim[\alpha]\).
+The two rows of the table attain these bounds.
+
+For the lower bounds append the two missing boxes to each
+standard tableau of \(\mu\), in increasing row order. Apply
+\(1-s_{13}\) to project to the negative copy for mark \(13\)
+and output \(14\), up to a factor of two. Move the mark
+successively to the left by adjacent transpositions, retaining
+all previously obtained vectors. Compute ranks modulo \(101\)
+after each addition. The script \src{mark_ranks.py} performs
+this test up to saturation, with exact character upper bounds.
+The first parent agrees with Theorem 161.179 of \ms. The second
+uses the newly determined negative \([543]\). The two-sign
+assertion is Corollary 1.2 of the accompanying two-flag note.
+\end{proof}
+
+\subsection{Small envelopes and the Massey product}
+For Appendix C, \src{module_trees.py} builds the \(107\)
+signed commutative trees in the required range, with \(25\)
+components. It tests \(149\) ordered substitutions and \(57\)
+contexts. For weights four and five the quotient dimensions
+in increasing chain degree are respectively \((3,6,2)\) and
+\((3,10,8,1)\). The nonzero differential ranks are \((3,2)\)
+and \((3,7,1)\). The determinant in weight five is \(-60\).
+
+In \src{massey.py} the ten moment columns give determinant
+\(576(ac-h^2)^2\) on the centered slice and ranks \(7,8,10\)
+at moment ranks \(0,1,2\). The binary attachment in bidegree
+\((4,4)\) has chain dimensions \(1239,1079,157\) and ranks
+\(921,157\). The reconstructed integral cycle has \(433\)
+nonzero terms with maximum absolute coefficient \(72\).
+The four words containing the sextic generator \(J\) have
+coefficients \(6,-6,-6,6\) on \(abJ,baJ,Jab,Jba\).
+The correction on p.~770 is divisible by two and the primitive
+coefficient of \(abJ\) is three. The entire bar expression has
+\(1328\) nonzero ordered coordinates, including the specified
+\(9/16\), and both multiplication faces vanish. The deduction
+about the Massey product also uses the indeterminacy argument
+in Corollary 161.127 of \ms.
+
+\subsection{The polynomial source and four scalar points}
+The calculation \src{polynomial.py} uses the quartic root
+differential and the two lower attachments. It recovers
+multilinear dimensions \(16,65,105,56\) in arities five through
+eight from \(41\) contents of length at most four. It checks
+all \(1590\) ordered quintic substitutions used at weight six
+and the last binary test at weight nine. The alternator matrix
+has size \(2182\) by \(6210\) and \(29970\) nonzero entries.
+Its independently selected determinant is \(1007\) modulo \(1009\).
+The implication beyond this range uses the support and generation
+arguments of \ms, Corollary 161.105 and Theorem 161.113, as appropriate.
+
+The program \src{tetrahedron.py --all --exchange} constructs
+the \(66\) signed coordinates of (161.122) and checks each
+representative of (161.124). Of \(312\) triples, \(264\) have
+nonzero balance rows. The rank is \(65\) both over \(\Q\) and
+modulo \(1009\). The \(1248\) idempotent checks, \(324\)
+positive commutator checks and all \(24\) Vandermonde
+coefficients agree. The value at \((1,2,3,4)\) is \(-12\).
+Allowing relabelling of endpoints of equal multiplicity gives
+\[
+\begin{array}{c|rrrrr}
+ \text{profile}&0000&0001&0011&0012&0123\\ \hline
+ \text{graphs}&42&200&143&504&229 .
+\end{array}
+\]
+Among these \(1118\) graphs only the complete graph leaves a
+nonzero quotient. Holding the names of the endpoints fixed
+gives \(4334\) graphs before taking the extra symmetry.
+The four-point proof on pp.~893--897 first divides a polynomial
+identity by the Vandermonde and only then specializes to repeated
+points. Direct division after specialization could lose the class.
+
+\subsection{A separate check on the mixed plane}
+The characters of the cyclic operation spaces have a further use.
+For the free Jordan algebra on an even \(x\) and an odd \(\theta\),
+the Beck envelope linearizes one marked input. Keeping that
+input and the output as two distinguished flags, their exchange
+reverses an operator word with the graded sign, since the individual
+multipliers are self-adjoint for the cyclic pairing. Therefore the
+positive and negative dimensions in content \((a,b)\) are the
+inner products of the cyclic character on \(a+b+2\) flags with
+\(h_a e_b h_2\) and \(h_a e_b e_2\), respectively.
+For the small initial cases use the cyclic identity, the binary
+product and the three four-flag pairings directly.
+
+The code in \src{mixed.py} also constructs the signed fourth-power
+quotient and its balanced relations over \(\Q\), without reusing
+the ordinary signless table. In contents \((5,4),(4,5),(7,5)\)
+the exterior widths and ranks are
+\((79,75),(80,75),(291,287)\). This reproduces the inverse
+series of Theorem 161.144. The character test gives
+\((2531,2485)\) at \((7,5)\), and the full dimensions at
+\((8,4),(6,6)\) are \(3159,5699\).
+
+At old weight thirteen, only the positive part is needed in the
+last test of Theorem 161.147. For the three relevant contents,
+\src{mixed_flags.py} builds the first centroid differential on
+the seventeen required fifteen-flag shapes. The largest branch
+still has only seven inputs. A modular rank lower bound thus
+gives an upper bound on the true degree-zero multiplicity.
+Applying the preceding positive character formula gives
+\[
+\begin{array}{c|rrr}
+ (a,b)&(8,5)&(7,6)&(5,8)\\\hline
+ \dim E^+_{a,b}\ \text{at most}&4487&5817&3979\\
+ (H_{a,b}+[t_0]_{a,b})/2&4487&5817&3979 .
+\end{array}
+\]
+The second line uses the unsigned and signed Euler series of
+pp.~787--788. Thus the bounds meet, supporting the required
+positive vanishings without the author's operator reduction.
+This argument concerns only these projections. It makes no
+determination of the entire fifteen-flag obstruction.
+
+\section{How to use the evidence}
+The accompanying \src{README.md} in the verification directory
+distinguishes three operations. A ledger check verifies dimensions
+and implications of the saved ranks. A witness check constructs
+the relevant equations and tests the supplied vectors. A full
+recomputation constructs the two maps and eliminates them again.
+These have different costs and establish different facts.
+The raw timing columns are for diagnostics only. No author-supplied
+programs or stored original matrices were available.
+
+\begin{thebibliography}{MSP}\small\raggedright
+\bibitem[MS]{ms} \emph{Jordan Quillen Homology and Derived Representations:
+Envelopes, TAG--CE Comparisons, and Obstructions}. Research manuscript,
+9 December 2026, 931 pages.
+\bibitem[KM]{KM} I. Kashuba and O. Mathieu, On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://arxiv.org/abs/1910.06841}{arXiv:1910.06841}.
+\bibitem[DH]{DH} V. Dotsenko and I. R. Hentzel, On the conjecture
+of Kashuba and Mathieu about free Jordan algebras,
+\href{https://arxiv.org/abs/2507.00437}{arXiv:2507.00437} (2025).
+\bibitem[MSP]{MSP} F. Mashurov and B. Sartayev,
+A polynomial criterion for Jordan elements in a free associative algebra,
+\href{https://arxiv.org/abs/2609.08314v2}{arXiv:2609.08314v2} (2026).
+\bibitem[LM]{LM} R. E. Lewand and K. McCrimmon,
+Macdonald's theorem for quadratic Jordan algebras,
+\emph{Pacific J. Math.} \textbf{35} (1970), 681--706.
+\href{https://doi.org/10.2140/pjm.1970.35.681}{doi:10.2140/pjm.1970.35.681}.
+\end{thebibliography}
+\end{document}

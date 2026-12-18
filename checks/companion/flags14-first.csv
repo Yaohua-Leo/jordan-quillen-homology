@@ -1,0 +1,3 @@
+flags,partition,specht_dim,prime,zero_stars,zero_edges,one_stars,tested_rows,rank_one,rank_two,H0_mod_p,H1_upper,assembly_s,total_s
+14,6-6-1-1,7007,101,2438,831,16292,29166,3045,13246,224,1,32.34,77.94
+14,6-4-4,9009,101,3343,1179,20834,35607,4155,16678,367,1,60.82,131.08

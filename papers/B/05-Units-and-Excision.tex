@@ -1,0 +1,1040 @@
+% !TeX program = xelatex
+% Standalone source. Compile with XeLaTeX until references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,enumitem,fancyhdr,needspace,etoolbox,xcolor}
+\definecolor{ink}{RGB}{25,54,78}
+\usepackage[colorlinks,allcolors=ink,unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=2pt}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sch}{\mathbb S}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Sp}{\mathsf S}
+\newcommand{\Be}{\mathsf E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Ten}{\operatorname{T}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Loc}{\operatorname{L}}
+\newcommand{\qt}{\otimes^{\LL}}
+\newcommand{\aug}{\varepsilon}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\triv}{\mathbf 1}
+
+\fancyhead[L]{\small\itshape Homological units and product excision}
+\hypersetup{pdftitle={Homological units and product excision in Jordan Quillen homology},pdfauthor={}}
+\title{\vspace{-1.5em}\bfseries Homological units and product excision\\ in Jordan Quillen homology}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+We prove that the projection from a product of connective dg
+Jordan algebras to its second factor induces an equivalence on
+derived indecomposables if the entire graded homology algebra of
+the first factor has a unit. The result follows from a localization
+theorem at a central scalar invertible at the augmentation.
+We compute the corresponding derived special and module envelopes.
+The module envelope has an additional factor given by a tensor
+product of special envelopes. For a partial unit we identify
+the first possible defect with a Peirce zero space. We also give
+an independent bar homotopy which annihilates the map induced by
+a quadratic Jordan operator on its homotope.
+\end{abstract}
+
+\section{Introduction}
+Let $k$ be a field of characteristic zero. We consider Jordan
+algebras without a prescribed unit. Thus even a unital algebra
+has derived indecomposables in the nonunital category. For an
+ordinary algebra $Q(A)=A/A^2$ vanishes if $A$ has a unit, and
+$Q(A\times B)=Q(A)\oplus Q(B)$. In a resolution of a product,
+mixed expressions can occur in every degree. The vanishing of
+$\LL Q(A)$ by itself does not remove them.
+
+We use chain complexes concentrated in nonnegative degrees with
+homological differential and Koszul symmetry. Write $\LL Q$ for
+the left derived functor of indecomposables. A degree-zero
+element $e\in H_0 A$ is a \emph{homology unit} if $ez=z$ for
+every homogeneous $z\in H_*A$.
+
+\begin{theorem}\label{th:excision}
+If $A$ has a homology unit and $B$ is any connective dg Jordan
+algebra, the projection and complementary inclusion induce inverse
+equivalences
+\[
+                   \LL Q(A\times B)\simeq\LL Q(B).
+\]
+The assertion holds separately in each auxiliary multidegree
+preserved by the product diagram.
+\end{theorem}
+
+The proof works without a chain-level lift of the homology unit
+to a strict idempotent. The unit condition includes all positive
+degrees. If it holds only through degree $d$, the homotopy fiber
+of the projection has first possible homology in degree $d+1$,
+where it is $\ker(L_e\mid H_{d+1}A)$.
+
+We consider two unital associative envelopes. The special envelope
+represents maps into associative plus algebras with product
+$(ab+(-1)^{|a||b|}ba)/2$. The Beck envelope represents modules
+given by split null extensions. Denote their values on a
+cofibrant replacement in the Jordan source by $\Sp$ and $\Be$.
+For a strictly unital source write $\Sp^u,\Be^u$ for the versions
+requiring unit-preserving maps and $L_1=1$ on modules, respectively.
+
+\begin{theorem}\label{th:envelope}
+For strictly unital connective $Y_1,Y_2$ there are natural
+equivalences of associative dg algebras
+\begin{align*}
+ \Sp^u(Y_1\times Y_2)&\simeq\Sp^u(Y_1)\times\Sp^u(Y_2),\\
+ \Be^u(Y_1\times Y_2)&\simeq\Be^u(Y_1)\times\Be^u(Y_2)
+           \times\big(\Sp^u(Y_1)\otimes\Sp^u(Y_2)^{\op}\big).
+\end{align*}
+For $A,B$ as in Theorem~\ref{th:excision} put
+\[
+     D=\Loc_{\iota(e)}\Sp(A),\qquad
+     P_1=\Loc_{2L_e^2-L_e}\Be(A),
+\]
+where $\Loc$ denotes derived associative localization and $\iota$
+is the universal special map. Then
+\begin{align}
+ \Sp(A\times B)&\simeq D\times\Sp(B),\nonumber\\
+ \Be(A\times B)&\simeq P_1\times\Be(B)
+            \times\big(D\otimes\Sp(B)^{\op}\big).\label{eq:products}
+\end{align}
+The maps are the projections, localizations and the symmetrized
+left and right actions.
+\end{theorem}
+
+The proof uses one old Jordan variable $x$. On an input acted
+on by the old algebra, $L_x,L_{x^2}$ specify an unordered pair
+of roots. When the two roots coincide, a binary vertex propagates
+that value. With one distinguished pair of distinct roots, words
+separate into two ordered lists. We first use these facts on
+modules of operations. We then use free resolutions on each unary
+edge, so that the argument also applies at repeated roots.
+
+\section{Resolutions and a homotope homotopy}\label{sec:homotope}
+Let $P=\J$ denote the reduced Jordan operad, and $I$ the identity
+sequence. We compute derived indecomposables using the direct-sum
+totalization of the normalized simplicial bar
+\[
+        B_j(I,P,C)=I\circ P^{\circ j}\circ C .
+\]
+Here $C$ is concentrated in arity zero. The right module $I$ uses
+the operadic augmentation. This is the ordinary two-sided bar
+comparison \cite{Har,LV}. Indeed, on replacing $C$ by a semifree
+algebra, every level preserves the quasi-isomorphism by exact
+Schur evaluation. On the underlying graded free object the
+extra degeneracy contracts the augmented bar. Filtering by internal
+degree gives the assertion for the original differential. All
+filtrations by internal or simplicial degree below have finite
+diagonals by connectivity.
+
+We start with a separate reason for the one-factor vanishing.
+For a cycle $a\in C_0$ put
+\[
+  U_a b=2a(ab)-a^2 b,\qquad
+  b\star c=(ba^2)c+b(a^2c)-(bc)a^2.
+\]
+Write $C^{(a^2)}$ for this homotope complex.
+
+\begin{proposition}\label{pr:homotope}
+The map $U_a\colon C^{(a^2)}\to C$ is a dg Jordan homomorphism
+and $\LL Q(U_a)=0$ in $D(k)$, naturally in the pair $(C,a)$.
+\end{proposition}
+\begin{proof}
+The quadratic fundamental formula $U_aU_bU_a=U_{U_a b}$
+\cite[eq.~(2)]{McQ}, applied to a formal unit and polarized in $b$,
+gives $U_a(b\star c)=(U_a b)(U_a c)$. For the product identity
+first replace $a$ by $1+ta$. The operator then has identity
+constant term and is invertible over formal power series. Hence
+the new product is Jordan. Extracting the coefficient of $t^6$
+in the polarized Jordan identity proves the result for $a$.
+These are identities of operations with an even parameter, so
+graded evaluation gives the required Koszul version.
+
+Adjoin a free constant $x$ to $P$ and denote the resulting operad
+by $P_x$. The inclusion $i$ and the map $\phi$ using the product
+$\star$ with parameter $x$ satisfy
+\[
+       i(p)(u,\ldots,u)=u\phi(p)\qquad(p\in P),\qquad u=U_x.
+\]
+As a left $P$-module $P_x=P\circ(I\oplus kx)$, by collecting the
+constant leaves. Extension of a right module $M$ to
+$M_x=M\circ_P P_x$ is exact, since its underlying sequence is
+$M\circ(I\oplus kx)$, and it preserves projectives by exact
+restriction. Consequently the comparison
+\[
+        B_\bullet(I,P,C)\longrightarrow B_\bullet(I_x,P_x,C)
+\]
+is a quasi-isomorphism, with $x$ acting by $a$ in the target.
+Indeed the extended standard right-module bar resolution of $I$
+and the standard resolution of $I_x$ are projective resolutions
+of the same module. Their augmentation-compatible comparison
+is a homotopy equivalence before evaluation on $C$.
+
+On the bar of $C^{(a^2)}$ compare the map using $i,U_a$ at
+the bottom with the map using $\phi$ and the identity at the
+bottom, and composing the extended outer coefficient with $u$.
+In simplicial degree $j$, insert one level of $u$ on every wire
+after the first $l$ levels, $0\leq l\leq j$. Use $i$ above the
+cut and $\phi$ below it. The endpoint faces are the two specified
+maps. Adjacent contractions agree by the displayed intertwining
+identity. All other faces and degeneracies commute past the cut
+by associativity and preservation of identities. The alternating
+sum over $l$ gives a homotopy on normalized bars. The second
+map is zero since $2x(xv)-x^2v$ comes from ternary operations
+killed by the right augmentation on $I$. Cancelling the comparison
+quasi-isomorphism proves the assertion.
+\end{proof}
+
+For a strict unit take $a=1$. The homotope has the original product
+and $U_1=\id$, so $\LL Q(C)$ is acyclic. Taking internal homology
+first gives the same conclusion for a homology unit. To control
+mixed terms we now pass to localization.
+
+\section{Operations over one old generator}\label{sec:parameters}
+Let $R=k[x]$ with augmentation $x\mapsto0$ and $F=xk[x]$.
+Power associativity identifies $F$ with the free nonunital
+Jordan algebra on one ordinary generator. For a nonempty finite
+label set $I_0$ let $\cO(I_0)$ consist of the words in the free
+Jordan algebra on $x$ and the letters $v_i$ for $i\in I_0$,
+linear in each $v_i$. Substitution at the labelled letters gives
+an operad in positive arities with unary algebra
+\[
+           U=\cO(1)=\Um(F)=k[p,q],\qquad p=L_x,\quad q=L_{x^2}.
+\]
+Indeed the module commutator identity gives $[p,q]=0$ and
+linearization of the Jordan identity in a module input gives
+\begin{equation}\label{eq:operator}
+ L_{(ab)c}=L_{ab}L_c+L_{bc}L_a+L_{ac}L_b
+                        -L_bL_cL_a-L_aL_cL_b .
+\end{equation}
+Putting $a=b=x$, $c=x^j$ gives the recursion
+$L_{x^{j+2}}=2pL_{x^{j+1}}+(q-2p^2)L_{x^j}$, with
+$L_{x^0}=\id$. On the upper triangular matrix unit in the plus
+algebra with $x=\operatorname{diag}(r,t)$ these operators act by
+$(r^j+t^j)/2$. Thus $p=(r+t)/2$, $q=(r^2+t^2)/2$ satisfy no
+polynomial relation, and $U=k[r,t]^{S_2}$. The ordered ring
+$D_0=k[r,t]$ is free of rank two over $U$. We call the roots of
+\begin{equation}\label{eq:pair}
+                     z^2-2pz+2p^2-q
+\end{equation}
+the pair of a flag. Flag actions commute, by associativity of
+substitution. Each input is a right $U$-action and the output a
+left $U$-action.
+
+\begin{lemma}\label{lem:vertex}
+The space $\cO(I_0)$ is a finite module over its input polynomial
+ring. At each geometric point of its joint support the inputs
+can be ordered and oriented as consecutive edges of a walk whose
+two ends give the output pair. In particular, if each input pair
+is repeated, all input and output roots coincide.
+\end{lemma}
+\begin{proof}
+Write $b(u,v)=uv$ and use subscripts $u,v,o$ for unary operators
+at the two inputs and the output. Suppressing the binary
+operation $b$, we obtain the identities
+\begin{equation}\label{eq:vertex}
+ \begin{split}
+ (p_o-p_v)^2&=q_u-p_u^2,\qquad
+ (p_o-p_u)^2=q_v-p_v^2,\\
+ q_o-q_v&=2p_u(p_o-p_v).
+ \end{split}
+\end{equation}
+The first follows by applying
+$[L_x,[L_x,L_u]]=-L_{[L_x,L_u]x}$ to $v$, using the inner
+derivation rule. Exchange $u,v$ for the second. Polarizing
+$[L_{x^2},L_x]=0$ gives $[L_{x^2},L_u]=2[L_x,L_{xu}]$ for
+the third. In the vertex ring put
+$a=p_u+p_v-p_o$, $b'=2p_u-a$, $c=2p_v-a$.
+The input pairs are $(a,b'),(a,c)$ and the output is $(b',c)$.
+This follows by substituting into the three equations for the
+second moments. In particular a join requires a common root,
+and $a$ is integral over the input ring by \eqref{eq:pair}.
+
+Evaluate maximal all-$x$ branches first. Each now contributes a
+unary polynomial on an edge of a binary tree on the labelled
+letters. There are finitely many tree shapes and assignments.
+For each tree, tensor the vertex rings over the common unary
+rings of the internal edges. The resulting module maps to the
+operation space by applying its decorations. This is well
+defined by \eqref{eq:vertex} in each surrounding context, and
+the sum of these maps is onto. Induction toward the output gives
+finiteness over the input variables. At a support point, a finite
+tree ring with nonzero fiber admits a point over an algebraic
+closure of the residue field. There each vertex joins the two
+walks at a common end, after reversing either if necessary.
+The unary case is the diagonal bimodule. A walk made entirely
+of loops has a single vertex, proving the last assertion.
+\end{proof}
+
+We will also use three modules in which the top of a tree is
+specified. Their input set $I_0$ may be empty. Write $T(x,I_0)$
+for the unital tensor algebra on $x$ and the labelled letters.
+Use the subscript $\mathrm{ml}$ for the component linear in each
+label over both factors together. Define
+\[
+ \cL(I_0)=T(x,I_0)_{\mathrm{ml}},\quad
+ \cM(I_0)=\cO(I_0\sqcup\{*\}),\quad
+ \cW(I_0)=\big(T(x,I_0)\otimes T(x,I_0)^{\op}\big)_{\mathrm{ml}} .
+\]
+They are right $\cO$-modules in the labelled slots. For word
+spaces a substitution uses the expansion of the Jordan word by
+symmetrized multiplication. In $\cM$ the distinguished slot $*$
+has its own right $U$-action. In $\cL$ the last gap has a right
+$k[x]$-action. The two gaps at the marked position in $\cW$ give
+a right $D_0$-action.
+
+\begin{lemma}\label{lem:gaps}
+For fixed letters and their order on either side of a marked
+position, the word space has polynomial coordinates given by
+the powers of $x$ in its gaps. Start at the marked position with
+gap $u_0$ and read the letters $i_1,\ldots,i_l$ outwards.
+The successive gap variables obey
+\begin{equation}\label{eq:gaps}
+           u_j=2p_{i_j}-u_{j-1},\qquad
+           q_{i_j}=(u_{j-1}^2+u_j^2)/2.
+\end{equation}
+These equations give a presentation of the word summand as a
+cyclic module over the input and initial gap variables. The same
+statement applies to one word read from its last gap.
+\end{lemma}
+\begin{proof}
+A word with specified intervening powers of $x$ is a monomial
+in the gaps. Inserting $L_x$ or $L_{x^2}$ at a letter averages
+the adjacent powers of degree one or two. The first equations
+are an invertible triangular linear change from the gaps to
+the initial gap and the $p_{i_j}$. The second eliminate the
+$q_{i_j}$. Hence there are no further relations in the summand.
+\end{proof}
+
+\section{The derived tensors along a chain of partitions}\label{sec:flags}
+Let $T$ be an ordinary unital Jordan algebra graded by nonnegative
+counts of a finite set of labels $I_0$, with zero component $k1$
+and finite multilinear pieces $T_C$ for all subsets $C$.
+Let $N=R\otimes T_{>0}$, with $x$ acting by scalar multiplication,
+so $F\oplus N$ is the augmentation ideal of $R\otimes T$.
+We keep each label once in total. For label $i$ denote by $z_i$
+the map multiplying each entry of multidegree $\nu$ by $x^{\nu_i}$.
+These maps commute. On the multilinear part they define an
+action by the polynomial ring in the $z_i$.
+
+In positive label counts, $\LL Q(F\oplus N)$ is the normalized
+bar $B(I,\cO,N)$, where the unary action on the top is
+$p=q=0$. For the special envelope, the Beck envelope and the
+tensor of the special envelope with its opposite, the respective
+tops are $\cL,\cM,\cW$. We justify these identifications.
+An ideal complement of a split algebra over $F$ is an
+$\cO$-algebra, since evaluating old branches leaves precisely
+the labelled operations. Resolve $N$ by positive-label semifree
+$\cO$-cells. The extension by $F$ is then a semifree Jordan
+resolution, because on free cells the resulting algebra is free
+on $x$ and those cells. In positive count its indecomposables
+kill nonunary operations and positive old multipliers. Its
+special envelope on a free level is the tensor algebra. Its
+Beck envelope is the part linear in the extra letter $*$,
+by mapping into split null extensions. These observations give
+the four top modules. The free-algebra extra degeneracy and the
+filtration by internal degree as in Section~\ref{sec:homotope}
+identify their bars with the corresponding evaluations, including
+the faces evaluating the multiplication in $N$.
+
+\begin{lemma}\label{lem:support}
+Assume $I_0$ is nonempty. For the indecomposable top the whole
+multilinear homology is finite dimensional and each $z_i$ acts
+nilpotently. For the top $\cL$ the support of the multilinear
+homology satisfies $z_i=u_0$ for every $i$, with $u_0$ the last
+gap. For $\cM$ and $\cW$ it satisfies $z_i\in\{r,t\}$ at every
+geometric point, using the ordered extension at $*$ for $\cM$.
+In these support assertions equality is required at points only.
+\end{lemma}
+\begin{proof}
+A bar simplex determines a chain of partitions of the labels.
+A bottom block contains the labels of one input in $N$.
+An upper block groups the lower blocks fed into an operation.
+Filter by the number of strict coarsenings. A face either
+preserves that number or decreases it. Given a strict chain
+$\pi_0<\cdots<\pi_l$, write
+$U_\pi=\bigotimes_{C\in\pi}U_C$ and
+\[
+  G(\rho,\pi)=\bigotimes_{B\in\rho}
+      \cO\big(\{C\in\pi:C\subseteq B\}\big),\qquad
+  N_\pi=\bigotimes_{C\in\pi}(k[\xi_C]\otimes T_C).
+\]
+With top $M$, the associated term, shifted by $l$, computes
+\begin{equation}\label{eq:edges}
+  M(\pi_l)\qt_{U_{\pi_l}}G(\pi_l,\pi_{l-1})\qt_{U_{\pi_{l-1}}}
+      \cdots\qt_{U_{\pi_1}}G(\pi_1,\pi_0)\qt_{U_{\pi_0}}N_{\pi_0}.
+\end{equation}
+For $l=0$ retain just the two ends. For $M=I$ the top partition
+has one block. The formula follows by grouping consecutive equal
+partitions. Each such run is exactly a two-sided unary bar.
+Strict bottom and top actions and composition of two strict
+arrows lower the filtration. One may first use unnormalized
+bars and the idempotents of the finite partition set. Their
+span is a product of fields, so normalization introduces no
+other derived terms.
+
+Give each end of every edge independent variables $p^\pm,q^\pm$.
+Take the external tensor over $k$ of node and end modules and
+use on each edge the bimodule Koszul resolution of the diagonal
+on $p^+-p^-,q^+-q^-$. This computes \eqref{eq:edges} even when
+individual node actions have torsion. Indeed the bimodule bar
+and Koszul resolutions are homotopy equivalent free resolutions.
+Tensoring their homotopies first on the disjoint edges and then
+with the node modules preserves the homotopy identities.
+No positive edge Tor has been discarded.
+
+The resulting finite complex has finite modules over the joint
+polynomial ring by Lemmas~\ref{lem:vertex} and \ref{lem:gaps}.
+On a bottom block $C$ the actions are $p_C=\xi_C$, $q_C=\xi_C^2$
+and $z_i=\xi_C$ for $i\in C$. The support of homology lies in
+the support of the nodes with both ends of every edge matched,
+since Koszul insertion null-homotopes the differences. At a
+point the pair in every bottom block is repeated. Going upwards,
+Lemma~\ref{lem:vertex} forces a common repeated value within each
+successive block.
+
+At the top $I$ the common value must be zero. All variables are
+then zero and the finite homology modules have finite length
+over the polynomial ring. For $\cL$, \eqref{eq:gaps} propagates
+the last gap through every letter. For $\cM$ the only possible
+walk has one distinguished edge $\{r,t\}$ together with loops,
+so every loop lies at $r$ or $t$. For $\cW$ apply the gap
+calculation on each side. The filtration has at most $|I_0|-1$
+strict steps. On the finite Koszul homology for a fixed chain,
+some power of $z_i-u_0$ for $\cL$, or of $(z_i-r)(z_i-t)$
+for the two other word and module tops, vanishes. These
+polynomials only use endpoint and label variables. The
+annihilation by a power therefore persists on restriction of
+scalars and through the finite filtration. Finite dimensionality
+for the first top passes to the abutment as well.
+\end{proof}
+
+For instance a single mark with $T=k[v]$ gives
+$k\qt_{k[p,q]}k[\xi]$ at the indecomposable top. Its Koszul
+complex has a degree-one cycle $\epsilon_q-\xi\epsilon_p$
+and its multiples by $\xi$ are boundaries. Thus one copy of
+$k$ survives in each of degrees zero and one. Testing only the
+ordinary intersection of the parameter supports would miss
+one of these groups.
+
+\section{Localizing a central scalar}\label{sec:local}
+Let $Y$ be a connective unital dg Jordan algebra over $R=k[x]$
+with $R$-bilinear product and $R$-linear differential. Fix a
+unital $R$-algebra augmentation $Y\to k$ at $x=0$. Write
+$Y_+$ for its kernel and $Y_s=R[s^{-1}]\otimes_R Y$ when
+$s(0)\ne0$. Put
+\[
+        s^{(2)}=s(r)s(t)\in k[r,t]^{S_2}=U.
+\]
+The map $F\to Y_+$ defines right actions of $k[x]$ on $\Sp(Y_+)$
+and $U$ on $\Be(Y_+)$ by using resolutions under $F$. Below,
+localization in square brackets is flat extension of complexes
+for these right actions. No centrality in the whole envelope is
+required.
+
+\begin{theorem}\label{th:loc}
+The natural map of ideals $Y_+\to(Y_s)_+$ induces equivalences
+\begin{align*}
+ \LL Q(Y_+)&\longrightarrow\LL Q((Y_s)_+),\\
+ \Sp(Y_+)[s^{-1}]&\longrightarrow\Sp((Y_s)_+)[s^{-1}],\\
+ \Be(Y_+)[(s^{(2)})^{-1}]&\longrightarrow
+                       \Be((Y_s)_+)[(s^{(2)})^{-1}].
+\end{align*}
+These assertions allow torsion in the underlying $R$-module of $Y$.
+\end{theorem}
+\begin{proof}
+Normalize $a=s/s(0)$. We use an augmented unital dg Jordan
+$R$-algebra $T\onto Y$ which is a quasi-isomorphism and is
+graded free over $R$ on a free graded $R$-module. To construct
+one, take generators on degree-zero augmentation elements and
+disk pairs on every positive-degree element, with the lower
+generator mapping to its differential. Send the scalar ring by
+its action on the unit. Adjoin cells successively on homogeneous
+cycles in the projection kernel starting in degree zero. The
+resulting graded algebra has the form
+$R\otimes_k F^u_{\J}(W)$ with $W$ connective and all generators
+of augmentation zero. Localization is flat, so $T_s\to Y_s$
+is still an equivalence. The splittings over $k$ imply the
+same for their augmentation ideals.
+
+For the three functors one can use the free simplicial resolution
+under $F$, from the adjunction with free functor
+$C\mapsto F\amalg F_{\J}(C)$. This computes the derived functors
+over $k$, since $F$ is free. More explicitly, each free level
+followed by any of the three functors is a Schur construction
+on complexes, using the marked letter for the Beck envelope.
+It preserves quasi-isomorphisms. On a relative semifree input
+the underlying graded free resolution contracts after augmentation
+by the extra degeneracy, levelwise compatible with the old right
+actions. The internal-degree filtration proves the comparison on
+complexes. The same proof identifies this model with the four
+bars of Section~\ref{sec:flags} on graded split inputs, by
+evaluating both on a split-ideal semifree replacement. We use
+this model since the differentials below need not preserve an
+ideal complementary to $F$.
+
+Adjoin central variables by the two commutative dg scalar
+extensions
+\[
+ \begin{array}{ll}
+   D=T\otimes_R(R[v]\otimes\Lambda(w)),&
+       |v|=0,\quad |w|=1,\quad dw=v,\\
+   D'=T\otimes_R(R[u]\otimes\Lambda(y)),&
+       |u|=0,\quad |y|=1,\quad dy=a(1+u)-1 .
+ \end{array}
+\]
+The degree-zero variables are closed. All new variables have
+augmentation zero. Define $\phi\colon D\to D'$ to be the
+identity on $T$ with $\phi(v)=au+(a-1)$ and $\phi(w)=y$.
+This maps to the localization arrow $T\to T_s$ by putting
+$v=w=0$ on the left and $y=0$, $u=a^{-1}-1$ on the right.
+Both vertical maps are quasi-isomorphisms. For every $R$-module
+$M$ multiplication by $v$ on $M[v]$ is injective with cokernel
+$M$. Likewise multiplication by $az-1$ on $M[z]$ is injective
+by comparing coefficients from the constant term upwards, with
+cokernel $M\otimes_R R[a^{-1}]$. Take $z=1+u$ and apply the
+two-column calculation in each internal degree of $T$.
+
+It remains to compare the three functors on $\phi$ for the
+augmentation ideals. Filter each simplicial complex increasingly
+by the total count of new central letters in its algebra inputs.
+The product faces preserve count on nonzero terms. The term
+$a-1$ in $\phi(v)$ or $dy$ decreases it. At exact count $m$
+the comparison is $v\mapsto au$, $w\mapsto y$. For $m=0$ it
+is the identity. For $m>0$ filter further by internal degree
+and first compute simplicial homology on the graded inputs with
+internal differentials omitted.
+
+At this stage polarize all occurrences of $W$ and of the two
+new variables by separate ordinary labels. The graded input is
+the augmentation ideal of $R$ tensored with a unital labelled
+algebra in the sense of Section~\ref{sec:flags}, more precisely
+\[
+      \big(R\otimes_k
+          (F^u_{\J}(\text{old labels})\otimes_k
+                   k[\text{central labels}])\big)_+ .
+\]
+Each multilinear piece is finite by the finite number of trees
+on a fixed label set. The comparison after renaming is
+$\prod_{i\in I_v}a(z_i)$ where $I_v$ records the labels placed
+on $v$. For the top $I$ all these factors are invertible by
+nilpotence. For $\cL$ invert $s$ at the final gap, and for
+$\cM$ invert $s^{(2)}$ at the distinguished input. On each
+strict chain of partitions, Lemma~\ref{lem:support} then makes
+every $a(z_i)$ a unit on homology. Indeed a kernel or cokernel
+of multiplication on one of the finite modules would have
+support where $a(z_i)=0$, which has just been excluded. In the
+last case it suffices to test after the faithfully flat ordered
+extension. Finite filtrations give the comparison for the full
+multilinear component.
+
+Tensoring with the graded label spaces and taking signed
+coinvariants recovers each original homogeneous component.
+The map commutes with the required permutations, so exactness
+applies also to repeated odd letters. Internal-degree filtrations
+have finite diagonals. The initial increasing filtration by the
+count of new letters can be unbounded even in degree zero.
+Induct on its finite stages and take their exact union.
+This proves the three comparisons.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:excision}]
+First let $A$ have a strict unit. The unitization of $A\times B$
+is the augmented algebra $Y=A\times B^+$, where $B^+=k1\oplus B$.
+Let $x$ act by the identity on $A$ and by zero on $B^+$.
+The augmentation is the projection of $B^+$ onto $k$.
+For $s=1-x$ the localized algebra is $B^+$, so the first
+comparison in Theorem~\ref{th:loc} is precisely the projection
+of the theorem. It has the indicated section.
+
+For general $A$ take the split kernel of the map of normalized
+Jordan bars on $A\times B\to B$. Filter by simplicial degree.
+Internal homology is the same split kernel on the graded pair
+$H_*A,H_*B$ by K\"unneth and exact Schur evaluation. The strict
+case now gives zero on the next page separately in each internal
+degree. Finite diagonals prove the assertion, with auxiliary
+gradings preserved throughout.
+\end{proof}
+
+\begin{corollary}\label{cor:partial}
+Let $e$ be a unit of $H_0 A$ acting as the identity through
+homological degree $d\geq0$. For the homotopy fiber $K$ of
+$\LL Q(A\times B)\to\LL Q(B)$ one has
+\[
+ H_i K=0\quad(i\leq d),\qquad
+ H_{d+1}K\cong Q(H_*A)_{d+1}
+             \cong\ker(L_e\mid H_{d+1}A).
+\]
+\end{corollary}
+\begin{proof}
+In internal degrees at most $d$ the first page just used agrees
+with that for the truncated graded first algebra $H_*A/H_{>d}A$.
+This algebra is unital, so these rows vanish on page two.
+At total degree $d+1$ only the term in simplicial degree zero
+survives, and the first face quotient is the space of ordinary
+indecomposables of the first algebra. Every possible higher
+source lies in a vanished row. For the last equality use Peirce
+decomposition for $e$ with eigenvalues $0,1/2,1$ \cite{Mc}.
+Both nonzero eigenspaces are products with $e$. Products of
+two lower degrees lie in the one space. A degree-zero factor
+annihilates the zero space and preserves the other two. This
+gives the stated natural identification.
+\end{proof}
+
+For every $d$ the algebra $k\times Z(k[d+1])$ with $B=0$
+attains the first possible failure. Here $Z$ denotes zero
+multiplication. The theorem also applies when the graded homology
+has local units for all finite homogeneous lists. Each such list
+and a common idempotent generate a unital graded subalgebra in
+its Peirce one space. These subalgebras form a directed system.
+The normalized relative bar commutes with its filtered union,
+so internal homology first gives the result as before.
+
+\section{The two distinct roots of a module input}\label{sec:distinct}
+For a unital associative algebra $S'$ a bimodule becomes a
+Jordan module over the symmetrization $(S')^{(+)}$ by averaging its left and right
+actions. On a Jordan cofibrant model $C$ this gives
+\begin{equation}\label{eq:kappa}
+ \kappa\colon\Um(C)\longrightarrow\Us(C)\otimes\Us(C)^{\op},
+ \qquad
+ L_c\longmapsto\frac{\iota(c)\otimes1+1\otimes\iota(c)^{\op}}2 .
+\end{equation}
+On free algebras it gives the top module comparison
+\[
+          \cM(I_0)\otimes_U D_0\longrightarrow\cW(I_0),
+          \qquad m\otimes a\longmapsto\kappa(m)a .
+\]
+Here extension is at $*$ and the other input variables act
+unchanged. We need this comparison on the open set $r\ne t$.
+The following local computation keeps the scheme structure
+of all the repeated pairs in the other inputs.
+
+\begin{lemma}\label{lem:completion}
+At a geometric point with $r=\alpha$, $t=\beta$,
+$\alpha\ne\beta$, suppose the other input pairs are all
+$\{\alpha,\alpha\}$ or $\{\beta,\beta\}$. The displayed map
+is an isomorphism on completions at that point of the ring of
+input variables and the ordered distinguished pair.
+\end{lemma}
+\begin{proof}
+Work over the geometric residue field. Both modules are finite
+by Lemmas~\ref{lem:vertex} and \ref{lem:gaps}. The ordered
+extension at the distinguished pair gives an isomorphism on the
+chosen completed local rings, since the two roots of
+\eqref{eq:pair} are simple there. For the word space,
+\eqref{eq:gaps} forces the letters with residue $\alpha$ into the
+first factor and those with residue $\beta$ into the second.
+For each ordering within these two sets the summand is cyclic
+on the word with empty gaps, with all its relations given by
+\eqref{eq:gaps}. These finite presentations persist on completion.
+
+For the source, complete each $\cO(C)$ for a nonempty subset
+$C\subset I_0\sqcup\{*\}$ in the prescribed input variables.
+A set not containing $*$ with both colors has zero completion,
+by the walk criterion and Nakayama's lemma. For a nonempty
+monochromatic set of color $\gamma$ the only possible output
+is $\{\gamma,\gamma\}$. For a set containing $*$ it is
+$\{\alpha,\beta\}$. On disjoint sets multiply the completed
+modules by the actual Jordan operation, declaring products with
+a repeated label zero. These products extend by continuity
+because a power of either input maximal ideal maps into the same
+power for the union.
+
+The old scalar algebra acting on these modules extends from
+$k[x]$ to
+\[
+                k[[x-\alpha]]\times k[[x-\beta]] .
+\]
+To justify this assertion, on each finite fiber the output
+maximal ideal acts nilpotently by the unique output support.
+Thus some power sends the completed module into its input
+maximal ideal times the module. Iterating gives continuity.
+For a polynomial $h$, the action of $L_{h(x)}$ is the mean
+of $h$ at the two output roots, by the unary recursion.
+The ordered root ring is finite over the symmetric one, so
+vanishing to increasing orders at the two residues gives
+convergence also at a repeated output. Explicitly, the power sum
+of order $m$ of two shifted roots is a polynomial in their sum
+and product in the $\lceil m/2\rceil$th power of the maximal ideal,
+by the two-term recursion. Chinese remaindering
+gives the stated extension. The Jordan identities persist by
+continuity from polynomial inputs.
+
+Put $h_\alpha=(1,0)$ and $h_\beta=(0,1)$ in the completed
+scalar algebra. A pure component of color $\gamma$ has $h_\gamma$
+as unit and is killed by the other idempotent. The components
+containing $*$ form a square-zero module on which each idempotent
+acts by $1/2$. For a pure element $a$ let $A_a=2L_a$ on this
+module. For $a,b$ of the same color and $c$ of the other color,
+\begin{equation}\label{eq:half}
+       A_{ab}=(A_aA_b+A_bA_a)/2,\qquad [A_a,A_c]=0 .
+\end{equation}
+For the first formula use \eqref{eq:operator} with the third
+input the corresponding unit. For the second use the cyclic
+commutator relation with that unit, $a,c$.
+
+Define the inverse on a word by acting on $*$ with the
+$A_{v_i}$ in its prescribed order, using opposite order on the
+second side. At each occurrence of $x$ use $A_{xh_\gamma}$ on
+the corresponding side. Opposite actions commute. On $*$ the
+initial gap actions are $r,t$, by the mean formula in the
+chosen ordering. Inserting $L_x$ at $v_i$ averages the two
+adjacent gap actions by \eqref{eq:half}, since
+$xv_i=(xh_\gamma)v_i$. Inserting $L_{x^2}$ averages their
+squares, since $A_{x^2h_\gamma}=A_{xh_\gamma}^2$. In order
+outwards from $*$ these identities are precisely
+\eqref{eq:gaps}, also on occupied gaps. Hence the inverse
+prescription respects the finite cyclic presentations and
+extends continuously to their completions.
+
+Under \eqref{eq:kappa}, $A_{v_i}$ adds the letter on its assigned
+side only, because the other assignment has zero completed
+fiber. Likewise $A_{xh_\alpha}$ and $A_{xh_\beta}$ insert the
+selected gap variable, since the other idempotent component
+vanishes there. Thus the composite on words is the identity. Conversely
+follow a Jordan tree from $*$ to its output. Every off-path
+branch with extra labels is pure or zero. An old branch separates
+into its two scalar components. Formula~\eqref{eq:half} expands
+each pure action into its symmetrized word, giving the other
+composite on every polynomial tree. Density proves it on the
+completion.
+\end{proof}
+
+\begin{proposition}\label{pr:distinct}
+For $Y$ as in Theorem~\ref{th:loc}, let $C\to Y_+$ be a
+semifree replacement under $F$. Put $D'=D_0[(r-t)^{-1}]$.
+The map of complexes
+\begin{equation}\label{eq:disc}
+   \Um(C)\otimes_U D'
+       \longrightarrow
+  \big(\Us(C)\otimes\Us(C)^{\op}\big)\otimes_{D_0}D',
+   \qquad m\otimes a\longmapsto\kappa(m)a
+\end{equation}
+is a quasi-isomorphism.
+\end{proposition}
+\begin{proof}
+Take the free graded $R$-model $T$ of Theorem~\ref{th:loc}
+and the free simplicial construction under $F$. Filter by
+internal degree to compute first with zero internal differential.
+The ideal at that stage is the split graded input
+$F\oplus(R\otimes F_{\J}(W))$. Polarize a multidegree of $W$
+into distinct ordinary labels. The cone of the comparison on
+this coefficient is the bar of Section~\ref{sec:flags} with the
+cone of the top module map. Both scalar extensions in
+\eqref{eq:disc} are flat.
+
+In each strict partition term use the full diagonal Koszul
+resolutions. All bottom pairs are repeated, so all remaining
+inputs of the top pair are repeated. At a geometric point with
+$r\ne t$ a value different from both $r,t$ on one of those
+inputs kills both top modules, by the walk and gap criteria.
+At all other matched points Lemma~\ref{lem:completion} kills
+the top cone after completion and hence after localization,
+by faithful flatness. An isomorphism at the top remains one
+after the external tensor over the field and the bounded free
+diagonal complexes. Localizing the resulting complex at the
+full point preserves this conclusion. The unmatched points
+give zero homology by the Koszul homotopies. Finite modules
+over the joint polynomial ring localized at $r-t$ are detected
+at geometric closed points, so the cone is acyclic on every
+strict chain. For the empty label set the map is the identity
+on $D'$. Exact signed coinvariants, the finite filtration by
+strict steps, and the finite internal diagonals finish the proof.
+\end{proof}
+
+\section{Decomposition of the envelopes}\label{sec:decomp}
+We first recall how the unital and nonunital versions agree on
+an augmentation ideal. For a unital character $f\colon Y\to k$
+one has
+\begin{equation}\label{eq:unitize}
+     \Sp^u(Y)\simeq\Sp(\ker f),\qquad
+     \Be^u(Y)\simeq\Be(\ker f).
+\end{equation}
+A map or a module action on the ideal extends uniquely by making
+the unit act as the identity. In the module case the extension
+is the unitization of the split null extension. This argument
+can be made on a unital semifree replacement, whose augmentation
+ideal is semifree after subtracting the scalar value of each
+degree-zero generator. The change of generators is triangular
+with respect to the attaching stages. In particular one unital
+model works for several characters. For $Y=C^+=k1\oplus C$ the
+two formulas hold for the formal augmentation.
+
+Both envelopes preserve weak equivalences between cofibrant
+inputs. For the special functor this follows from the adjunction
+with the plus construction. For the module functor take the
+part linear in a new letter of the free extension. This extension
+is a left Quillen functor to the category under the free algebra
+on the letter, and that part is a natural summand. These arguments
+apply to the unital versions as well. The free simplicial models
+compute the derived functors as in Theorem~\ref{th:loc}. In
+particular the homology in degree zero is the corresponding
+ordinary envelope of the zeroth homology, by the degree-zero
+coequalizer presentation.
+
+\begin{proof}[Proof of Theorem~\ref{th:envelope} for strict products]
+First suppose $Y_1,Y_2$ each admit a unital augmentation.
+On $Y=Y_1\times Y_2$ give $x$ the central action of the
+idempotent $c=(1,0)$ and augment through $Y_2$. Work on a
+unital semifree model under $k[x]$, which exists by adjoining
+free generators and successive cells. Its augmentation ideal
+is a semifree model under $F$. Right multiplication by
+$\iota(c)$ on the homology of $\Sp^u(Y)$ is idempotent. On the
+homology of $\Be^u(Y)$ the two right operators $p,q$ both
+equal $L_c$, since $c^2=c$ in degree zero. This operator has
+eigenvalues among $0,1/2,1$ by the Peirce polynomial
+$L_c(2L_c-1)(L_c-1)=0$.
+
+Apply Theorem~\ref{th:loc} with $s=1-x$. On the special side the
+localized homology is precisely the right zero eigenspace.
+On the module side $s^{(2)}=(1-r)(1-t)=1-2p+2p^2-q$ takes
+values $1,0,0$ on the three eigenspaces in increasing order.
+Localization therefore selects precisely the right zero
+eigenspace here as well. Since $Y_s=Y_2$, the theorem identifies
+both selected spaces by the actual projection with the homology
+of the corresponding unital envelopes of $Y_2$. Interchange
+the factors and use $1-c$ to identify the right one eigenspaces
+with the envelopes of $Y_1$. This change of scalar uses
+\eqref{eq:unitize} for the other augmentation. The maps on the
+common unital object are induced by its two projections.
+For the special envelope these two comparisons exhaust the
+homology and give an algebra equivalence.
+
+It remains to compute the half eigenspace in $\Be^u(Y)$.
+Apply Proposition~\ref{pr:distinct}. On homology, extending to
+$D'$ removes the zero and one eigenspaces since
+$(r-t)^2=4(q-p^2)$. On the half eigenspace the equations
+$r+t=1$, $rt=0$ give the two orders $(1,0)$ and $(0,1)$.
+On the special tensor product the two variables act on the
+right by the two copies of $\iota(c)$. By the special decomposition
+the order $(1,0)$ selects exactly
+$\Sp^u(Y_1)\otimes\Sp^u(Y_2)^{\op}$. Reading this summand in
+\eqref{eq:disc} identifies the half eigenspace via the actual
+double action and the two projections. The latter map sends
+$L_c$ to $1/2$, so kills both integral eigenspaces. The product
+of all three maps is a dg algebra map inducing an isomorphism
+on homology. This proof uses right eigenspaces first. Centrality
+on homology now follows from the algebra decomposition.
+
+For arbitrary strictly unital inputs use their separate unital
+free simplicial resolutions. Each free level admits an augmentation
+sending its generators to zero. The equivalence just proved
+is given by projections and \eqref{eq:kappa}, which commute with
+all faces regardless of whether they preserve those augmentations.
+For the realization, apply the free simplicial construction once
+more to the product in each level. In a fixed new simplicial
+degree the resulting envelopes depend functorially on the
+underlying complex. The original pair of resolutions has linear
+extra degeneracies, which also contract its levelwise product
+to the original product. Applying the fixed-degree functor
+preserves these identities. The same is true of the synchronized
+tensor of the two target functors. Normalization and the shuffle
+equivalence for tensor products now give the desired comparison
+for $Y_1,Y_2$. All totalizations have finite diagonals. Iteration
+also gives the decomposition for any nonempty finite product,
+with one mixed factor per unordered pair.
+\end{proof}
+
+\subsection{Passing from strict units to homology units}
+For strict $A$ apply the preceding proof to $(A\times B)^+\cong
+A\times B^+$ and to $A^+\cong A\times k$. In particular
+\[
+   \Sp(A)\simeq\Sp^u(A)\times k,\qquad
+   \Be(A)\simeq\Be^u(A)\times k\times\Sp^u(A).
+\]
+Here $\iota(1_A)$ selects the first special factor and $L_{1_A}$
+has values $1,0,1/2$ on the three Beck factors. The polynomial
+$2L_{1_A}^2-L_{1_A}$ selects the first one. For an idempotent
+central on homology, derived localization has homology the
+corresponding summand with its projection map \cite{BCL}.
+This proves \eqref{eq:products} for strict $A$, with
+$D\simeq\Sp^u(A)$ and $P_1\simeq\Be^u(A)$.
+
+\begin{lemma}\label{lem:central}
+If $e$ is a homology unit of $A$, then $\iota(e)$ in $\Sp(A)$
+and $2L_e^2-L_e$ in $\Be(A)$ are central on the entire homology
+of the respective envelopes.
+\end{lemma}
+\begin{proof}
+In a free simplicial resolution choose a cycle $c$ representing
+$e$ and its generator $c_0$ in simplicial degree zero. The unique
+total degeneracy of $c_0$ gives compatible representatives in
+every degree, obtained by iterating free generators. They are
+compatible with faces by the free--forgetful identities. Use
+these cycles for the indicated operations. Left and right
+multiplication give commuting endomorphisms preserving the
+filtration by simplicial degree. Normalized shuffle multiplication
+by a simplicial degree-zero element uses just these total
+degeneracies.
+
+On taking internal homology first, the simplicial complex is
+the free construction on $H_*A$. On page two the actions of
+each pair coincide by the strict result applied to this graded
+algebra with zero differential. Their difference therefore
+strictly lowers the finite homology filtration in each degree.
+On the other hand left and right multiplication on homology
+are commuting idempotents. Their difference is diagonalizable
+with eigenvalues among $0,1,-1$. A nilpotent difference of this
+kind is zero, proving the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:envelope}]
+For the special and Beck targets coming from $A$ in
+\eqref{eq:products}, take in each free simplicial degree the
+direct limit under repeated right multiplication by the chosen
+cycle of Lemma~\ref{lem:central}. For the mixed target use its
+special cycle on the first tensor factor. Map into the initial
+terms by projections and \eqref{eq:kappa}, leaving the $B$ factors
+unchanged. These are maps of simplicial complexes. Filtered
+unions and, more generally, filtered colimits are exact over $k$
+and commute with normalization. On total homology each limit
+therefore takes the image of the corresponding idempotent and
+the map to the limit is the projection. By Lemma~\ref{lem:central}
+and central localization \cite{BCL}, these are precisely the
+homology spaces and maps for the proposed algebra localizations.
+
+Take the comparison cone in the normalized simplicial direction,
+shifting the source up one simplicial degree. Filter by that
+degree and take internal
+homology. All operations are now evaluated on the graded pair
+$H_*A,H_*B$, including the two projections, the right multiplications
+and the double action, by exactness and K\"unneth over $k$.
+The first input has a strict unit, so the next page is zero
+by the strict case. Finite diagonals show the cone is acyclic.
+The maps of associative algebras into the localized factors
+therefore induce homology isomorphisms. Their definitions depend
+only on $e$ and are natural for maps preserving this class.
+If $H_*A=0$, the two localizations at zero are acyclic and the
+maps reduce to the identities on the $B$ factors.
+\end{proof}
+
+\section{The half-action and its multiplication fiber}
+For a nonunital Jordan input $C$, augment the second tensor
+factor in \eqref{eq:kappa}. This gives the derived half-action
+$\theta_C\colon\Be(C)\to\Sp(C)$, induced on a cofibrant model
+by $L_c\mapsto\iota(c)/2$. Write
+\[
+        \Delta_C=\fib\big(\Sp(C)\qt_{\Be(C)}\Sp(C)
+                                \longrightarrow\Sp(C)\big).
+\]
+Vanishing of $\Delta_C$ is the homological epimorphism property.
+
+\begin{corollary}\label{cor:half}
+Under the hypotheses of Theorem~\ref{th:excision}, for $X=A\times B$
+the half-action on the source of \eqref{eq:products} is
+\[
+     (u,v,w)\longmapsto
+               \big((\id_D\otimes\aug_B)w,\ \theta_B(v)\big).
+\]
+There are no off-diagonal components of $\Delta_X$, and its
+diagonal components are $D\otimes s\LL Q(B)$ and $\Delta_B$.
+In particular $\theta_A$ is a homological epimorphism.
+\end{corollary}
+\begin{proof}
+The formula follows by composing the double action with the
+two projections and the formal augmentation of the second
+special factor. Derived tensors over a finite product separate
+by the orthogonal idempotents, as one can see by resolving
+modules in their own factors. For the first diagonal this gives
+\[
+    D\qt_{D\otimes\Sp(B)^{\op}}D
+        \simeq D\otimes\big(k\qt_{\Sp(B)^{\op}}k\big).
+\]
+Reversing the associative bar identifies the last scalar bar
+with that for $\Sp(B)$. Its reduced part is $s\LL Q(B)$.
+Indeed the special envelope on a semifree Jordan resolution
+is tensor semifree on the same letters. The associative bar
+projects to its suspended augmentation indecomposables by
+contracting the simplex of cuts of each expanded word of length
+greater than one, filtering by generator degree. The remaining
+linear differential is precisely the Jordan indecomposable
+differential on those letters. The other component is the
+definition of $\Delta_B$. Taking $B=0$ proves the final assertion.
+\end{proof}
+
+The mixed term in the theorem persists even for the two unital
+scalar factors. One obtains $\Sp^u(k^2)\simeq k^2$ and
+$\Be^u(k^2)\simeq k^3$. There is no direct extension to arbitrary
+infinite products by the same projections. For $k^I$ a multiplier
+$L_f$ evaluates on a pair of coordinate characters to the matrix
+with entries $(f(i)+f(j))/2$. These matrices and their finite sums
+and entrywise products have finite rank. For infinite $I$ the
+matrix of all diagonal ones and off-diagonal zeroes has infinite
+rank. Already the map on degree-zero Beck envelopes therefore
+misses an element of the proposed infinite product.
+
+\Needspace{13\baselineskip}
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{BCL} C. Braun, J. Chuang and A. Lazarev, Derived localisation of algebras
+and modules, \emph{Adv. Math.} \textbf{328} (2018), 555--622.
+\href{https://arxiv.org/abs/1505.01146}{arXiv:1505.01146}.
+\bibitem{Har} J. E. Harper, Bar constructions and Quillen homology of modules over operads,
+\href{https://arxiv.org/abs/0802.2311}{arXiv:0802.2311}.
+\bibitem{LV} J.-L. Loday and B. Vallette, \emph{Algebraic operads},
+Grundlehren der mathematischen Wissenschaften, vol.~346, Springer, 2012.
+\href{https://doi.org/10.1007/978-3-642-30362-3}{doi:10.1007/978-3-642-30362-3}.
+\bibitem{McQ} K. McCrimmon, A general theory of Jordan rings,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{56} (1966), 1072--1079.
+\href{https://doi.org/10.1073/pnas.56.4.1072}{doi:10.1073/pnas.56.4.1072}.
+\bibitem{Mc} K. McCrimmon, \emph{A Taste of Jordan Algebras}, Universitext,
+Springer, New York, 2004.
+\end{thebibliography}
+\end{document}

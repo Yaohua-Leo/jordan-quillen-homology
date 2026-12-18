@@ -1,0 +1,11 @@
+
+>>> beck_relations.py --verify
+Both marked operator rows vanish over the integers in all three syzygies.
+
+>>> native661.py --verify
+2.87 Checked all integer pairings: (53919, 61596)
+2.88 Checked all integer pairings: (53919, 61596)
+2.89 Checked all integer pairings: (105117, 61596)
+21.99 All sextic columns: 129635
+Three independent integral functionals, all four annihilator lists verified.
+All requested checks passed.

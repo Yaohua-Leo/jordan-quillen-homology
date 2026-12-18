@@ -1,0 +1,10 @@
+The chosen lower binary relations are minimal and the sextic raises rank 86 to 87.
+Type 661 columns 426 quadratic row 415 rank bound 413 kernel bound 13
+Type 76 columns 160 quadratic row 151 rank bound 151 kernel bound 9
+Type 544 columns 730 quadratic row 750 rank bound 726 kernel bound 4
+Content (5, 4, 4) dimension 1372 lowering ranks [840, 1322] gains by m=0,1,2 [3, 1, 0] total 4
+Type 643 columns 1896 quadratic row 1932 rank bound 1887 kernel bound 9
+Content (6, 4, 3) dimension 840 lowering ranks [379, 735] gains by m=0,1,2 [6, 2, 1] total 9
+Type 6511 columns 1658 quadratic row 1706 rank bound 1643 kernel bound 15
+Content (6, 5, 1, 1) dimension 1036 lowering ranks [588, 728, 931] gains by m=0,1,2 [9, 5, 1] total 15
+Verified all widths, projected independence and endpoint arithmetic. Rebuilt the genuine quadratic faces.

@@ -1,0 +1,1130 @@
+% !TeX program = xelatex
+% Standalone source. Compile with XeLaTeX until references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,enumitem,fancyhdr,needspace,etoolbox,xcolor}
+\definecolor{ink}{RGB}{25,54,78}
+\usepackage[colorlinks,allcolors=ink,unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=2pt}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sch}{\mathbb S}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+
+\newcommand{\TT}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Qr}{Q_{\mathrm r}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hQ}[1]{H^Q_{#1}}
+\newcommand{\sy}{\odot}
+\newcommand{\Bbar}{\operatorname{B}}
+\newcommand{\Ten}{\operatorname{T}}
+
+\fancyhead[L]{\small\itshape Nilpotence and Jordan two-types}
+\hypersetup{pdftitle={The nilpotence threshold for Jordan Quillen homology and central two-types},pdfauthor={}}
+\title{\vspace{-1.5em}\bfseries The nilpotence threshold for Jordan Quillen\\ homology and central two-types}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+We determine the least nilpotence class at which the third
+resolved comparison from adjoint Lie homology to suspended
+Jordan Quillen homology can fail to be injective. It is six.
+For the free nilpotent quotient the entire weight-thirteen
+obstruction changes from the fourth cokernel to the third kernel
+at that step. The calculation uses a four-term complex on
+ordinary Jordan operations and a comparison with the regular
+ideal below twice its initial weight. We also construct an
+eight-dimensional commutative associative algebra supporting
+a family of pairwise inequivalent finite-dimensional dg Jordan
+two-types indexed by the points of projective $38$-space. All
+members have the same homology algebra, with a one-dimensional
+central top in degree two.
+\end{abstract}
+
+\section{The threshold}
+Throughout, $k$ is a field of characteristic zero. We use
+nonunital Jordan algebras, and give ordinary generators weight
+one unless a different weight is specified. Write $P=\J$,
+$F(V)=F_P(V)$ and
+\[
+     I_h=F_{\geq h}(V),\qquad A_N(V)=F(V)/I_{N+1}.
+\]
+Nilpotence class at most $N$ means that every product of $N+1$
+elements vanishes for every bracketing. By cutting a tree into
+$N+1$ subtrees, the same is then true of every longer product.
+
+The external Lie algebra $\s$ acts on the Tits--Allison--Gao
+algebra $\TAG(J)$ \cite{KM,DK}. For a connective dg Jordan
+algebra $A$ take a connective semifree replacement $R\to A$ and
+form the reduced Chevalley--Eilenberg chains with trivial
+coefficients. Write $\hQ i(A)=H_i(R/R^2)$. The adjoint comparison is
+\begin{equation}\label{eq:alpha}
+ \alpha_j(A)\colon H_j\TT(A)\longrightarrow\hQ{j-1}(A),
+ \quad
+ \TT(A)=\Hom_{\s}\big(L(2),\overline C_*^{\CE}(\TAG(R);k)\big).
+\end{equation}
+Here $L(2)$ is the adjoint representation. Projection in length
+one to abelianization gives \eqref{eq:alpha} after removing one
+suspension. The comparison induced by $R\to A$ on Lie chains
+is the separate map of ordinary descent when $A$ is ordinary
+\cite{Desc}.
+
+For a partition $\lambda$, let $[\lambda]$ and $\Sch_\lambda$
+denote the Specht module and Schur functor, respectively. We
+omit commas when all parts are single digits. Define
+\begin{equation}\label{eq:G}
+      G(V)=\Sch_{661}V\oplus\Sch_{6511}V
+                      \oplus\Sch_{643}V\oplus\Sch_{544}V .
+\end{equation}
+
+\begin{theorem}\label{th:main}
+For every ordinary Jordan algebra of nilpotence class at most
+five, $\alpha_3$ is an isomorphism. For every ordinary generating
+space $V$ the maps on $A_N(V)$ satisfy
+\[
+\begin{array}{c|cc}
+ &(\coker\alpha_4)_{13}&(\ker\alpha_3)_{13}\\ \hline
+ 1\leq N\leq5&G(V)&0\\
+ N\geq6&0&G(V).
+\end{array}
+\]
+The identifications at $N\geq6$ are induced by free projection.
+Every type in \eqref{eq:G} has the same threshold.
+\end{theorem}
+
+For $V=k^3$ the four summands have dimensions $21,0,15,3$.
+The free quotient $A_6(k^3)$ has dimension
+$3+6+18+45+135+378=585$. Indeed in these weights the associative
+expansion is faithful and the reversible words on three generators
+span the special algebra \cite{Cohn,DH}. Thus this finite algebra
+detects all $39$ copies of the external adjoint on three generators
+in weight thirteen.
+
+\begin{theorem}\label{th:geometry}
+There exists an eight-dimensional commutative associative algebra
+$C$, with $C^4=0$, and a family of finite-dimensional connective
+dg Jordan algebras indexed by $\PP^{38}(k)$, with homology
+$C$ in degree zero and a central copy of $k$ in degree two.
+Distinct points give inequivalent homotopy types even after
+forgetting weights and both homology identifications. In weight
+thirteen the third kernel has dimension one and the fourth
+cokernel has dimension $38$ for every member.
+\end{theorem}
+
+The free input calculation used here is the determination in
+\cite[Theorem 1.1]{First} of the first arity of the external
+adjoint third group and its character. It supplies the space
+$G(V)$. Which part survives in a quotient depends on a
+connecting homomorphism. We compute this map by different
+methods on the two sides of the threshold. At five steps we bound
+a quotient of the space of quartic relations. At six steps we
+bound the preceding Quillen group and exhibit cycles on which
+the connecting map is zero. The determinant constituent requires
+a separate dual calculation.
+
+\section{The connecting map and a complex on ordinary inputs}
+Let $\HH$ be the right $P$-module whose value on $V$ is the
+external adjoint multiplicity in the third homology of
+$\TAG(F(V))$. Its right action substitutes ordinary Jordan
+operations in the generators. For an ordinary $C$ set
+$D(C)=\HH\circ_P C$, the quotient of evaluations by the
+relations equating substitution in an operation with multiplication
+in its arguments.
+
+\begin{proposition}\label{pr:edge}
+For a connective $A$ and $C=H_0 A$ there is a natural exact
+sequence
+\begin{equation}\label{eq:edge}
+  H_4\TT(A)\xrightarrow{\alpha_4}\hQ3(A)
+       \xrightarrow{t_A}D(C)\longrightarrow
+       H_3\TT(A)\xrightarrow{\alpha_3}\hQ2(A)\longrightarrow0 .
+\end{equation}
+For positively weighted $C$ with no weight below one,
+$D(C)_{13}=G(C_1)$ and the smaller weights are zero.
+\end{proposition}
+\begin{proof}
+Use the reduced adjoint CE complex on free inputs as a complex
+of right $P$-modules, shifting length $j+1$ to degree $j$.
+Call it $T_\bullet$. Its homology starts with $I,0,\HH$ in
+degrees $0,1,2$, where $I$ is the operadic identity sequence
+\cite{KM,First}. Abelianization gives a surjection $T_\bullet\to I$.
+Derived relative composition with $A$ is computed by the normalized
+two-sided bar. This gives the functors in \eqref{eq:alpha}, since
+the bar is evaluation on the free simplicial resolution. For a
+semifree input the augmentation comparison follows from the
+free-algebra extra degeneracy on the underlying graded algebra,
+filtered by internal degree. At each free level, quasi-isomorphisms
+are preserved by exact Schur evaluation.
+
+In the kernel bar take homology of the complex of right modules
+and of the inputs first. The first possible total degree is two,
+with zero simplicial degree and only $H_0 A$ inputs. The first
+bar face quotient is precisely $\HH\circ_P C$. No higher incoming
+differential can originate in the two vanished rows. The kernel
+homology sequence gives \eqref{eq:edge}. The free calculation
+$\HH(n)=0$ for $n<13$ and $\HH(13)(V)=G(V)$ shows that the first
+weight can use only thirteen entries of weight one. A nonunary
+balancing relation would have larger weight.
+\end{proof}
+
+Write $W_A=\im t_A$. Thus $W_A=\coker\alpha_4(A)$ as a subspace
+of $D(C)$ and $D(C)/W_A=\ker\alpha_3(A)$. Quotients of ordinary
+inputs induce surjections on $D$ by lifting each argument. By
+naturality they also induce surjections on third kernels.
+At weight thirteen the maps $A_{N+1}(V)\to A_N(V)$ act by the
+identity on $D$, so the subspaces $W_{A_N,13}$ decrease with $N$.
+
+\subsection{Root relations}
+Put $C_4(B)=\Sym^3 B\otimes B$ and
+$c(a,b,c';v)=(a\sy b\sy c')\otimes v$. With the third symmetric
+argument denoted by $z$, set
+\begin{equation}\label{eq:R}
+ R_B c(a,b,z;v)=\sum_{\cyc(a,b,z)}
+              \big((ab)\sy(zv)-z\sy((ab)v)\big).
+\end{equation}
+Its composite with multiplication $\mu\colon\Sym^2 B\to B$
+is zero by the Jordan identity. On free inputs $\ker\mu=\im R$.
+Indeed in the commutative magmatic presentation separate the two
+branches at the root. An identity below the root already vanishes
+in one branch. At the root it contributes exactly \eqref{eq:R}.
+
+Write $S=\ker R_P$ in right modules, using Cauchy powers for the
+slots, and let $S_{\rm low}$ be generated by $S(5)$ and $S(6)$.
+Let $V(B)$ and $L(B)$ denote the images of $S$ and $S_{\rm low}$
+in $C_4(B)$ after ordinary evaluation. The letter $V$ without an
+argument continues to denote the generating space.
+
+\begin{theorem}\label{th:root}
+For an ordinary algebra $B$ the third map is naturally the quotient
+\begin{equation}\label{eq:root}
+         \frac{\ker R_B}{L(B)}
+                   \longrightarrow \frac{\ker R_B}{V(B)} .
+\end{equation}
+In particular its kernel is $V(B)/L(B)$. On free inputs there is
+an isomorphism of right modules $\HH\cong S/S_{\rm low}$.
+\end{theorem}
+\begin{proof}
+Start the free right resolution of $I$ by
+\[
+                    C_4(P)\xrightarrow{R_P}\Sym^2 P
+                      \xrightarrow{\mu}P\longrightarrow I.
+\]
+Choose minimal homogeneous generators of $S$ for the next term
+and continue by free covers, possible by arity induction. Equivalently
+one may cut the root of a minimal operad resolution \cite[\S2]{Min}.
+Retain in degree three only generators of arities five and six
+and discard higher degrees. Denote this four-term complex by $L$.
+In degree three its differential has image $S_{\rm low}$.
+There are no relations in $S$ below arity five.
+
+There is a chain map $L\to T_\bullet$ over $I$. Lift the identity
+first through abelianization in degree zero. On each successive
+free generator lift its assigned boundary. The obstructions are
+zero by the degree-zero identification, the free adjoint second
+vanishing, and $\HH(5)=\HH(6)=0$, respectively. All choices
+can be made equivariantly and extended by right substitution.
+We verify its range after taking derived right indecomposables
+$M\mapsto M\circ_P^{\LL} I$.
+
+In arities at most six the map from $T_\bullet$ to $I$ induces
+isomorphisms through degree three after this operation, since
+the free adjoint homology vanishes in CE degrees two through
+four in these arities. For precision, the following are the
+multiplicity dimensions and lower bounds for the adjacent
+ranks in the labelled CE complex, computed by
+\src{low_adjoints.py}.
+\[
+\begin{array}{c|rrr|rrr}
+ n&C_3&C_4&C_5& d_3&d_4&d_5\\ \hline
+ 3&3&0&0&3&0&0\\
+ 4&24&6&0&18&6&0\\
+ 5&200&90&15&125&75&15\\
+ 6&1725&1065&315&939&786&279
+\end{array}
+\]
+Partition the inputs into nonempty blocks in order of least
+label. In each block use a Jordan tree or the cyclic symbol
+of a pair of trees, imposing the Jordan and cyclic relations
+over $\Q$. On Jordan blocks take the kernel of external raising
+from weight two to four. Bracket positions $i<j$, moving
+the result back to position $i$ with sign $(-1)^j$ in one-based
+indices. The rational bases are reduced at $101$ with unit
+denominators. The rank bounds saturate both middle dimensions.
+The map from $L$ to $I$ gives the same low groups by minimality,
+since the omitted generators through degree three have arity
+greater than six.
+
+In arities at least seven the derived indecomposables of
+$T_\bullet$ vanish through degree three. This is the two-filtration
+bound of \cite[\S2.2]{First}: on taking the right bar first,
+the graded Lie algebra has a degree-zero two-step algebra on
+$L(2)$ in arity one with central symbols in arity two.
+The positive part has trivial external type and starts with
+$\Sym^3 I$ in degree one. Its Lie abelianization in degree two
+has arity at most five by the invariant third vanishing.
+Consequently the adjoint total CE groups in degrees three and
+four have weights at most six. The same bound for $L$ follows
+from its generator list.
+
+Thus the cone of $L\to T_\bullet$ has zero derived right
+indecomposables through degree three. If its homology first
+appeared in this range, take the least arity in that degree.
+Its ordinary right indecomposables there are nonzero and survive
+the homology-first bar spectral sequence, a contradiction.
+The cone remains zero through degree three after derived relative
+composition with any connective input by the same bar filtration.
+Hence evaluation of $L$ computes $H_3\TT(B)$ and its augmentation
+agrees with that of the full resolution. On ordinary inputs these
+two free complexes in degree two give \eqref{eq:root}. On free
+inputs the kernel is the whole free adjoint third group.
+The constructions commute with substitution. The map out of
+$D(B)$ in \eqref{eq:edge} is evaluation of these universal
+classes, since this holds on a free source and every tuple is
+the image of one in a free source.
+\end{proof}
+
+\section{Five steps in every weight}\label{sec:five}
+We give the two families that generate $L(B)$ on arbitrary inputs.
+The quintic is
+\begin{equation}\label{eq:five}
+ c(a,b,z;pq)+\sum_{\cyc(a,b,z)}
+     \big(c(ab,p,q;z)-c(p,q,z;ab)\big).
+\end{equation}
+The sextic is the sum over all $24$ permutations of $a,b,c',d$
+of the expression
+\begin{equation}\label{eq:six}
+\begin{split}
+ &c((ab)c',d,y;v)-2c((ab)y,c',d;v)+c(a(by),c',d;v)\\
+ &\hspace{18mm}{}-c(ab,c'd,y;v)+c(c'y,ab,d;v).
+\end{split}
+\end{equation}
+All arguments in these formulas are ordinary. Multiplication
+inside one argument is distinguished from symmetrization of slots.
+
+\begin{lemma}\label{lem:low}
+The orbits of \eqref{eq:five} and \eqref{eq:six}, with right
+substitutions, generate $S_{\rm low}$.
+\end{lemma}
+\begin{proof}
+The following computation involves at most six distinct letters.
+Use unordered binary trees in the slots and their symmetrized
+associative expansions. At size $n$ the rank of the latter
+expansions is a lower bound for $\dim P(n)$. The previous
+branch bases give the upper bound $\dim(\Sym^2P)(n)-\rank R(n)$,
+since multiplication is onto in arity at least two. At $n=2$
+through $6$ the bounds meet, giving $1,3,11,55,330$. These
+computations prove injectivity in the branch spaces by induction.
+For $n=5,6$ one obtains
+\[
+\begin{array}{c|rrr|rr|r}
+ n& C_4(P)&\Sym^2P&\rank R&\text{quintic rank}
+   &\text{sextic columns}&\text{combined rank}\\ \hline
+ 5&40&85&30&10&0&10\\
+ 6&420&585&255&150&30&165
+\end{array}
+\]
+For the quintic choose an unordered pair out of five letters.
+At six labels first merge any pair, then apply all ten choices.
+For the sextic choose $v,y$ in order and polarize the remaining
+four letters. Expand \eqref{eq:R} on every column, retaining
+the two output words as a symmetric pair. After multiplying by
+$2^{n-2}$ each composite is identically zero over the integers.
+Rational elimination gives the ranks in the table, equal to
+the two kernel dimensions. These instructions are implemented
+in \src{low_roots.py}.
+\end{proof}
+
+\begin{lemma}\label{lem:high}
+For $B=A_5(V)$ the space $C_4(B)/L(B)$ vanishes above
+weight thirteen.
+\end{lemma}
+\begin{proof}
+If the total weight exceeds fifteen, any two of the first three
+arguments have product zero, since the other two weights sum to
+at most ten. If the last argument is a product, \eqref{eq:five}
+kills the tensor. Otherwise the only case left is weight sixteen,
+with three symmetric arguments of weight five and a single letter
+in the distinguished slot. Two of these symmetric arguments,
+say $B',C'$, annihilate the whole algebra. Use $B',C',p,q$ as
+the four polarized inputs of \eqref{eq:six} and $a$ as $y$.
+The surviving terms, after division by two, give
+\[
+       -4c((pq)a,B',C';v)+c((qa)p,B',C';v)
+                  +c((ap)q,B',C';v)=0\pmod{L(B)} .
+\]
+The two cyclic permutations give a matrix with diagonal $-4$
+and off-diagonal $1$, hence eigenvalues $-2,-5,-5$. Every
+word of weight five can be written $(pq)a$ after exchanging
+the two root branches if necessary. This proves the claim
+above weight fifteen.
+
+For weights fourteen and fifteen we use small exact systems
+before imposing any Jordan relation in the branches. Fix a
+list of five or six unlabelled binary subtrees of positive
+weights at most five, of the required total weight. Give the
+subtrees distinct labels even when their shapes agree. Use
+as coordinates the forests with these labelled atoms in four
+slots, the first three symmetric. Omit a coordinate whenever
+one branch exceeds five leaves. For five atoms enter the ten
+quintics. For six enter all $15\cdot10$ quintics with one
+pair merged and the $6\cdot5$ polarized sextics. A coordinate
+line in this span certifies the vanishing of its entire
+unlabelled shape on arbitrary inputs. Indeed a tree isomorphism
+transports the labelling and all discarded overlarge products
+are still zero. Delete the shapes already certified, and repeat
+over the finite list until stable. First use five-atom systems,
+then use both sizes. The computation gives
+\[
+\begin{array}{c|r|rr|rr}
+  n&\text{root shapes}&\text{five-atom lists}&
+    \text{killed}&\text{six-atom lists}&\text{killed in all}\\ \hline
+ 13&96&33&87&24&92\\
+ 14&113&39&108&36&113\\
+ 15&121&52&118&45&121
+\end{array}
+\]
+Four shapes remain in weight thirteen. The program
+\src{shape_elimination.py} uses
+fraction-free integer elimination over $\Q$. In particular the
+last two lines give actual inclusions of coordinate vectors in
+the rational spans.
+\end{proof}
+
+\begin{proposition}\label{pr:five}
+For an ordinary algebra of nilpotence class at most five
+the map $\alpha_3$ is an isomorphism and $\coker\alpha_4=D(B)$.
+\end{proposition}
+\begin{proof}
+It suffices to work on $A_5(V)$, since every such algebra is a
+quotient and the map on third kernels is onto. By
+Proposition~\ref{pr:edge} the lower weights are clear, and
+Lemma~\ref{lem:high} settles weights above thirteen. At thirteen
+it suffices to test the four constituents of \eqref{eq:G}
+in $C_4(A_5)/L(A_5)$, since the third kernel is their quotient
+and is a subspace of this root quotient.
+
+The next table gives ranks on multiplicity spaces. The widths
+are the multiplicities in
+$\Sym^3(\bigoplus_{j=1}^5P(j))\otimes(\bigoplus_{j=1}^5P(j))$
+with the tensor interpreted by induction. The rows of the
+dual matrix test the two families of low identities.
+\[
+\begin{array}{c|rrr}
+ \lambda&\text{width}&\text{tested rows}&\rank_{\F_{101}}\\ \hline
+ 661&2732&13816&2732\\
+ 6511&9101&44365&9101\\
+ 643&11055&53020&11055\\
+ 544&4157&19124&4157
+\end{array}
+\]
+Here is a specification of the calculation in \src{cutoff.py}.
+For each ordered list of branch sizes up to permutation, place
+consecutive letters in the branches. Use rational seminormal
+tableaux of shape $\lambda$ and symmetrize equal-size branches
+among the three symmetric positions. In a branch of size at
+most five use the independent word expansion of
+Lemma~\ref{lem:low}. The possible distinguished slots give the
+four pointings relative to a fixed output. Equivalently draw a
+five-flag relation vertex and set its dual value for pointing
+at the output equal to zero. For an identity retain only terms
+with the output incident to the relation vertex and drop any
+overlarge branch. Take all relabellings modulo permutations of
+equal-size input blocks.
+
+The implementation uses the cyclic lifts of \cite[\S3]{First}.
+For clarity, on six flags take a division into two triples.
+In one triple choose a singleton, join the other two into a
+pair, and take the difference of pointings at the pair and
+at the singleton. Sum over the singletons, then subtract the
+exchanged expression. On seven flags alternate a triple and
+symmetrize the complement, and take the kernel of expansion
+to binary trees. The routine \src{local_cycles.py} checks the
+zero expansions exactly and chooses a cycle outside the
+$210$ old consequences. Every root projection therefore lies
+in $S(5)$ or $S(6)$. Only this inclusion is required for the
+rank lower bounds.
+
+All denominators used in the tableau actions and symmetrizers
+are units at $101$. The branch multiplicities and root widths
+are checked independently of elimination. The ranks saturate
+the widths and hence give surjectivity in characteristic zero.
+This proves vanishing of the third kernel also in the remaining
+weight. The endpoint assertion follows from \eqref{eq:edge}.
+\end{proof}
+
+\section{Below twice the weight of the ideal}\label{sec:ideal}
+Let $F=F(V)$ be free on a positively weighted ordinary space.
+Let $I'\subset F$ be a homogeneous ideal supported in weights
+at least $h$. Put $E=\Um(F)$ for the associative envelope of
+split null modules. Give $I'$ its actual regular action inside
+$F$.
+
+\begin{proposition}\label{pr:one}
+For $w<2h$ and $p\geq1$ there is a natural isomorphism
+\begin{equation}\label{eq:Tor}
+    \hQ{p+1}(F/I')_w\cong \Tor_p^E(k,I')_w .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the two-sided Jordan bar for the projection $F\to F/I'$.
+Its termwise kernel in weight $w$ is the part of the bar of
+$F\ltimes I'$ linear in the square-zero ideal. The map includes
+the marked entry in $F$. A weightwise vector-space complement
+shows it is an isomorphism on each tensor power, since two ideal
+entries would have weight at least $2h$. Each multiplication
+with one ideal entry is the regular action. Thus this identification
+commutes with all bar faces, and passes to exact coinvariants
+and normalization.
+
+In a semifree resolution of $F\ltimes I'$ keep the free
+unmarked algebra $F$ fixed. In marked count one adjoin letters
+for a free left $E$-module bar resolution of $I'$. This is
+possible because the part linear in a free new letter is the
+free Beck module on it. The resulting count-one map is a
+resolution. Complete it with cells in counts at least two,
+since counts zero and one are already correct. On taking
+indecomposables the count-one part becomes the bar of
+$k,E,I'$. The homology sequence of the projection from $F$,
+whose positive Quillen homology vanishes, now gives
+\eqref{eq:Tor}. All identifications are induced by inclusion
+or by free resolution comparisons, hence commute with maps
+of weighted presentations.
+\end{proof}
+
+At $h=7$, $w=13$, write $F_j=F(V)_j$ for weight-one generators.
+In the minimal resolution of the right augmentation of $E$,
+the first generators are $X=V\oplus\Sym^2 V$ in weights one
+and two. They represent the multipliers $L_v,L_{vu}$.
+There are no relations on the three total leaves comprising
+a mark and two old letters. All higher multipliers reduce by
+\begin{equation}\label{eq:reduce}
+ L_{(ab)c}=L_{ab}L_c+L_{ac}L_b+L_{bc}L_a
+                  -L_aL_cL_b-L_bL_cL_a .
+\end{equation}
+This is the polarized module identity with one slot in the
+module. We also use the relations
+\[
+                r(a,b,c)=\sum_{\cyc}[L_{ab},L_c]=0 .
+\]
+Write $R_2(j)$ for the multilinear second augmentation Tor
+on $j$ old inputs. We will need only the following four arities.
+
+\begin{lemma}\label{lem:operators}
+In weights three through six, respectively, $R_2(j)$ is
+\[
+       [3],\qquad[31],\qquad[32]+[221],\qquad
+       [411]+[33]+[321]+[222]+[2211].
+\]
+Representatives are spanned by the lifts of $r(a,b,c)$ using
+\eqref{eq:reduce} on arbitrary commutative binary input trees.
+\end{lemma}
+\begin{proof}
+Let $T=\Ten(X)$ and $J'=\ker(T\to E)$. Cutting the first
+letter identifies the minimal relation space with
+$J'/(T_+J'+J'T_+)$. On $j$ distinct letters use ordered words
+of singleton and unordered pair blocks. In \eqref{eq:reduce}
+subdivide the first composite branch at the root, interchanging
+the branches if necessary. Use every labelling of every triple
+of trees of total size $j$. For the old contexts multiply
+a lower relation on both sides by all complementary operator
+words, with at least one nonempty side.
+
+Independently act on a fresh marked letter in the associative
+plus algebra. Each singleton is placed at either end, each
+pair in both orders at either end. The common normalization
+is $2^{-j}$. The following ranks at $101$ are calculated by
+\src{operator_relations.py}.
+\[
+\begin{array}{c|rrrrr}
+ j&\dim T(j)&\text{old contexts}&\text{all relations}&
+           \text{marked expansion}&\text{gain}\\ \hline
+ 3&12&0&1&11&1\\
+ 4&66&8&11&55&3\\
+ 5&450&110&120&330&10\\
+ 6&3690&1300&1345&2345&45
+\end{array}
+\]
+The full relation rank and the marked rank add up to the word
+dimension. Since all relations vanish in $E$ and the expansion
+factors through $E$, the two rational ranks are exact.
+
+For the old contexts an upper bound in weight $j$ is the
+dimension of the sum of $T\boxtimes R_2(l)\boxtimes E$ over
+$l<j$ in that weight, with $\boxtimes$ the induction product.
+Indeed choose lifts of a basis of $E$ for the right suffix.
+Replacing a suffix by its chosen lift leaves terms containing
+a later relation. Using that relation as the distinguished
+one strictly shortens the remaining suffix. This gives the
+bound by induction. The bounds are exactly $0,8,110,1300$,
+so the old columns have the stated rational ranks too. The
+surjection from these induced modules is thus an isomorphism.
+The character is obtained by subtracting their characters
+and $\operatorname{ch}E(j)$ from $\operatorname{ch}T(j)$.
+The latter envelope is the component of $P(j+1)$ with one
+distinguished letter, by the free module description. Equivalently
+take the reciprocal of its character series for the induction
+product through weight six. The computation in \src{low_arms.py}
+uses the Jordan characters of \cite{First} and gives the four
+displayed lists.
+\end{proof}
+
+\subsection{The two rows of the first-letter cut}
+After tensoring over $E$ with $I_7$ the terms needed in weight
+thirteen are
+\begin{equation}\label{eq:small}
+ \bigoplus_{j=3}^{6}R_2(j)(V)\otimes F_{13-j}
+    \xrightarrow{d_2}
+ (V\otimes F_{12})\oplus(\Sym^2 V\otimes F_{11})
+    \xrightarrow{d_1}F_{13}.
+\end{equation}
+The last map is onto. Follow a path to a letter in a word,
+write the corresponding operator by \eqref{eq:reduce}, and
+remove its first letter. The remaining input has weight eleven
+or twelve. For $d_2$ cut each lifted relation after its first
+operator and let the rest act on the coefficient. The second
+row keeps only a quadratic first operator. Any lifted relation
+gives a column in the image of $d_2$. A positive left context
+leaves a relation in the suffix and hence contributes zero.
+A right context acts on the ideal coefficient. This permits
+redundant tests.
+
+\begin{proposition}\label{pr:bounds}
+The following table gives the source multiplicities $c_j$ for
+the four weights of $d_2$, the quadratic row width $b$, and
+successive rank gains $g_j$ for tests on that row over
+$\mathbb F_{101}$. In particular $\sum g_j$ is a lower bound
+on the rational rank of $d_2$ on the specified type.
+\[
+\begin{array}{c|rrrr|r|rrrr|r}
+ \lambda&c_3&c_4&c_5&c_6& b&g_3&g_4&g_5&g_6&\sum g_j\\ \hline
+ 661 &205&124&66&31&415&205&124&66&18&413\\
+ 76  &85&46&22&7&151&85&46&19&1&151\\
+ 544 &282&208&149&91&750&282&208&149&87&726\\
+ 643 &816&555&324&201&1932&816&555&324&192&1887\\
+ 6511&756&497&249&156&1706&756&497&249&141&1643
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+The source multiplicities are the Littlewood--Richardson
+products of Lemma~\ref{lem:operators} with $P(13-j)$.
+For the target use the genuine cyclic space on twelve flags,
+restricted at one output to obtain $P(11)$. Its dual consists
+of the kernel of the first centroid differential on these flags
+\cite[\S4]{First}. For each shape $\mu$ on twelve flags remove
+one box to obtain $\nu$, then add a horizontal pair to reach
+$\lambda$. Each path gives a block of the multiplicity space
+for the quadratic row. The dimension of every kernel used is
+checked against the corresponding characteristic-zero multiplicity.
+This matters because replacing $F_{11}$ by its special image
+could discard exceptional directions.
+
+Here are details of the test in \src{true_cut.py}. Use rational
+seminormal tableaux as in \cite[Appendix A]{First}.
+Use either a trivalent center with all three branches shorter
+than six or the equal bisection with two branches of size six.
+In the dual kernel choose the branch of size $r$ containing the
+distinguished position and keep the remaining branch or branches
+as a tableau prefix. The distinguished position is the output of
+the suffix action, before the two first-operator letters are
+restored. For a relation of weight $j$, it and the $j-2$ other
+letters of the suffix occupy $j-1$ positions. If $r\geq j-1$,
+test all strings of linear and quadratic multipliers on the
+remaining $r-j+1$ positions. Together with the untouched
+branches these give actual ideal coefficients. Moving a
+multiplier across the cyclic pairing reverses the order of
+successive actions. On this short branch a linear multiplier
+adds a letter at either end. A quadratic one adds a pair in
+both orders at either end. Thus after removing the common
+power of two the test uses integral sums of permutations.
+At a fixed prefix shape reduce the outside intervals to their
+pivot coordinates. This reduction depends only on the prefix,
+commutes with permutations of the remaining labels and is
+the same for each continuation through $\mu$ to $\lambda$.
+The Pieri inclusion leaves the prefix fixed. Testing these
+coordinates therefore permits every evaluation on the
+untouched branches. Restoring the two input labels by the horizontal
+inclusion and undoing the label permutation gives a test
+of the quadratic first cut.
+
+Explicitly a tableau is a sequence of added boxes. For every
+fixed prefix use all admissible suffix paths. For each adjacent
+interchange act on its one- or two-dimensional seminormal block.
+For the horizontal inclusion, add the two boxes in row
+order and apply $1+(12)$ to their two new labels.
+The implementation groups these small matrices by the unchanged
+prefix and intersects their nullspaces successively with the
+current kernel on the target dual. The drop in dimension at
+weight $j$ is $g_j$. The program \src{cutoff_ledger.py} with
+\src{--recompute} constructs all five tests. The modular
+coordinates only require unit denominators. In particular each
+twelve-flag kernel has the expected rational dimension after
+reduction, so it has a local basis lifting the modular kernel
+by solving with a unit pivot minor. Consequently every rank
+reported is a lower bound in characteristic zero. Exhaustion
+of the allowed suffix strings is unnecessary for this direction.
+\end{proof}
+
+\section{What survives at six steps}\label{sec:six}
+In weight thirteen on $A_6$, the target $\Sym^2 A_6$ of
+$R_{A_6}$ vanishes. Let $Q_6=C_4(A_6)/L(A_6)$. By
+Theorem~\ref{th:root} and \eqref{eq:edge} there is an exact sequence
+\begin{equation}\label{eq:6}
+ \hQ3(A_6)_{13}\xrightarrow{t_6}G(V)
+               \longrightarrow (Q_6)_{13}
+               \longrightarrow\hQ2(A_6)_{13}\longrightarrow0 .
+\end{equation}
+
+\subsection{The determinant with one marked letter}
+Write $V=U\oplus kt$ with $U=kx\oplus ky$, and retain the
+component linear in $t$ and of $\GL(U)$-type $(\det U)^6$.
+This exact functor counts the two possible parents $[661]$
+and $[76]$ by the branching rule. Only the former occurs in
+$G(V)$, with multiplicity one.
+
+\begin{lemma}\label{lem:det}
+The indicated multiplicity in $(Q_6)_{13}$ is at least three,
+and in $\hQ2(A_6)_{13}$ it is at most two.
+\end{lemma}
+\begin{proof}
+For the upper bound apply Proposition~\ref{pr:one} with $p=1$.
+The multiplicities of $[661],[76]$ in $V\otimes F_{12}$ coincide
+with their respective multiplicities in $F_{13}$, namely $651$
+and $217$. These follow from restriction in \cite{First}, or
+from reversal of words on two letters with one additional
+linear letter \cite{Mac,Cohn}. Since $d_1$ in \eqref{eq:small}
+is onto, the upper bounds on the two multiplicities in first
+ideal Tor are respectively $415-413=2$ and $151-151=0$.
+
+For the other bound use the basis $e(w)=w+w^*$ in each branch,
+where $w^*$ reverses $w$ and palindromes are counted twice.
+These coordinates are valid through weight six. Keep the
+representative lesser in lexicographic order in each reversal
+orbit. Up to a common factor, multiplication concatenates the
+two words in the four choices of orientations, and a product
+of length greater than six is zero. The following table gives
+the sizes of the integer tests on the three columns stored in
+\src{native661-witness.txt}.
+\[
+\begin{array}{lr}
+\text{quartic coordinates in content }(6,6,1)&61596\\
+\text{quintic substitutions}&105117\\
+\text{sextic substitutions}&129635\\
+(7,5,1)\ \text{to }(6,6,1)&53919\\
+(5,7,1)\ \text{to }(6,6,1)&53919
+\end{array}
+\]
+Each stored row gives the three symmetric branch words, the
+distinguished word, and three integer values. Unlisted entries
+are zero. Enumerate the first family by splitting the content
+between an unordered triple and a pair and applying \eqref{eq:five}.
+For the second use an unordered four-tuple and the two further
+arguments $y,v$ of \eqref{eq:six}, summing over all permutations
+with repetitions. The last two tests replace one occurrence at
+a time of $x$ by $y$ or of $y$ by $x$, respectively, and sum.
+The program \src{native661.py} checks vanishing of every pairing
+in the four lists over the integers and rank three of the
+functional matrix modulo $101$.
+
+The first two lists give descent to the quotient by
+Lemma~\ref{lem:low}. The other lists make the three functionals,
+extended by zero on other contents, invariant under the old
+$\mathfrak{sl}_2$. Since the old weight is twelve, they give
+three independent maps to $(\det U)^6$.
+\end{proof}
+
+Exactness of \eqref{eq:6} makes both bounds equalities and the
+map out of $G(V)$ injective on $[661]$.
+
+\subsection{The three other constituents}
+For $[544],[643],[6511]$, subtracting the quadratic rank bounds
+from the source widths in Proposition~\ref{pr:bounds} gives
+$4,9,15$. These are upper bounds for the multiplicities in
+$\hQ3(A_6)_{13}$ by \eqref{eq:Tor}. We produce the same numbers
+of independent classes on which $t_6$ vanishes. Projection to
+the first ideal weight will certify independence in homology
+even without calculating the next incoming differential.
+
+On the plane $U=kx\oplus ky$ use the following ten commutator
+relations $r$ specified by their arguments.
+\begin{equation}\label{eq:list}
+\begin{gathered}
+ (x,x,x),\ (x,x,y),\ (x,y,y),\ (y,y,y),\\
+ (x^2,x,y),\ (x^2,y,y),\ (y^2,x,y),\
+ (x^3,y,y),\ (y^3,x,x),\ (x^3,y^2,y).
+\end{gathered}
+\end{equation}
+They give a minimal set in weights three through six. The
+dimensions follow from Lemma~\ref{lem:operators}. Each indicated
+content contributes one. To check the chosen lifts, enumerate all
+operator words in that content, remove the two-sided multiples
+of the smaller relations by rational elimination, and insert
+the proposed lift. The rank increases by one in each case.
+In particular for the last relation $J_6=r(x^3,y^2,y)$ the
+rank in the $157$ tensor words of content $(3,3)$ increases
+from $86$ to $87$. Normalize its class in $[33]$ to $(x\wedge y)^3$.
+
+For a fresh letter $t$ put
+\[
+      h_m=e(x^m yxt)-e(x^{m+1}yt),\qquad 0\leq m\leq2 .
+\]
+The file \src{binary-syzygies.json} gives three integral relations
+among the first-letter cuts, with coefficient $6h_m$ at $J_6$.
+The remaining coefficients use only the nine lower relations.
+The numbers of nonzero relation--word entries, counting the two
+terms at $J_6$, are $37,51,67$. Here is the full verification
+rule for an entry $(i,w,c)$, with indices starting at zero.
+Expand the $i$th relation of \eqref{eq:list} using \eqref{eq:reduce}.
+For each resulting word of operators cut off its first letter
+$L_z$ and act with its suffix on $e(w)$. Add this value times
+the signed coefficient and $c$ to row $z$. Each multiplication
+by a singleton adds it at either end with denominator two.
+A pair adds both orders at either end with denominator four.
+Clearing the common powers of two gives zero in every row,
+as checked by \src{beck_relations.py}. The calculation is
+faithful in this sector by Macdonald's one-linear-letter theorem.
+
+Give $t$ weight $5-m$ and put $F'=F(kx\oplus ky\oplus kt)$
+with this grading. A coefficient at relation weight $j$ has
+weight $13-j\geq7$. Thus these are actual ideal cycles. To
+make their naturality explicit, for a word $a_1\cdots a_l$ of
+operator generators with ideal coefficient $v$ form the sum
+\begin{equation}\label{eq:bar}
+  \sum_{i=1}^{l-1}
+       [a_1\cdots a_i\,|\,a_{i+1}]\otimes a_{i+2}\cdots a_l v
+\end{equation}
+in the normalized two-sided bar of $k,E,I_7$. Multiply by
+the coefficient of the word in its relation and add the
+terms. With negative middle face and positive last action,
+the boundary telescopes to the first-letter cut and the
+negative of the relation acting in the first bar slot. Both
+are zero. Every suffix preserves the ideal. This proves the
+claim in the actual bar, including after changing the generators.
+
+The weight-one space of $F'$ is the plane $U$. Thus
+$D(F'/F'_{\geq7})_{13}=G(U)=0$.
+Substitute a Jordan word of weight $5-m$ for $t$ and make any
+linear substitution on $x,y$. By naturality of
+\eqref{eq:Tor} and \eqref{eq:edge} every resulting class lies
+in $\ker t_6$. Projection of the ideal onto $I_7/I_8=F_7$ gives
+a trivial coefficient action. In \eqref{eq:bar} only the final
+cut of the sextic terms remains. The resulting class is the
+minimal sextic relation tensored with $6h_m$, in the summand
+$\Sch_{33}V\otimes F_7$. Indeed the map on two-bar cycles
+$[u|v]\mapsto\widetilde u\widetilde v$ modulo
+$T_+J'+J'T_+$ kills three-bar boundaries by associativity,
+independently of the lifts. It sends the final cuts to the
+original relation modulo proper contexts.
+
+\begin{lemma}\label{lem:lowerings}
+These classes fill the multiplicities $4,9,15$ of
+$[544],[643],[6511]$, respectively, in $\hQ3(A_6)_{13}$.
+\end{lemma}
+\begin{proof}
+Map $F_7$ to the tensor word space. A lower bound after this
+map suffices. Realize $\Sch_{33} V$ by cubic products of
+two-row minors. In dimension four use
+$p_{14}p_{23}=p_{13}p_{24}-p_{12}p_{34}$ to straighten.
+For a partition $\lambda$ use its number of rows as dimension
+and divide its weight space in
+$\Sch_{33} V\otimes V^{\otimes7}$ by the images of all simple
+lowerings from the immediately higher weights. The resulting
+space counts the copies of the irreducible of highest weight
+$\lambda$. Its rational dimension is the number
+$f^{\lambda/(3,3)}$ of standard skew tableaux by successive
+one-box induction \cite{FV}.
+\[
+\begin{array}{c|rrr|rrr}
+ \lambda&\text{weight space}&\text{lowerings}&f^{\lambda/(3,3)}
+                                  &m=0&m=1&m=2\\ \hline
+ 544&1372&1322&50&3&1&0\\
+ 643&840&735&105&6&2&1\\
+ 6511&1036&931&105&9&5&1
+\end{array}
+\]
+For reproducibility, \src{lowerings.py} uses all straightened
+cubic monomials tensored with words of complementary content.
+Apply a simple lowering to one occurrence at a time, in the
+minors and the seven letters, and straighten. For the added
+columns take $p_{12}^3$ and polarize the prefix $x^m$ in $h_m$
+over the first two basis letters. More explicitly, the span of
+the $\GL_2$-translates of
+$x^m(yx-xy)$ contains every symmetrization of the $m$ prefix
+letters times $yx-xy$, by polarization of pure powers. Expand
+all ordinary binary Jordan trees on the required remaining
+content at $t$, include reversal and add their columns. The
+last three entries in each row record successive gains at $101$.
+The modular lowering rank already equals its rational value,
+by the skew-tableau column. Thus the gains give lower bounds
+over $\Q$ on the quotient when summed cumulatively. We use
+only the total gains. Their sums equal the upper bounds
+for the entire preceding group. The projected cycles consequently
+give independent homology classes and exhaust those types.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+At six steps Lemma~\ref{lem:det} gives injectivity on $[661]$,
+and Lemma~\ref{lem:lowerings} makes the connecting image zero
+on the remaining three types. Exactness of \eqref{eq:6} gives
+the whole third kernel. The subspaces $W_{A_N,13}$ decrease
+with $N$, proving the assertion for larger cutoffs.
+Proposition~\ref{pr:five} gives the other endpoint for all
+smaller cutoffs. Finite-dimensional calculations on multilinear
+coefficients pass to arbitrary $V$ by exact Schur evaluation
+and filtered unions.
+\end{proof}
+
+\begin{corollary}\label{cor:high}
+If $I'\subset F_{\geq7}(V)$ is any ideal, even inhomogeneous,
+the free weight-thirteen obstruction injects into
+$\ker\alpha_3(F(V)/I')$. For a homogeneous ideal it exhausts
+the kernel in that weight.
+\end{corollary}
+\begin{proof}
+The composite $F(V)\to F(V)/I'\to A_6(V)$ is the free
+projection of Theorem~\ref{th:main}. In the homogeneous case
+Proposition~\ref{pr:edge} gives the matching upper bound.
+\end{proof}
+
+\section{Central two-types and forgetting the framings}\label{sec:two}
+Let $C$ be any ordinary Jordan algebra and $T$ a vector space
+with zero $C$-action. We call a connective algebra $A$ with
+$H_0 A=C$, $H_2 A=T$ and no other homology a central two-type
+when the induced action on the top is zero. A framing specifies
+the two identifications. We use homotopy type in the sense of
+zigzags of quasi-isomorphisms.
+
+\begin{proposition}\label{pr:kappa}
+Every such two-type has a natural invariant
+$\kappa_A\colon\hQ3(C)\to T$ with
+\begin{equation}\label{eq:kappa}
+                  W_A=t_C(\ker\kappa_A).
+\end{equation}
+Each linear map $\hQ3(C)\to T$ occurs. If $C$ is positive
+weight graded and finite dimensional and the top is finite
+dimensional in one weight, every weight-preserving map can be
+realized by a finite-dimensional connective model.
+\end{proposition}
+\begin{proof}
+Apply derived indecomposables to the canonical map $A\to C$
+and take its homotopy fiber $K$. The map of normalized Jordan
+bars is onto. In the simplicial filtration take internal homology
+first. On internal homology the projection is split in each
+bar degree by $C\hookrightarrow H_*A$. Thus the first page of
+the kernel is the kernel of the maps on these homologies.
+The relative part has no rows in internal degrees zero
+and one. At internal degree two it has one top letter and all
+other letters in $C$. The degree-zero simplicial quotient is
+$T/(C\cdot T)=T$. No higher differential reaches it because
+the two lower rows vanish. Hence $H_2 K=T$ naturally and
+$H_iK=0$ below. Define $\kappa_A$ as the boundary from
+$\hQ3(C)$. Exactness and the naturality of \eqref{eq:edge} give
+\eqref{eq:kappa}.
+
+Choose a semifree resolution $R\to C$ and a cochain
+$f\colon Q(R)_3\to T$ killing boundaries and inducing the given
+map on homology. Represent it on $R$ by killing products and
+all other degrees. Form $A_f=R\oplus T[2]$ with zero products
+involving $T$ and differential
+\[
+                  d(r,t)=(d_R r,f(r)).
+\]
+This is a Jordan differential by the product condition and
+the cocycle equation. The projection to $R$ gives the required
+homology. To compute the boundary, view the construction as
+the pullback of the zero-product disk $T[3]\to T[2]$ projecting
+to $T[3]$, along the chain map defined by $f$. On the disk pair,
+bar terms with two leaves have internal degree at least four.
+The boundary in question is the identity $T\to T$ on the
+one-leaf complexes. The map of pairs induced by $f$ is the
+identity on the top term of the fiber and induces $H(f)$ on
+the base. This proves the realization assertion, with the
+boundary orientation fixed by the disk.
+
+In positive weights one may choose a resolution finite in each
+weight and chain degree by successive homogeneous attachments.
+All homology of $A_f$ lies in the weights of $C$ and of the
+top. Quotient by the higher weights and then truncate above
+degree two, also dividing degree two by the boundaries from
+degree three. This is a dg ideal quotient since every degree-zero
+element is closed. Both projections are quasi-isomorphisms and
+the resulting algebra is finite dimensional.
+\end{proof}
+
+\subsection{A bottom algebra with scalar action on the generators}
+Take a $d$-dimensional $U$, $d\geq3$, choose a basis
+$v_1,\ldots,v_d$ of $U^*$, and put $v_{d+1}=-\sum_{i=1}^d v_i$.
+In $\Sym^{>0}U$ impose the quadratic relations vanishing at
+all $v_i$, the cubic relations in the kernel of
+\[
+                   \ell(f)=\sum_{i=1}^{d+1} i\,f(v_i),
+\]
+and all relations of degree at least four. These spaces form
+an ideal since the multiples of the prescribed quadrics vanish
+at all the $v_i$. Write $C$ for the quotient.
+
+\begin{lemma}\label{lem:rigid}
+The graded dimensions of $C$ are $(d,d+1,1)$. Every algebra
+automorphism, whether graded or not, acts by a scalar on
+$C/C^2=U$.
+\end{lemma}
+\begin{proof}
+In dual coordinates $x_i$ use the $d$ squares and $x_1x_2$
+to see that quadratic evaluation is onto $k^{d+1}$. Use the
+$d$ cubes and $x_1^2x_2$ for cubic evaluation. The powers of $C$
+give its grading filtration. An arbitrary automorphism induces
+a graded automorphism on the associated graded and preserves
+the quadratic and cubic relation spaces.
+
+The common projective zeros of the quadrics are exactly the
+specified $d+1$ points. Indeed all off-diagonal pair products of
+the coordinates are equal. If their common value is zero only
+one coordinate is nonzero. Otherwise all coordinates coincide
+by comparison with a common index. The induced dual linear map
+must permute these projective points. The sole linear relation
+among the representatives, up to scaling, is their sum.
+Consequently the multipliers on the permuted vectors are equal.
+By surjectivity of cubic evaluation the permutation must preserve
+the line spanned by $(1,2,\ldots,d+1)$. Its coordinate sum is
+nonzero and its entries are distinct, so only the identity
+permutation is possible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:geometry}]
+Take $d=3$, so $\dim C=8$. The map $t_C$ is onto by
+Proposition~\ref{pr:five}. The canonical projection to $Z(U)$
+gives a natural surjection
+\[
+                \pi\colon D(C)\onto D(Z(U))\onto G(U),
+\]
+where the last map selects arity thirteen in the quotient by
+nonunary input substitutions. On weight thirteen this is an
+isomorphism by Proposition~\ref{pr:edge}. For a nonzero linear
+functional $g\colon G(U)\to k$ use Proposition~\ref{pr:kappa}
+with $\kappa=g\pi t_C$ and the top in weight thirteen.
+Surjectivity gives $W_A=\pi^{-1}(\ker g)$. Thus the third
+kernel is $G(U)/\ker g$, and the weight-thirteen part of the
+fourth cokernel is $\ker g$. The two dimensions are $1,38$.
+
+An unframed equivalence would act on $C$ by an algebra
+automorphism and on the top by an invertible scalar. The induced
+action on $G(U)$ is scalar by Lemma~\ref{lem:rigid}. Naturality
+of $\kappa$, $\pi$ and $t_C$ and surjectivity of $\pi\circ t_C$
+force the same hyperplane $\ker g$. Conversely
+proportional choices of $g$ in the construction are related by
+a change of top basis, choosing the representing cochains
+linearly. The hyperplanes in $G(U)$ give $\PP^{38}(k)$.
+The conclusion is an injection of this parameter set into the
+set of unframed types.
+\end{proof}
+
+For a top of dimension $t$ the same construction uses linear
+maps $g\colon G(U)\to k^t$. Two maps with the same kernel differ
+by an invertible change of the target basis. If $a=\dim G(U)$,
+the construction therefore yields a disjoint family indexed by
+$\coprod_{0\leq j\leq\min(a,t)}\Gr_{a-j}(G(U))(k)$, with third
+kernel of dimension $j$ on the indicated component. This shows
+why recording the connecting subspace, even for fixed homology
+algebras, retains information that a dimension alone loses.
+
+\section*{Verification of the finite calculations}
+The accompanying directory \src{03-checks} contains the integer
+witnesses and the matrix constructions. Run \src{python -B verify.py}
+for the small complexes, exact tests and rank arithmetic.
+Use \src{python -B verify.py --full} to rebuild the four class-five
+matrices and all five class-six tests. The files \src{flags05-11.csv},
+\src{flags12.csv} and \src{flags13.csv} contain the character
+inputs of \cite{First}. The program uses the full free character
+theorem as an input, including its minimality assertion. It does
+not recompute the fourteen-flag theorem. The computations above
+use reduction only for lower rank bounds, with independent
+upper bounds or characteristic-zero witnesses where required.
+
+\Needspace{17\baselineskip}
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{Cohn} P. M. Cohn,
+On homomorphic images of special Jordan algebras,
+\emph{Canad. J. Math.} \textbf{6} (1954), 253--264.
+\href{https://doi.org/10.4153/CJM-1954-026-9}{doi:10.4153/CJM-1954-026-9}.
+\bibitem{DH} V. Dotsenko and I. R. Hentzel,
+On the conjecture of Kashuba and Mathieu about free Jordan algebras,
+\href{https://arxiv.org/abs/2507.00437v1}{arXiv:2507.00437v1}
+(2025).
+\bibitem{DK} V. Dotsenko and I. Kashuba,
+The three graces in the Tits--Kantor--Koecher category,
+\emph{Orbita Math.} \textbf{2} (2025), 83--101.
+\href{https://doi.org/10.2140/om.2025.2.83}{doi:10.2140/om.2025.2.83}.
+\bibitem{FV} W. Fulton and J. Harris, \emph{Representation theory. A first course},
+Graduate Texts in Mathematics, vol.~129, Springer, New York, 1991.
+\bibitem{KM} I. Kashuba and O. Mathieu,
+On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://doi.org/10.1016/j.aim.2021.107690}{doi:10.1016/j.aim.2021.107690}.
+\href{https://arxiv.org/abs/1910.06841v1}{arXiv:1910.06841v1}.
+Numbering of propositions and lemmas refers to the preprint.
+\bibitem{Mac} I. G. Macdonald,
+Jordan algebras with three generators,
+\emph{Proc. London Math. Soc.} (3) \textbf{10} (1960), 395--408.
+\href{https://doi.org/10.1112/plms/s3-10.1.395}{doi:10.1112/plms/s3-10.1.395}.
+\bibitem{Desc} \emph{Ordinary descent for the Lie homology of Jordan algebras}.
+Companion manuscript, 2026.
+\bibitem{Min} \emph{Successive generators in the minimal model of the Jordan operad}.
+Companion manuscript, 2026.
+\bibitem{First} \emph{Two homological obstructions for free Jordan algebras}.
+Companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

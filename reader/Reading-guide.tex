@@ -1,0 +1,426 @@
+% !TeX program = xelatex
+% Build with XeLaTeX and shell escape disabled. No external figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,booktabs,array,tabularx,tikz,xcolor}
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{SourceSansPro-Regular.otf}[
+  BoldFont=SourceSansPro-Semibold.otf,ItalicFont=SourceSansPro-RegularIt.otf,
+  BoldItalicFont=SourceSansPro-SemiboldIt.otf,Scale=1.04]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf,ItalicFont=texgyrecursor-italic.otf,BoldItalicFont=texgyrecursor-bolditalic.otf,Scale=.96]
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{142E41}
+\definecolor{body}{HTML}{1C3040}
+\definecolor{sea}{HTML}{006964}
+\definecolor{copper}{HTML}{98432B}
+\definecolor{slate}{HTML}{415B67}
+\definecolor{mist}{HTML}{BDD1D0}
+\usepackage[unicode,hidelinks,pdftitle={Jordan algebras and Quillen homology},
+ pdfsubject={A reading guide to nine research manuscripts},pdfauthor={}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{0pt}
+\raggedbottom
+\newcommand{\idtag}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\fontsize{9.4}{11.2}\selectfont
+  \addfontfeatures{LetterSpace=9}\color{sea}#1}}
+\newcommand{\barline}[1][mist]{\par\nointerlineskip
+  \hbox to \linewidth{\color{#1}\rule{\linewidth}{.55pt}}\par}
+\newcommand{\topline}[2]{\noindent\hbox to \linewidth{\tagline{#1}\hfil
+  {\sffamily\fontsize{10.2}{11.4}\selectfont\color{slate}#2}}\par
+  \vspace{6pt}\barline[sea]\vspace{14pt}}
+\newcommand{\pagetitle}[1]{{\color{ink}\fontsize{24}{28}\selectfont #1\par}\vspace{8pt}}
+\newcommand{\standfirst}[1]{{\fontsize{11.6}{15.6}\selectfont\color{slate}#1\par}}
+\newcommand{\head}[1]{{\sffamily\bfseries\fontsize{14.4}{16.5}\selectfont\color{ink}#1\par}
+  \vspace{3pt}}
+\newcommand{\refs}[1]{{\sffamily\fontsize{10.2}{12.8}\selectfont\color{sea}#1}}
+\newcommand{\footer}[1]{\par\vfill\barline\vspace{5pt}
+  {\sffamily\fontsize{9.8}{12.2}\selectfont\color{slate}#1\par}}
+\newcommand{\where}[1]{\par\vspace{2pt}\noindent\refs{#1}\par}
+\newcommand{\leaf}[3]{\newpage\pdfbookmark[0]{#1}{#2}
+  \topline{READING GUIDE}{#3}\pagetitle{#1}}
+\newcommand{\subhead}[1]{\par\vspace{13pt}\head{#1}}
+\newcommand{\citem}[3]{%
+ \par\noindent\hbox to \linewidth{\makebox[.091\linewidth][l]{\idtag{#1}}%
+  #2\hfil{\sffamily\color{slate}#3}}\par\vspace{9pt}}
+\newcommand{\group}[1]{\par\vspace{8pt}\barline\vspace{7pt}\tagline{#1}\par\vspace{8pt}}
+\newcommand{\topic}[3]{\par\noindent\begin{minipage}[t]{.091\linewidth}
+ {\sffamily\bfseries\fontsize{13.6}{15}\selectfont\color{sea}#1}
+ \end{minipage}%
+ \begin{minipage}[t]{.909\linewidth}
+ {\sffamily\bfseries\fontsize{13}{14.5}\selectfont\color{ink}#2\par}
+ \vspace{2pt}#3\end{minipage}\par}
+\newcommand{\cmd}[1]{\mbox{\ttfamily\fontsize{10.2}{12.4}\selectfont\detokenize{#1}}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\RHom}{\mathbf R\operatorname{Hom}}
+\newcommand{\fr}[2]{\(\mathbb S_{#1}#2\)}
+\begin{document}
+\color{body}\fontsize{10.7}{14.1}\selectfont
+\pdfbookmark[0]{Reading guide and directory}{guide-directory}
+\topline{RESEARCH MANUSCRIPTS}{Reading guide \enspace / \enspace Article directory}
+
+\begin{minipage}[c]{.654\linewidth}
+{\fontsize{30.4}{34.8}\selectfont\color{ink}
+Jordan algebras\\[-1pt]and Quillen homology\par}
+\vspace{10pt}
+{\sffamily\fontsize{14}{17}\selectfont\color{sea}A reading guide to nine research manuscripts\par}
+\end{minipage}%
+\begin{minipage}[c]{.346\linewidth}
+\centering
+\begin{tikzpicture}[x=.89cm,y=.76cm,line cap=round,line join=round]
+\draw[sea,line width=1.2pt] (-.51,0)--(.51,0);
+\foreach \side in {-1,1}{
+ \begin{scope}[xscale=\side]
+ \draw[ink,line width=.81pt] (.51,0)--(1.02,.82) (.51,0)--(1.02,-.82)
+   (1.02,.82)--(1.77,1.35) (1.02,.82)--(1.77,.40)
+   (1.02,-.82)--(1.77,-1.20) (1.02,-.82)--(2.42,-.49);
+ \foreach \yy in {1.35,.40,-1.20}{
+   \draw[ink,line width=.81pt] (2.42,\yy+.29)--(1.77,\yy)--(2.42,\yy-.29);
+   \fill[sea] (2.42,\yy+.29) circle[radius=1.65pt] (2.42,\yy-.29) circle[radius=1.65pt];
+ }
+ \fill[sea] (2.42,-.49) circle[radius=1.65pt];
+ \foreach \xx/\yy in {.51/0,1.02/.82,1.02/-.82,1.77/1.35,1.77/.40,1.77/-1.20}
+   \fill[ink] (\xx,\yy) circle[radius=1.6pt];
+ \end{scope}
+}
+\draw[copper,line width=1.1pt] (-2.42,1.64)--(-1.77,1.35);
+\fill[copper] (-2.42,1.64) circle[radius=2.8pt];
+\node[above right,copper,font=\sffamily\footnotesize,inner sep=1.6pt] at (-2.42,1.64) {output};
+\end{tikzpicture}\par
+{\sffamily\fontsize{9.2}{11}\selectfont\color{slate}Fourteen flags, thirteen inputs}
+\end{minipage}
+
+\vspace{16pt}
+\standfirst{Which homology classes survive a change of algebraic setting?
+The papers follow classes from Jordan algebras to Lie algebras, module
+representations and matrix traces. Each article has its own notation,
+references and page numbers.}
+\vspace{10pt}
+
+\noindent\hbox to\linewidth{\tagline{ARTICLE}\hfil\tagline{PAGES}}
+\group{A \enspace / \enspace LIE HOMOLOGY AND PRODUCTS}
+\citem{A01}{Lie homology and Yoneda products for free Jordan algebras}{90}
+\group{B \enspace / \enspace SEVEN COMPANION STUDIES}
+\citem{B01}{Two and three generators in the Lie homology of free Jordan algebras}{13}
+\citem{B02}{Left properness and the PBW property for operadic algebras}{7}
+\citem{B03}{The nilpotence threshold for Jordan Quillen homology and central two-types}{13}
+\citem{B04}{Successive generators in the minimal model of the Jordan operad}{7}
+\citem{B05}{Homological units and product excision in Jordan Quillen homology}{12}
+\citem{B06}{Derived scalar representations of the free Jordan plane}{9}
+\citem{B07}{Ordinary descent for the Lie homology of Jordan algebras}{10}
+\group{C \enspace / \enspace TRACES AND EXCEPTIONAL TARGETS}
+\citem{C01}{Derived traces of Jordan algebras and a counterexample in the Albert algebra}{54}
+
+\vspace{4pt}\barline\vspace{9pt}
+\head{Three ways in}
+\idtag{A01} \enspace Start on p.~68 for the comparison of obstructions, or p.~6 for formulas.\par
+\vspace{3pt}
+\idtag{B07} \enspace Start on p.~1 to distinguish the two maps out of a resolution.\par
+\vspace{3pt}
+\idtag{C01} \enspace Start on p.~29 for a concrete calculation with three variables.
+\footer{In the combined volume, select a paper code to open that article. Select an article title or running title to return here. All page references in this guide are local to the article named.}
+
+\leaf{What does the comparison measure?}{guide-conventions}{Conventions and first definitions}
+\standfirst{Work over a field \(k\) of characteristic zero. For a Jordan algebra \(J\)
+the indecomposables are \(Q(J)=J/J^2\), where \(J^2\) is the span of all
+products. A resolution lets one ask what relations survive beyond this
+ordinary quotient.}
+
+\subhead{Two maps out of one resolution}
+Let \(P\to J\) be a connective semifree differential graded resolution.
+Replace \(J\) by \(P\) before taking indecomposables to obtain
+\(H_i^Q(J)=H_i(P/P^2)\). For any such input, \(T\) extracts the external
+adjoint multiplicity from the reduced Chevalley--Eilenberg (CE)
+chains of its Tits--Allison--Gao Lie algebra. This gives the diagram
+of \idtag{B07} \refs{(1.1), p.~1}
+\[
+        T(J)\ \xleftarrow{\ \beta_J\ }\ T(P)\
+                \xrightarrow{\ \alpha\ }\ s(P/P^2).
+\]
+\(\beta_J\) tests whether resolving \(J\) changes these Lie chains up to
+quasi-isomorphism. The projection \(\alpha\) compares them with Jordan
+homology. Suspension \(s\) raises degree by one, so the target of
+\(H_j(\alpha)\) is \(H_{j-1}^Q(J)\). On a free algebra one can take
+\(P=J\). Then \(\beta_J\) is the identity, even when \(\alpha\) has a
+nonzero kernel on homology.
+
+\subhead{Three indices to keep separate}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{sea}}p{29mm}X@{}}
+Arity \(n\)&A multilinear operation uses \(n\) distinct inputs. A cyclic tree also has
+one output flag, so it has \(n+1\) flags in all.\\[5pt]
+Weight \(w\)&Count generator occurrences, allowing repetitions. The content
+\((10,9)\) has weight \(19\) on two generators.\\[5pt]
+CE degree \(j\)&On an ordinary Lie algebra this is the number of wedge factors.
+The external highest weight in \(L(m)\) is a separate representation label.\\
+\end{tabularx}
+
+\subhead{From chains to products}
+Write \(J(V)\) for the free nonunital Jordan algebra on \(V\).
+Its associated Lie algebra \(\g=\TAG(J(V))\) carries an external
+\(\mathfrak{sl}_2\)-action. The projector \(\Pi\) keeps the trivial and
+adjoint representations, \(L(0)\) and \(L(2)\). For the Lie envelope
+\(A=U_{\mathrm{Lie}}(\g)\) with augmentation ideal \(I\), the free-source
+comparison fibre satisfies
+\[
+ H_j\mathcal D_{\mathrm{KM}}(J(V))
+   \cong\Pi\Tor^A_j(k,k)\cong\Pi\Tor^A_{j-2}(I,I)
+   \qquad(j\geq3).
+\]
+In degree two one takes the kernel of \(I\otimes_A I\to I^2\)
+before projection. See \idtag{A01} \refs{(12.8)--(12.12), p.~36}.
+
+\subhead{Which associative algebra is being used?}
+In \idtag{A01} \refs{§12.3, pp.~35--37}, the bar coalgebra of \(A\) computes
+\(\Tor^A_*(k,k)\). Its weightwise dual models the dg Koszul dual
+\(\RHom_A(k,k)\), whose cohomology is the Yoneda algebra
+\(\Ext_A^*(k,k)\). In \idtag{B06} the Beck envelope
+represents Jordan modules via split square-zero extensions.
+The special envelope in \idtag{C01} represents maps to associative algebras
+equipped with the symmetrized product. These constructions answer different
+questions about the same source.
+
+\footer{See \idtag{A01} (2.7)--(2.9), pp.~10--11, for the comparison fibre. For a general source its homology in degree \(j\) measures the kernel in degree \(j\) and the cokernel in degree \(j+1\).}
+
+\leaf{Following a class through the products}{guide-products}{Lie homology and the dg Koszul dual}
+\standfirst{\idtag{A01} \enspace The first stable discrepancy and the two-generator
+discrepancy involve different representations. Start with Theorems
+1.1--1.5 on pp.~2--3, then use the formula index on p.~6.}
+
+\subhead{Why the arity-thirteen obstruction disappears on a plane}
+For a free algebra \(J(V)\), put \(W=L(2)\) for the three-dimensional
+adjoint representation of the external \(\mathfrak{sl}_2\). In CE
+degree three the first nonzero multilinear multiplicity space of \(W\)
+occurs in arity \(13\). It has dimension \(16\,016\) and decomposes as
+\[
+       [6,6,1]+[6,5,1,1]+[6,4,3]+[5,4,4].
+\]
+Brackets denote Specht modules. On evaluation, a diagram with more rows
+than \(\dim V\) vanishes. Thus all four disappear on a plane. On three
+generators they supply \(21+0+15+3=39\) copies of \(W\).
+Only \([5,4,4]\) is primitive in this multilinear adjoint group.
+\where{§§3--7, pp.~11--21 \enspace · \enspace Theorem 21.1, p.~61 \enspace · \enspace counts on p.~66}
+
+\subhead{Why the order of projection and multiplication matters}
+On two generators the Kashuba--Mathieu prediction in weight nineteen gives
+\(262\,658\) dimensions. Dotsenko and Hentzel found \(262\,656\). The representation accounting for the
+difference is \((\det V)^9\otimes V\), with one copy in adjoint
+degree four. To see which products detect it, read (1.6)--(1.9)
+on p.~3 and the chain comparison (12.4)--(12.5) on p.~35.
+Equation (12.6) pairs a product with a coproduct,
+\[
+       \langle \xi\eta,z\rangle
+        =\langle \xi\otimes\eta,\Delta_{p,r} z\rangle ,
+         \qquad \deg\xi=p,\quad\deg\eta=r .
+\]
+An element is primitive when all cuts with positive degrees vanish.
+For the weight-nineteen class the \(2+2\) cut vanishes. The
+\(1+3\) cut survives and needs a degree-three factor of type \(L(4)\).
+Projecting to \(L(0),L(2)\) first loses that factor. Equation (12.14),
+p.~37, compares the two orders of operations.
+\where{Primitive criterion (12.7), p.~36 \enspace · \enspace Proposition 15.2, p.~44 \enspace · \enspace Corollary 15.4, p.~45}
+
+\subhead{From the parent class to central extensions}
+Marking one input of the invariant fifth class in weight twenty gives
+the fourth class in weight nineteen. A second contraction selects a line in a two-dimensional
+multiplicity space. Here \(\delta=\det V\).
+\[
+ \underbrace{\delta^{10}\otimes L(0)}_{(j,w)=(5,20)}
+ \ \longrightarrow\
+ \underbrace{(\delta^9\otimes V)\otimes L(2)}_{(4,19)}
+ \ \longrightarrow\
+ \underbrace{\delta^9\otimes L(4)}_{(3,18)}
+\]
+The arrows retain the remaining factors after a contraction. The
+parent's \(2+3\) cut has rank \(60\) after contracting against
+second cohomology. The resulting Frobenius quotient has dimensions
+\((1,6,60,60,6,1)\).
+\where{Marking in §10.5, p.~30 \enspace · \enspace Theorem 16.2, pp.~47--48 \enspace · \enspace §16.3, p.~49}
+\vspace{6pt}
+The weight-nineteen class lifts through every central extension but fails
+to lift through a particular tower of two. Its invariant parent lifts
+precisely for split extensions on the plane.
+\where{Relation depth in §18, p.~54 \enspace · \enspace Theorem 19.1, p.~55 \enspace · \enspace Corollary 19.2, p.~57}
+
+\footer{\idtag{A01} \enspace For the other fourth class see §17, pp.~50--53, and Proposition 20.2, p.~59. Compare product length, relation depth and lifting in the table in §22, p.~68.}
+
+\leaf{Seven companion studies}{guide-companions}{Generators, resolutions and modules}
+\standfirst{Pair the first and sixth studies for growth and scalar modules.
+Read the fourth and seventh before the third for the nilpotence threshold.}
+
+\vspace{14pt}\barline\vspace{10pt}
+\topic{B01}{How many generators are needed?}{The adjoint third group
+is nonzero exactly when \(n\geq13\) and \(\dim V\geq3\). The shape \mbox{\((6+d,6,1)\)} occurs with multiplicity \(1+\lfloor d/2\rfloor\).
+For fixed rank \(r\geq 3\), the growth lower bound has order \(n^{2r-1}\).
+\where{Theorems 1.1--1.2, p.~1 \enspace · \enspace §§6--8, pp.~8--13}}
+\vfill
+\topic{B02}{When do free extensions preserve equivalences?}{For connected
+ordinary symmetric operads, left properness is equivalent to the PBW
+property for the module envelope. The first Jordan obstruction on a
+zero-product space is \(\Sym^3 V\) in weight three. See the pushout
+example for its effect on base change.
+\where{Theorem 1.1, p.~1 \enspace · \enspace §§5--6, pp.~5--7}}
+\vfill
+\topic{B03}{Where does the third comparison fail?}{It is an isomorphism
+for every ordinary Jordan algebra of nilpotence class at most five.
+In the free nilpotent quotients the weight-thirteen obstruction moves
+from the fourth cokernel to the third kernel at class six. A family
+of distinct two-types is indexed by \(\mathbb P^{38}(k)\).
+\where{Theorems 1.1--1.2, pp.~1--2 \enspace · \enspace §§5--6, pp.~9--13}}
+\vfill
+\topic{B04}{What follows a minimal generator?}{A degree-\(d\) generator in
+arity \(n\) forces a containing diagram in degree \(d+1\) and arity
+\(n+1\) or \(n+2\). These successors rule out homotopical compactness
+of the Jordan operad.
+\where{Theorem 1.1, p.~1 \enspace · \enspace Theorem 4.3, p.~5 \enspace · \enspace Theorem 6.1, p.~7}}
+\vfill
+\topic{B05}{When does a product factor disappear?}{The projection
+\(A\times B\to B\) preserves derived indecomposables if the unit of
+\(H_0A\) acts as the identity on all of \(H_*A\). For a unit valid through degree \(d\),
+the first possible defect is in degree \(d+1\).
+\where{Theorem 1.1, p.~1 \enspace · \enspace Theorem 5.1, p.~6 \enspace · \enspace Corollary 5.2, p.~7}}
+\vfill
+\topic{B06}{What does a scalar representation see?}{For the free
+plane the derived scalar representation algebra has a model with
+zero differential. The augmentation module has a nonformal derived
+endomorphism algebra, witnessed by a triple Massey product of
+bidegree \((4,4)\).
+\where{Theorems 1.1--1.2, p.~1 \enspace · \enspace Proposition 3.2, p.~3 \enspace · \enspace §7, pp.~8--9}}
+\vfill
+\topic{B07}{Does passing to ordinary Lie chains lose classes?}{For an
+algebra generated by one element, descent holds exactly in the free
+or unital case. For zero multiplication, explicit split subspaces in
+the descent kernel still map injectively to Quillen homology.
+\where{Theorem 1.2, p.~1 \enspace · \enspace Theorem 3.1, p.~3 \enspace · \enspace §§4--6, pp.~4--8}}
+
+\vspace{13pt}\barline\vspace{5pt}
+{\sffamily\fontsize{9.8}{12.2}\selectfont\color{slate}
+Several papers cite an earlier version of the first-arity calculation. Its statements are in \idtag{A01} on p.~2.}
+
+\leaf{When does a trace detect a class?}{guide-traces}{Derived traces and the Albert algebra}
+\standfirst{\idtag{C01} \enspace A matrix representation \(\rho\) turns a Jordan pairing
+\(\langle a,b\rangle\) into the invariant function
+\(\operatorname{tr}(\rho(a)\rho(b))\). A trace can vanish at every
+matrix size and still carry information visible to another target.}
+
+\subhead{Follow the two possible losses}
+Equation (1.2) on p.~2 factors the trace through two maps before
+evaluation on matrices. The first uses the product of the two
+arguments. Its kernel is the image of a connecting map from Jordan
+Quillen homology. The second passes to cyclic words in a derived
+special envelope. Its kernel on the first image is controlled by
+a change of coefficients.
+\where{Theorem 3.2 and Corollary 3.3, pp.~7--8 \enspace · \enspace Theorem 5.1, p.~14}
+
+\subhead{First fix a weight and degree}
+For an ordinary positively weighted source, write \(w\) for input
+weight and \(q\) for homological degree. Theorem 4.2 on p.~11 gives a
+single matrix size sufficient to recover the common kernel of the
+pairing trace in that bidegree,
+\[
+          \ker T_n=\bigcap_{r\geq1}\ker T_r
+          \qquad\text{for }n\geq\max(1,w-q-2).
+\]
+The table on that page gives separate bounds for the full invariant
+algebra. The second loss above can first occur at \(w-q=6\).
+On this diagonal it can occur only in degrees zero and one.
+\where{Theorem 7.2, p.~22 \enspace · \enspace Theorem 8.1, p.~23}
+
+\subhead{Two Albert tests with different conclusions}
+For the relation \(ab=0\), a pairing missed by all matrix traces gives a nonzero
+square-zero function on the Albert representation scheme. Every
+field-valued point kills a nilpotent function. The next example gives
+a pointwise separation. Write \(L_a\) for left multiplication and
+\(U_a=2L_a^2-L_{a^2}\). The two polynomials are
+\[
+        f=xy+z^2,\qquad
+        g=[U_y,U_x]z+4[L_y,L_x]z^3 .
+\]
+Formula (11.3) places the associative expansion of \(g\) in the ideal
+of the expansion of \(f\). The Albert evaluation (11.4) over \(k(\sqrt{-1})\) has
+\(f=0\) and \(g\ne0\). Theorem 11.1 answers the pointwise problem \(\mathrm{(I)}'\)
+of Anquela, Cortés and Shestakov. The identity question
+\(\mathrm{(II)}'\) remains open here.
+\where{Theorem 10.2, p.~27 \enspace · \enspace §11, pp.~29--31}
+
+\subhead{What changes in positive degree?}
+A subdivision of \(K_{3,3}\) gives a degree-one class detected by the
+Albert trace. Passing to the complement of a seven-cycle preserves
+the class while every finite-dimensional semisimple target loses it.
+A suitable nonsemisimple target detects it.
+\where{§§13--14, pp.~38--44 \enspace · \enspace Theorems 15.1 and 16.1, pp.~45, 48}
+
+\footer{A source-dependent construction is given in \idtag{C01} Theorem 5.4, p.~16. For finite-dimensional positively weighted sources, the split extension by the dual regular module detects all pairing classes.}
+
+\leaf{Checking the claims}{guide-checks}{Verification and open questions}
+\standfirst{A checksum inventory checks the integrity of the distributed data.
+A mathematical verification checks equations on those data.
+Rebuilding a large differential is a further operation. Choose the
+level that corresponds to the claim you want to examine.}
+
+\subhead{How to read a rank certificate}
+Suppose consecutive differentials satisfy \(d_jd_{j+1}=0\), and let \(b\)
+be the dimension of the middle chain group. Nonzero minors modulo a
+prime give lower bounds \(r,s\) for the two rational ranks when the
+chosen bases admit reduction at that prime. Then
+\[
+          0\leq\dim H_j\leq b-r-s .
+\]
+If the upper bound is zero, both ranks are exact. A positive upper
+bound alone does not prove survival. For the extra step, compare
+the integral witnesses in \idtag{A01} \refs{§14.2, pp.~41--42} with the
+lifting argument in \refs{§15.2, pp.~43--45}.
+
+\subhead{Verification directories}
+Run commands from the corresponding directory under \cmd{checks/}.
+Each directory has its own \cmd{README.md}. Keep assertions enabled.
+\vspace{7pt}
+
+{\fontsize{10.2}{13.1}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{sea}}p{15mm}X@{}}
+\toprule
+A01 &\cmd{python -B verify.py --characters-only} checks character and record
+arithmetic. The default run adds selected witnesses. The options
+\cmd{--binary}, \cmd{--outer}, \cmd{--plane} and \cmd{--trees} reconstruct
+different matrix families. \cmd{--all} includes all checks.\\[5pt]
+B01 &Run \cmd{fourth_power.py}, \cmd{sign_corner.py},
+\cmd{four_points.py} and \cmd{variations.py} for reductions, pairings
+and finite growth tests. The uniform argument is in §8, pp.~12--13.\\[5pt]
+B03 &\cmd{python -B verify.py --witnesses} checks integral witnesses.
+Use \cmd{--full} for the additional class-five and class-six matrices.\\[5pt]
+B06 &\cmd{python -B verify.py} checks the stored attaching cycle.
+The \cmd{--rebuild} option also reconstructs it.\\[5pt]
+C01 &\cmd{python -B run_all.py} repeats the finite checks using the
+Python standard library. Appendix A, pp.~52--53, identifies the tables.\\
+\bottomrule
+\end{tabularx}\par}
+
+\vspace{8pt}
+In \idtag{A01} the cyclic calculation has \(496\) partition blocks.
+The \cmd{--direct} option checks all \(183\) blocks through eleven flags
+using the unmixed matrices. \refs{Appendix A, pp.~69--71}
+\subhead{Questions beyond the computed range}
+\idtag{A01} \refs{§22, p.~68} \enspace In higher generator rank, what is
+the first weight of the fourth adjoint group? For a tower of \(r>1\)
+central extensions, is membership of the relation tensor in \(F^{2r}\)
+sufficient for a lift?\par
+\vspace{6pt}
+\idtag{C01} \refs{§17, p.~52} \enspace Which presentations make the
+coefficient map injective on the relevant subspace? How small can a
+nonsemisimple target be if it must detect a class missed by every
+semisimple target?
+\footer{The large reconstructions in \idtag{A01} and \idtag{B03} can take hours. Consult their instructions for dependencies, memory and optional acceleration. Run the large calculations one at a time.}
+\end{document}

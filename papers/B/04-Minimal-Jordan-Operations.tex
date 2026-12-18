@@ -1,0 +1,592 @@
+% !TeX program = xelatex
+% Standalone source. Compile with XeLaTeX until references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,array,enumitem,fancyhdr,needspace,etoolbox,xcolor}
+\definecolor{ink}{RGB}{25,54,78}
+\usepackage[colorlinks,allcolors=ink,unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=2pt}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\J}{\mathsf{Jord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Um}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sch}{\mathbb S}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\onto}{\twoheadrightarrow}
+
+\newcommand{\Op}{\mathcal O}
+\newcommand{\Free}{\mathcal F}
+\newcommand{\TrBar}{\mathsf B}
+\newcommand{\flags}{\widehat E}
+\newcommand{\wt}{\mathrm{wt}}
+
+\fancyhead[L]{\small\itshape Successive generators of the Jordan operad}
+\hypersetup{pdftitle={Successive generators in the minimal model of the Jordan operad},pdfauthor={}}
+\title{\vspace{-1.5em}\bfseries Successive generators in the minimal model\\ of the Jordan operad}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+A generator of the minimal Jordan operad in homological degree
+$d$ and arity $n$ forces a generator in degree $d+1$ and arity
+$n+1$ or $n+2$. Over a field of characteristic zero we prove
+a multiplicity inequality for the attaching differential and show
+that a successor can be chosen with a Young diagram containing
+the original one. The proof uses the vanishing of inner derivations
+on derived indecomposables. Applied to an algebra truncated after
+weight three, it produces boundaries with at most three auxiliary
+inputs. We deduce that the Jordan operad is not homotopically
+compact. We also construct sequences of central higher operations
+and give bounds on the dimensions of the spaces needed to detect
+them.
+\end{abstract}
+
+\section{A question about arities}
+A presentation of an operad specifies its operations and relations.
+The next stage of a minimal resolution records the indecomposable
+identities among these relations \cite{MS}. For the Jordan operad the
+first operation is binary and its defining relation has arity four.
+The generators in the next homological degree already occupy widely
+separated arities. We ask how far one must go in arity to find a
+generator one homological degree higher, starting with any given
+irreducible summand.
+
+Fix a field $k$ of characteristic zero. Let $P=\J$ be the ordinary
+operad of nonunital Jordan algebras and let
+$\rho\colon\Op=(\Free(E),d)\to P$ be a reduced minimal model.
+Thus $E(0)=E(1)=0$, $E$ is nonnegative in the homological grading,
+and $dE$ consists of composites with at least two vertices. We write
+$E_d(n)$ for the generators of degree $d$ on $n$ inputs. A partition
+$\lambda$ of $n$ indexes the Specht module $[\lambda]$.
+
+\begin{theorem}\label{th:step}
+If $[\lambda]$ occurs in $E_d(n)$, then $E_{d+1}(n+1)$ or
+$E_{d+1}(n+2)$ contains a constituent $[\lambda']$ with
+$\lambda\subset\lambda'$. If the first possibility does not occur
+with a containing diagram, there are successors in arity $n+2$
+with $\lambda'/\lambda$ a horizontal two-strip and with
+$\lambda'/\lambda$ a vertical two-strip.
+\end{theorem}
+
+The two strips may give the same diagram. The assertion concerns
+the actual generator sequence of a minimal resolution. The stronger
+statement in Theorem~\ref{th:flags} specifies which projections of
+the differential reach a given summand and controls its multiplicity.
+
+The proof uses a product $A\times Z(U)$, where $Z(U)$ has zero
+multiplication. We take the part linear in each of $n-1$ letters of
+$U$. An attaching tree contributes there only when these letters
+meet the same vertex. A commutator of left multiplications on $A$
+acts trivially on Quillen homology. In a free algebra truncated at
+weight three the same commutator produces a nonzero associator.
+These two facts imply a surjection onto $E_d(n)$ from the next
+degree. The number of old slots in a primitive of the associator
+is at most three.
+
+The binary generator alone suffices for an infinite sequence.
+Section~\ref{sec:seeds} also uses the independent arity-thirteen
+calculation of \cite{First} to obtain a second sequence. No large
+rank calculation enters the proof of Theorem~\ref{th:step}.
+
+\section{Cyclic generators and a resolution by roots}\label{sec:root}
+The polarized Jordan relation is
+\begin{equation}\label{eq:polar}
+ r(a,b,c;v)=
+ \sum_{\cyc(a,b,c)}\bigl(((ab)v)c-(ab)(cv)\bigr)=0
+\end{equation}
+for a symmetric product. In arity three the trees $a(bc),b(ca),c(ab)$
+are independent. At arity four the four choices of $v$ in
+\eqref{eq:polar} are independent by their comb terms.
+
+A tree with $n$ inputs has $n+1$ external flags if the output is
+included. The Jordan operad is cyclic \cite{KM,DK}. To see this at
+the level of the presentation, take the sum $J_i$ of the three
+unrooted trivalent resolutions of five flags with flag $i$ at the
+middle vertex. Rooting $J_v-J_o$ at $o$ gives \eqref{eq:polar}.
+The differences are stable under all permutations of the five
+flags. They span the augmentation subspace of the permutation
+module on the flags. No sign twist is used on the binary product.
+
+\begin{lemma}\label{lem:minimal}
+There is a cyclic minimal model with full-flag generators
+$\flags_d(N)$ such that
+\[
+     E_d(n)=\Res^{S_{n+1}}_{S_n}\flags_d(n+1).
+\]
+For any reduced minimal model, $E_d(n)$ is naturally identified,
+after one suspension, with the degree-$(d+1)$ reduced tree bar
+homology of $P$ in arity $n$.
+\end{lemma}
+\begin{proof}
+Construct the resolution by increasing arity. In arity $n$ a new
+generator occurs alone, since any other nonidentity vertex strictly
+raises the arity. Choose representatives in degree zero for the
+missing operations. Attach degree-one generators to a basis of
+the kernel on degree-zero homology and degree-$(i+1)$ generators
+to representatives of the positive homology in degree $i$. At
+each step the cycles are taken in the algebra of smaller arities.
+The resulting map in arity $n$ is a quasi-isomorphism. In the cyclic
+construction use the full $n+1$ flags at each step and choose the
+sections equivariantly by semisimplicity. Choosing an output on
+an unrooted tree determines an output at every vertex. Thus the
+underlying rooted operad is free on the restricted generators.
+In particular $E_0$ is the product and $E_1$ is the suspended
+space of \eqref{eq:polar} in arity four.
+
+For the second assertion use the coaugmented tree bar of the
+resolution. The maps
+\[
+    I\oplus sE\ \longleftarrow\ \TrBar\Op\
+           \xrightarrow{\TrBar\rho}\ \TrBar P
+\]
+are aritywise quasi-isomorphisms. Here $I$ is the identity sequence
+and $s$ raises degree by one. The left map kills every composite
+and keeps the generator part of a one-vertex label. Minimality
+makes it a chain map. Filter by the sum of the internal degrees
+of the expanded free generators. For a fixed expanded tree the
+remaining differential removes cuts of internal edges with their
+orientation signs. If any such edge exists, insertion of a fixed
+edge when absent contracts the augmented simplex. Exactly the
+single-generator trees remain. For the right map filter by the
+number of bar vertices and use K\"unneth and exact coinvariants.
+The filtrations converge aritywise in each degree. This argument
+also identifies the rooted generators of different minimal models.
+\end{proof}
+
+We will compute the derived indecomposables $\LL Q(Y)$ of a
+connective dg $P$-algebra $Y$, where $Q(Y)=Y/Y^2$. Write
+$\operatorname{root}$ for the operation that cuts a free-operad
+tree immediately below its root, keeping the root label and the
+ordered branches modulo the symmetries at the vertex.
+
+\begin{proposition}\label{pr:root}
+A semifree right $P$-module resolution of $I$ has underlying
+graded module $(I\oplus sE)\circ P$. Its differential on the
+suspended generators is
+\begin{equation}\label{eq:cut}
+   d(se)=\rho(e)-s(\id_E\circ\rho)\operatorname{root}(d_{\Op}e).
+\end{equation}
+Upon evaluation on $Y$ it gives a natural complex with underlying
+space $Y\oplus(sE)(Y)$ computing $\LL Q(Y)$.
+\end{proposition}
+\begin{proof}
+Let $\overline\Op$ be the operadic augmentation ideal. Root cutting
+identifies its underlying graded right module with $E\circ\Op$.
+Take the cone of the inclusion $\overline\Op\to\Op$. It resolves
+$I$ over $\Op$. The cone is semifree since every root arising in
+$d_{\Op}e$ has degree smaller than $|e|$. Put the identity
+generator first, then filter by degrees of the remaining generators.
+Extension along $\rho$ is a quasi-isomorphism on each associated
+graded term, since it acts on free right factors by $\rho$.
+The filtration is exhaustive and bounded in each total degree.
+This proves the resolution assertion and the sign in \eqref{eq:cut}.
+
+For clarity, take a semifree replacement $T\to Y$. Evaluation of
+the resolution on $T$ is equivalent to its evaluation on $Y$ by
+the same filtration and exact Schur evaluation over a field of
+characteristic zero. Evaluation on $T$ maps quasi-isomorphically
+to $I\circ_P T=Q(T)$. Indeed, filter by the total degrees of the
+free algebra generators of $T$. Their differential lowers the
+filtration and the associated map is evaluation of the right-module
+resolution on the generating space. This proves the assertion
+including natural maps by the indicated zigzag.
+\end{proof}
+
+\section{A boundary for every cubic associator}
+We recall why a degree-zero inner derivation disappears on
+indecomposables. For $a,b$ in an ordinary Jordan algebra let
+$\delta=[L_a,L_b]$. In any Jordan algebra
+\begin{equation}\label{eq:inner}
+  [[L_a,L_b],L_c]=L_{a(bc)-b(ac)} .
+\end{equation}
+For example subtract the polarized relation with middle letter $a$
+from the one with middle letter $b$ on the remaining three letters,
+including the variable acted upon, and collect terms. The identity
+is the derivation rule for $\delta$. It also holds for even $a,b$
+in the graded setting by polarization with signs.
+
+\begin{lemma}\label{lem:inner}
+On the complex of Proposition~\ref{pr:root} the diagonal action of
+$\delta$ on the inputs induces zero on homology.
+\end{lemma}
+\begin{proof}
+Take a surjective connective semifree replacement and lift $a,b$
+to degree-zero cycles. Their commutator of multiplications is a
+chain derivation by \eqref{eq:inner}. The two maps used to compare
+the root complex with the ordinary indecomposables of this
+replacement commute with the derivations. The comparison with $Y$
+does so on each input. For the augmentation to indecomposables use
+the derivation rule on each evaluated branch. On ordinary
+indecomposables of the resolution the lifted derivation is zero
+since all its values are products. This proves the assertion.
+\end{proof}
+
+Fix $m\geq1$ distinct letters $u_1,\ldots,u_m$ and put
+$U=\bigoplus_i ku_i$. For an ordinary algebra $A$ take the
+multilinear $U$-part of the root complex on $A\times Z(U)$.
+Call the inputs from $A$ old. Remove the summand on $Z(U)$ alone
+using the split projection. After undoing the suspension, the
+remaining complex $K(A)$ has terms
+\begin{equation}\label{eq:slots}
+ K_i(A)=\bigoplus_{l\geq1}
+        E_i(m+l)\otimes_{k[S_l]} A^{\otimes l}.
+\end{equation}
+The $m$ letters in $U$ are fixed individually by $S_l$.
+A branch with an input from each factor has value zero. A product
+of two letters of $U$ also has value zero. Thus in a contributing
+term all the $u_i$ are attached directly to the root and every
+other branch is an old binary tree. The first term of \eqref{eq:cut}
+vanishes on the mixed part. We use the unsuspended sign for the
+second term in \eqref{eq:cut}.
+
+Since $d_{\Op}$ is decomposable, each surviving summand evaluates
+at least two old slots to one, while keeping at least one old slot.
+Consequently the differential strictly lowers $l$ and the one-slot
+part consists of cycles. Set $n=m+1$, $W=E_d(n)$, and let
+\[
+ D=\langle a(bc)-b(ac),\ b(ca)-c(ba)\rangle\subset P(3).
+\]
+The three independent trees identify $D$ with the standard
+$S_3$-module $[2,1]$ and $P(3)$ with $k\oplus D$.
+
+\begin{lemma}[Cubic boundary]\label{lem:cubic}
+Let $F$ be free on the ordinary letters $a,b,c$. In $K(F)$ the
+one-slot space $W\otimes D$ in multidegree $(1,1,1)$ consists
+of boundaries with primitives using two or three old slots.
+\end{lemma}
+\begin{proof}
+Let $N=F/F_{\geq4}$ with the weight grading by number of letters.
+On $N\times Z(U)$ the derivation $\delta$ associated to $(a,0)$
+and $(b,0)$ is zero on the second factor. On $N$ it sends
+$c$ to $a(bc)-b(ac)$. The diagonal action on the one-slot cycle
+$w\otimes c$ is $w\otimes\delta c$. This is a boundary by
+Lemma~\ref{lem:inner}, since the mixed multilinear part is a
+direct summand preserved by the action. Project a primitive to
+multidegree $(1,1,1)$ in the old generators. Every slot has
+positive weight, so at most three can occur. A one-slot term
+can be dropped because it is already closed. The map $F\to N$
+is an isomorphism on the entire complex in this multidegree.
+Relabelling $a,b,c$ gives all of $D$.
+\end{proof}
+
+\begin{remark}
+The argument used the diagonal infinitesimal action itself.
+It requires no integration of derivations to automorphisms, and
+no excision hypothesis on the product. The small algebra $N$ serves
+only to keep the degree of the old words bounded.
+\end{remark}
+
+\section{Two projections of the attaching differential}
+Write $X_r=E_{d+1}(m+r)$ with $r$ ordered old leaves. The differential
+on two bare old leaves, projected to one old slot, defines
+\[
+        \alpha\colon (X_2)_{S_2}\longrightarrow W
+\]
+after identifying the binary product with a basis of $P(2)$.
+For three bare leaves take the projections to one and two old
+slots respectively,
+\[
+  \gamma\colon X_3\longrightarrow W\otimes P(3),\qquad
+  \eta\colon X_3\longrightarrow
+            K_d(F)_{(1,1,1),\,l=2}.
+\]
+All maps use the actual coefficients in $d_{\Op}$, including the
+signs of the attaching trees. In particular, a three-slot source
+can be used by itself as a primitive for a one-slot class exactly
+when its two-slot image vanishes.
+
+\begin{proposition}\label{pr:surj}
+There is a surjection
+\begin{equation}\label{eq:surj}
+  (X_2)_{S_2}\oplus\Hom_{S_3}(D,\ker\eta)
+        \longrightarrow W,\qquad
+  (x,f)\longmapsto \alpha(x)+v_f ,
+\end{equation}
+where $v_f$ is specified by $\gamma f(z)=v_f\otimes z$ for $z\in D$.
+\end{proposition}
+\begin{proof}
+In multidegree $(1,1,1)$ a two-slot source has a single letter
+beside a pair product. The three choices of the pair yield exactly
+$(\im\alpha)\otimes P(3)$ in the one-slot term. A three-slot
+source has all entries bare. Its component in two slots cannot
+be cancelled by a source with fewer slots. The complete space
+of one-slot boundaries is therefore
+\[
+       (\im\alpha)\otimes P(3)+\gamma(\ker\eta).
+\]
+It contains $W\otimes D$ by Lemma~\ref{lem:cubic}. Applying the
+exact functor $\Hom_{S_3}(D,-)$ gives \eqref{eq:surj}, using
+$\End_{S_3}(D)=k$ and the multiplicity one of $D$ in $P(3)$.
+\end{proof}
+
+\begin{example}
+For the binary product take $m=1$, $d=0$. Here $E_1(3)=0$,
+so there is no two-slot contribution. Denote the active input by
+$u$ and the quartic generator with differential \eqref{eq:polar}
+by $e$. Its one-slot differential on $e(u,a,b;c)$ is $u((ab)c)$
+with our unsuspended sign. The difference
+$e(u,b,c;a)-e(u,a,c;b)$ supplies the boundary $u(a(bc)-b(ac))$.
+The increment of two in Theorem~\ref{th:step} is already necessary
+at the first step.
+\end{example}
+
+Let $e_d(\lambda)$ and $\widehat e_d(\Lambda)$ denote the rooted
+and full-flag multiplicities and $c^\Lambda_{\lambda,\nu}$ the
+Littlewood--Richardson coefficient.
+
+\begin{theorem}\label{th:flags}
+For every $\lambda\vdash n$, $n\geq2$, one has
+\begin{equation}\label{eq:bound}
+ e_d(\lambda)\leq
+ \sum_{\Lambda\vdash n+2}c^\Lambda_{\lambda,(2)}
+                   \widehat e_{d+1}(\Lambda)
+ +\sum_{\Lambda\vdash n+3}c^\Lambda_{\lambda,(2,1)}
+                   \widehat e_{d+1}(\Lambda).
+\end{equation}
+Whenever the left side is nonzero, a summand on the right supplies
+a nonzero component of the map \eqref{eq:surj} on the indicated
+target type.
+\end{theorem}
+\begin{proof}
+In the cyclic model the $m$ active leaves and the output are $n$
+flags. The test for a surviving attaching tree says exactly that
+these $n$ flags meet the same vertex and that all remaining vertices
+are binary. A permutation of these flags respects both conditions.
+Rerooting across the common vertex moves only degree-zero branches,
+so there is no additional Koszul sign. On the target with one old
+slot, use that slot as output. The remaining $n$ flags act by the
+ordinary rooted action on $W$. On $X_r$ one obtains the restriction
+of $\flags_{d+1}(n+r)$ to $S_n\times S_r$. This makes $\alpha$,
+$\gamma$ and the condition $\eta=0$ equivariant.
+
+The first term of \eqref{eq:surj} selects the trivial $S_2$ type.
+The second is a submodule of the multiplicity space of $[2,1]$
+for $S_3$. Restriction to the product groups and semisimplicity
+give \eqref{eq:bound}. Projecting to a particular target copy in
+the surjection proves the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:step}]
+A contribution from $[2]$ gives a horizontal two-strip over
+$\lambda$. Remove a corner of this strip to obtain the required
+rooted type on $n+1$ inputs. For a contribution from $[2,1]$,
+use the two inclusions of this module in the inductions of
+$[2]\boxtimes[1]$ and $[1,1]\boxtimes[1]$. By transitivity of
+induction and Pieri's rule there are intermediate diagrams formed
+from $\lambda$ by adding a horizontal and a vertical two-strip,
+respectively, followed by one box. Each is a corner removal of
+$\Lambda$ and hence occurs in the rooted module on $n+2$ inputs.
+\end{proof}
+
+\section{Two sequences and their consequences}\label{sec:seeds}
+The proof so far used only the cyclic presentation, the absence
+of a cubic relation and the fact that the commutators of left
+multiplications are derivations. We record separately the effect
+of a computation in one higher arity.
+
+\begin{corollary}\label{cor:sequences}
+There are sequences of constituents $[\lambda_d]\subset E_d(n_d)$
+with $\lambda_d\subset\lambda_{d+1}$ and $n_{d+1}-n_d\in\{1,2\}$
+having the following initial data and bounds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Starting at $\lambda_0=(2)$ one can take
+$d+3\leq n_d\leq2d+2$ for $d\geq1$.
+\item Starting at $\lambda_2=(6,6,1)$ one can take
+$d+11\leq n_d\leq2d+9$ for $d\geq2$.
+\end{enumerate}
+In both sequences the diagrams may be chosen to have at most
+$d+1$ rows. In each degree $2\leq d\leq8$ the two sequences give
+generators in distinct arities.
+\end{corollary}
+\begin{proof}
+The product first gives a generator in arity four, since there is
+no degree-one generator in arity three. This determines the
+initial step of (a). For (b) the input is the arity-thirteen
+calculation of \cite[\S\S2--7]{First}. In that calculation the
+degree-three reduced bar homology of $\J$ in arity thirteen is
+the sum
+\[
+     [6,6,1]\oplus[6,5,1,1]\oplus[6,4,3]\oplus[5,4,4].
+\]
+To specify the identification, the degree-one homology of the
+free presentation by the product and the suspended relation is
+divided by input and output consequences of earlier cycles.
+This is the degree-two generator space by the arity construction
+in Lemma~\ref{lem:minimal}. The computation in the cited paper
+identifies that quotient with the first adjoint third multiplicity
+in this arity. Only its first displayed summand is needed.
+
+At a step adding two boxes choose the horizontal strip. It creates
+at most one new row. The bounds result from summing the possible
+increments starting at the specified arities. Finally $2d+2<d+11$
+for $d\leq8$.
+\end{proof}
+
+For a zero-product algebra $Z(V)$ the complex of
+Proposition~\ref{pr:root} has zero differential. Every nonidentity
+branch evaluates to zero and the model is minimal. Thus for
+$d\geq0$ the term of input weight $n\geq2$ is
+\begin{equation}\label{eq:eval}
+  H_{d+1}\LL Q(Z(V))_n
+       \cong E_d(n)\otimes_{k[S_n]}V^{\otimes n}.
+\end{equation}
+In particular, each of the above constituents is detected on
+$V=k^{d+1}$. The first successor of $(6,6,1)$ occurs in arity
+fourteen or fifteen and is visible on four generators. The second
+sequence meets every pair of consecutive arities starting at or
+above thirteen. Neither assertion requires identifying which of
+the two possible arities occurs first.
+
+\begin{proposition}\label{pr:central}
+Suppose $d\geq1$ and the space in \eqref{eq:eval} is nonzero.
+Every nonzero functional on that space defines a central
+degree-$d$ operation on $V[0]\oplus k[d]$ with zero binary
+product. Distinct functionals give distinct structures up to
+full-bar infinity isomorphisms acting identically on homology.
+\end{proposition}
+\begin{proof}
+Give the top line weight $n$ and $V$ weight one. Let the
+generators of $E_d(n)$ evaluate on pure $V$ inputs by the given
+functional. Declare every nonidentity operation with a top input and every
+other generator to be zero. In a tree with at least two vertices
+either a vertex evaluates to zero or a top output enters another
+operation. Thus all attaching differentials are respected.
+
+For the assertion about changes of coordinates take the cofree
+coalgebra on $V[0]\oplus k[d]$ over $C=\TrBar\Op$. The only nonzero
+part of its structure coderivation besides the internal differential
+is the map $a\colon C_{d+1}(V)\to k[d]$ that evaluates the
+one-vertex projection. A coalgebra map with identity linear part
+has just one possible further cogenerator component
+$b\colon C_d(V)\to k[d]$. This follows since each positive bar
+label has degree at least one. Projecting the chain-map equation
+to the top line on pure $V$ inputs gives $a'-a=\pm b\,d_C$.
+Every nested nonlinear term has a top input, and disjoint insertions
+with an outer bar label have zero cogenerator projection.
+The difference therefore kills cycles. Lemma~\ref{lem:minimal}
+identifies the homology of those cycles with the generator space,
+so the two functionals agree. This argument still applies if the
+weights are forgotten while the two homology identifications are kept.
+\end{proof}
+
+\section{Independence of choices and finite models}
+The separation between two-slot and three-slot boundaries admits
+an intrinsic formulation. If $F_jK$ denotes the subspace with at
+most $j$ old slots, consider in cubic multidegree the two subspaces
+\[
+      d(F_2K)\cap F_1K \ \subseteq\ d(F_3K)\cap F_1K .
+\]
+A comparison over $P$ between two minimal resolutions exists by
+lifting along the aritywise surjective quasi-isomorphism from the
+target resolution. Its linear term on generators is an isomorphism
+by the tree bar comparison of Lemma~\ref{lem:minimal}. The cone
+construction of Proposition~\ref{pr:root} sends a comparison tree
+to its root with the remaining branches evaluated. On the mixed
+multilinear summand every surviving nonlinear term decreases the
+old slot count. The resulting map is therefore filtered, with
+invertible diagonal. Its inverse on each finite slot filtration
+is obtained by triangular elimination. This identifies both
+displayed subspaces and their quotient in any two models.
+In particular the need for a three-slot contribution survives
+a change of equivariant sections.
+
+\begin{theorem}\label{th:compact}
+The Jordan operad is not homotopically compact among reduced
+connective dg operads. It cannot be a homotopy retract of a
+reduced positive-weight cofibrant quasi-free operad whose generators
+are bounded in arity or bounded above in homological degree.
+\end{theorem}
+\begin{proof}
+Let $\Op_{\leq l}$ be generated by the generators in arities
+at most $l$. Every vertex of an attaching tree has fewer inputs
+than its source, so these are dg suboperads. The inclusions are
+successive free cell extensions and their filtered homotopy
+colimit represents $P$. If maps from $P$ commuted with filtered
+homotopy colimits, the identity would factor in the homotopy
+category through one stage. Reduced tree bar homology of that
+stage is the suspension of its generator space by the cut
+filtration. It is zero above arity $l$, contradicting sequence
+(a) of Corollary~\ref{cor:sequences}.
+
+More generally, for a quasi-free operad on generators $W$ the
+one-vertex projection takes values in $s(W,d_{\rm lin})$, where
+$d_{\rm lin}$ is the linear part of the differential. The same
+filtration by total generator degree contracts all expanded
+trees with an internal edge. The filtration comparison with the
+one-vertex projection therefore gives $sH(W,d_{\rm lin})$ for
+the reduced bar homology. A bound on either grading of $W$ would
+pass to a homotopy retract, again contradicting (a).
+\end{proof}
+
+The unbounded sequence concerns increasing homological degrees.
+For a fixed degree the question of generation by substitutions
+is different. In particular, the proof gives no finite-generation
+criterion for the right module of free adjoint third homology.
+
+\Needspace{11\baselineskip}
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{DK} V. Dotsenko and I. Kashuba,
+The three graces in the Tits--Kantor--Koecher category,
+\emph{Orbita Math.} \textbf{2} (2025), 83--101.
+\href{https://doi.org/10.2140/om.2025.2.83}{doi:10.2140/om.2025.2.83}.
+\bibitem{KM} I. Kashuba and O. Mathieu,
+On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://doi.org/10.1016/j.aim.2021.107690}{doi:10.1016/j.aim.2021.107690}.
+\href{https://arxiv.org/abs/1910.06841v1}{arXiv:1910.06841v1}.
+Numbering of propositions and lemmas refers to the preprint.
+\bibitem{MS} M. Markl and S. Shnider,
+Coherence constraints for operads, categories and algebras,
+in \emph{Proceedings of the 20th Winter School on Geometry and Physics},
+Rend. Circ. Mat. Palermo (2) Suppl. \textbf{66} (2001), 29--57.
+\bibitem{First} \emph{Two homological obstructions for free Jordan algebras}.
+Companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

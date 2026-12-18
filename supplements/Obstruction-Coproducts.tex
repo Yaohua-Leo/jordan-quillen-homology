@@ -1,0 +1,506 @@
+% !TeX program = xelatex
+% Compile three times with XeLaTeX. All references are included.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor,needspace,fancyhdr}
+\definecolor{ink}{RGB}{25,54,78}
+\usepackage[unicode,bookmarksnumbered,colorlinks,allcolors=ink,
+ pdftitle={Coproducts of the weight-nineteen Jordan obstruction}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Coproducts of the weight-nineteen Jordan obstruction}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\s}{\mathfrak{sl}_2}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\TAG}{\operatorname{TAG}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PZ}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eqv}{\GL(V)\times\s}
+\newcommand{\bb}{\boxtimes}
+\title{\vspace{-1em}\bfseries Coproducts of the weight-nineteen\\ Jordan obstruction}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3.6em}
+\begin{abstract}
+For the free Jordan algebra on a plane, the middle coproduct of
+every fourth Lie homology class in weight nineteen vanishes.
+Nevertheless the adjoint obstruction has nonzero image in the
+balanced tensor product of the two relation modules. We reduce
+the remaining product test to the determinant component of
+external type \(L(4)\) in third homology in weight eighteen.
+Its multiplicity is one or two. A double contraction gives a
+nonzero pairing modulo \(101\). We state precisely the additional
+rank information that would lift this test to characteristic zero.
+\end{abstract}
+
+\section{From the comparison fibre to a product question}
+Let \(V=kx\oplus ky\), let \(J=J(V)\) be the free nonunital
+Jordan algebra and write \(\g=\TAG(J)\). The ground field has
+characteristic zero unless a residue field is specified.
+Put \(W=L(2)\) for the external adjoint module,
+\(\delta=\det V\), \(A=U_{\rm Lie}(\g)\), and \(I=\ker(A\to k)\).
+Here \(A\) is the ordinary Lie enveloping algebra. The algebra
+representing Jordan modules does not enter the definition of \(A\).
+Write
+\[
+ C_j=H_j^{\rm CE}(\g;k)=\Tor_j^A(k,k),
+ \qquad E^j=C_j^\vee=\Ext^j_A(k,k)
+\]
+with the graded dual taken weight by weight. Denote the weight-\(n\)
+part by \(C_{j,n}\). The index \(j\) counts exterior factors.
+We write \(\bb\) for the external tensor product between the
+generator action and the external \(\s\)-action.
+
+The comparison fibre of~\cite[Sections 3--9]{K} satisfies, for
+this free algebra and \(j\geq3\),
+\[
+ H_j\D_{\rm KM}(J)\cong\Pi C_j
+   \cong \Pi\Tor_{j-2}^A(I,I)
+   \cong \Pi\Tor_{j-2}^A(k,N).
+\]
+Here \(\Pi\) retains types \(L(0),L(2)\), and \(N\) is the
+abelianization of the kernel of the ordinary free Lie presentation
+on \(V\otimes W\). For a general source one must retain the
+derived input and the comparison map. Our arguments concern
+the free source.
+
+We use the two multiplicity-one statements and the marking map
+of~\cite[Theorems 1.3--1.4 and Section 10.5]{T}. Denote the
+corresponding submodules by
+\begin{equation}\label{eq:xy}
+ \mathcal X=(\delta^9\otimes V)\bb W\subset C_{4,19},
+ \qquad \mathcal Y=\delta^{10}\bb k\subset C_{5,20}.
+\end{equation}
+The \((1,4)\) coproduct of \(\mathcal Y\) is nonzero in
+\(C_{1,1}\otimes\mathcal X\). Indeed the operation of marking
+one input and retaining the pure marked generator is the
+length-one part of the exterior coproduct. In particular
+\(\mathcal Y\) is detected by \(E^1 E^4\).
+This does not decide whether a product detects \(\mathcal X\).
+An individual chain must still be identified with a nonzero
+class of~\eqref{eq:xy}. Its bidegree alone cannot do this.
+
+\section{The middle cut and the balanced tensor product}
+
+\begin{lemma}\label{lem:support}
+The weight support of \(C_2\) is contained in
+\(\{2,3,4,5,6,12\}\).
+\end{lemma}
+\begin{proof}
+By~\cite[Proposition 2]{KM} the only external type in \(C_2\)
+is \(L(4)\). Its highest vectors are represented by pairs of
+raising factors. The boundaries from a Cartan factor impose
+balance. Those from a symbol give the skewness of commutators
+of multipliers, already a consequence of balance. Thus
+\[
+ C_2=\B(J)\bb L(4),\qquad
+ \B(J)=\Lambda^2 J\big/
+ \langle (ab)\wedge c+a\wedge (bc)\rangle .
+\]
+This is the balanced quotient of~\cite[Section 2]{G}, distinct
+from the cyclic wedge space of the Lie algebra.
+
+For clarity, the small-weight gap has the following direct
+verification, independent of the arity-thirteen homology ranks.
+In the reversible-word model on \(x,y\) use \(w+w^*\) as a
+basis indexed by reversal orbits, including twice a palindrome.
+On the content \((\lceil n/2\rceil,\lfloor n/2\rfloor)\)
+take distinct unordered pairs of basis words as the exterior
+coordinates. For each unordered triple impose equality of the
+three cyclic expressions \((ab)\wedge c\), clearing the common
+denominator. The following ranks are over \(\F_{1009}\).
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Weight \(n\)&7&8&9&10&11\\
+\midrule
+Exterior dimension&49&107&212&454&896\\
+Relation rank&49&107&212&454&896\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are lower bounds on the rational ranks. Every nonzero
+homogeneous polynomial \(\GL_2\)-representation contains the
+specified central weight, by the formula
+\(\mathbb S_{(a,b)}V=\delta^b\otimes\Sym^{a-b}V\).
+The five vanishings therefore hold in all contents.
+
+For the tail use~\cite[Lemma 3.1]{G}. In a balanced alternating
+form the radical is an ideal and \(L_a\) is skew modulo the
+radical. The identity \(L_{a^3}=3L_{a^2}L_a-2L_a^3\) makes
+\(L_{a^2}L_a\) skew, while commutation of its two factors makes
+it self-adjoint. Thus every fourth power is in the radical.
+The quotient of the free plane by fourth powers vanishes in
+lengths at least twelve. The exact calculation in
+\code{fourth_power.py} obtains seventeen decreasing word
+reductions with no avoiding word of length twelve.
+Moving products across the pairing reduces it to a generator
+paired with a word on \(n-1\) letters. This proves vanishing
+from \(n=13\) on.
+\end{proof}
+
+\begin{theorem}\label{th:middle}
+The entire map \(\Delta_{2,2}:C_{4,19}\to(C_2\otimes C_2)_{19}\)
+is zero. For any cycle \(Z\) representing a nonzero class in
+\(\mathcal X\), the tensor of relations of~\cite[(21)]{K}
+satisfies
+\[
+       0\ne\PZ(Z)\in\ker\bigl(\pi:R_r\otimes_A R_l\to M\otimes_k M\bigr).
+\]
+\end{theorem}
+\begin{proof}
+No two weights in Lemma~\ref{lem:support} sum to \(19\).
+To see what is lost, put \(T=T(V\otimes W)\), \(K=\ker(T\to A)\),
+\(R_r=K/(T_+K)\), \(R_l=K/(KT_+)\) and
+\(M=K/(T_+K+KT_+)\cong C_2\). The two exact sequences obtained
+by splitting the first and last letters give an injection
+\[
+ C_4\ \cong\ \Tor^A_2(I,I)\ \longrightarrow\ R_r\otimes_A R_l .
+\]
+Its value on \([Z]\) is \(\PZ(Z)\), up to the common sign
+convention. The projection onto \(M\otimes M\) gives the
+negative of the middle coproduct by~\cite[(22)]{K}.
+This proves both assertions.
+\end{proof}
+
+A finer test is available before discarding the relation modules.
+Put \(F^r=\im(R_r I^r\otimes_A R_l\to R_r\otimes_A R_l)\).
+Then \(F^1=\ker\pi\), and there is a surjection
+\[
+ M\otimes_k (I/I^2)\otimes_k M\ \longrightarrow\ F^1/F^2,
+ \qquad \bar u\otimes\bar a\otimes\bar v\longmapsto ua\otimes v.
+\]
+Changing any lift changes the result by an element of \(F^2\).
+As \(I/I^2=V\otimes W\) has weight one, only the weight profiles
+\((6,1,12)\) and \((12,1,6)\) can contribute in weight nineteen.
+Whether the image of \(\PZ(Z)\) in this first layer is nonzero
+is a separate question.
+
+\section{The only remaining product test}
+The full coproduct is graded cocommutative, so the two outer
+cuts in degree four are equivalent. We use the invariant parent
+in~\eqref{eq:xy} to restrict their range.
+
+\begin{proposition}\label{pr:factor}
+On \(\mathcal X\), the \((1,3)\) cut can only use the
+\(\delta^9\bb L(4)\) part of \(C_{3,18}\). It is nonzero
+if and only if the weight-\((2,18)\) part of
+\(\Delta_{2,3}\mathcal Y\) is nonzero. Every class in
+\(C_{3,18}\) is primitive.
+\end{proposition}
+\begin{proof}
+Let \(U=C_{1,1}=V\bb W\). In weight two there are no
+three-chains. The bracket on \(\Lambda^2 U\) gives
+\[
+ C_{2,2}\cong\delta\bb L(4)
+       \ \lhook\joinrel\longrightarrow\ \Lambda^2 U ,
+\]
+since \(\Lambda^2 W\otimes\Sym^2 V\) maps onto the adjoint
+products, and the trace handles the scalar summand of
+\(\Sym^2 W\otimes\Lambda^2V\). The \((1,1)\) cut is the
+inclusion into \(U^{\otimes2}\) by antisymmetrization.
+On the invariant parent, coassociativity gives
+\begin{equation}\label{eq:coassoc}
+ (1\otimes\Delta_{1,3})\Delta_{1,4}
+    =(\Delta_{1,1}\otimes1)\Delta_{2,3}.
+\end{equation}
+The first two factors on the right therefore have joint type
+\(\delta\bb L(4)\). To obtain \(\delta^{10}\bb k\) the last
+factor must have type \(\delta^9\bb L(4)\). This also excludes
+the content \((10,8)\) which a single unmarked cut would allow.
+Contraction against \(U^\vee\) on the left spans \(\mathcal X\)
+by~\eqref{eq:xy} and irreducibility. Injectivity of the
+weight-two cut proves the equivalence. Finally the reduced
+coproduct in degree three would need \(C_{2,17}\), which is zero.
+\end{proof}
+
+In particular the only possible product detecting \(\mathcal X\)
+is of degrees one and three, with the degree-three factor of
+external type \(L(4)\). That factor is indecomposable in \(E\).
+Projecting each factor by \(\Pi\) before multiplying would remove
+exactly the channel being tested. If this last cut vanishes,
+\(\mathcal X\) is primitive and pairs with the indecomposable
+quotient in degree four. If it is nonzero, it is injective on
+\(\mathcal X\).
+
+There is a useful comparison in lower weight. For the shape
+\((6,6,1)\) of the adjoint third homology, mark the third
+generator and retain its linear term. The map from the marked
+adjoint module to \(\B(J)_{12}\) in~\cite[Propositions 2.2
+and 3.3]{G} is an isomorphism on the old \((6,6)\) line.
+Its chain description selects the pure marked factor. This is
+precisely the \((1,2)\) cut followed by the corresponding
+external projection. Thus a degree-one times degree-two
+product detects this arity-thirteen summand, again using
+\(L(4)\) outside the projected types.
+
+\section{A characteristic-zero bound in weight eighteen}
+For a quotient \(G\) respecting the two actions write
+\[
+ B_j(G)=\Hom_{\eqv}\bigl(\delta^9\bb L(4),
+                           (\Lambda^jG)_{18}\bigr).
+\]
+Use \(G_t=\g/\g_{>t}\) for the quotient by weights above \(t\).
+We use \(d_j\) for the differential with source length \(j\).
+
+\begin{theorem}\label{th:bound}
+The dimension of \(H_3 B_*(\g)\) is either one or two.
+In this multiplicity, the projection to \(G_{14}\) kills all
+of third homology, while projection to \(G_{15}\) is injective.
+\end{theorem}
+\begin{proof}
+Here are the sizes of the required chain multiplicity spaces.
+The calculations are specified below.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\(B_2\)&\(B_3\)&\(B_4\)&\(B_5\)\\
+\midrule
+\(G_{14}\)&7389&90501&297144&487537\\
+\(G_{15}\)&9112&96264&299242&487537\\
+\(\g\)&13238&99352&299242&487537\\
+\bottomrule
+\end{tabular}
+\end{center}
+The following three lower bounds are obtained from minors modulo
+\(101\). The first numerical column counts diagonal pivots,
+and the second gives the size of a further nonzero minor after
+eliminating those pivots.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Map&Diagonal&Further&Residue of further minor&Rank bound\\
+\midrule
+\(d_4(G_{14})\)&80433&2679&14&83112\\
+\(d_4(G_{15})\)&82531&3581&56&86112\\
+\(d_5(G_{14})\)&208841&4288&27&213129\\
+\bottomrule
+\end{tabular}
+\end{center}
+Projection cannot increase rank. Since \(d_4d_5=0\),
+\begin{equation}\label{eq:range}
+ 86112\leq\rank_{\Q}d_4(\g)
+       \leq299242-213129=86113 .
+\end{equation}
+The Lie algebra has no external \(L(4)\) summand,
+and \(C_{2,18}=0\) by Lemma~\ref{lem:support}. Thus \(d_3\)
+is onto on the selected multiplicities. This passes to each
+quotient by exactness. For \(\g\) we obtain
+\[
+ \dim H_3 B_*(\g)=99352-13238-\rank d_4(\g)\in\{1,2\}.
+\]
+For \(G_{14}\), the lower bound \(83112=90501-7389\)
+forces zero third homology.
+
+For the injectivity claim, a three-cycle in the kernel of the
+projection to \(G_{15}\) has just one factor of weight sixteen
+and two of weight one. The \((16,2)\) component of its
+differential puts the two short factors in the bracket kernel
+\(\delta\bb L(4)\). Use traceless matrices \(e,h,f\) with
+\([h,e]=2e\), and the reversible-word model of~\cite[Section 9]{T}.
+Write \(e_a=e\otimes a\) and \(h_a=h\otimes a\). A highest
+weight-four vector in this kernel has the form
+\[
+ b\wedge e_x\wedge e_y+h_a\wedge e_x\wedge e_y
+ -\tfrac12e_a\wedge(h_x\wedge e_y+e_x\wedge h_y),
+\]
+where \(a\) is reversible of length sixteen and \(b\) denotes
+a scalar matrix with a reversal-odd commutator coefficient.
+This follows by applying the external raising operator.
+The \((17,1)\) component of the differential is
+\[
+ e_{[b,x]+3a\circ x}\wedge e_y
+  - e_{[b,y]+3a\circ y}\wedge e_x ,
+ \qquad a\circ v=(av+va)/2 .
+\]
+Consequently \((b+3a/2)v=v(b-3a/2)\) for both \(v=x,y\).
+Every word of \(b+3a/2\) would have to start with both letters.
+Thus \(b+3a/2=0\), and reversal gives \(a=b=0\).
+There are no kernel cycles in this type. Any projected
+boundary can be lifted as a chain and subtracted, proving
+injectivity on homology. This argument also gives
+\(\rank d_4(G_{15})=\rank d_4(\g)\).
+\end{proof}
+
+\subsection*{Details of the finite check}
+For each content \((a,b)\) use the Jordan and scalar dimensions
+\(u,v\) from~\cite[(18)]{K}. Multiply the factors
+\[
+ (1+ztX^aY^b)^u(1+zX^aY^b)^{u+v}(1+zt^{-1}X^aY^b)^u
+\]
+through the required cutoff. On \([z^j]\) apply
+\(([X^9Y^9]-[X^{10}Y^8])([t^2]-[t^3])\).
+The full alternating sum is \(-1\). This sum alone would not
+give the bound in Theorem~\ref{th:bound}.
+
+For the ranks use the two commuting \(\mathfrak{sl}_2\)
+actions and the coupling conventions of~\cite[Appendix B]{T}.
+The terminal highest weights are \(0,4\). The program constructs
+the brackets from the matrix commutator on words. Order wedges
+by the pair consisting of their largest factor weight \(w\)
+with minimum four, and the number of factors of weight \(w\).
+Bracketing moves weakly forward in this order. On the diagonal,
+keep the factors of weight \(w\) unchanged and apply the smaller
+CE differential through \(w-1\) on the other factors. The local
+pivot submatrices form an invertible triangular minor. Eliminate
+them and retain selected additional rows and columns in the
+Schur complement. The three tested matrices in table order
+have sizes \(3363\times7870\), \(5305\times7870\) and
+\(7870\times7259\). All basis changes use units over
+\(\Z_{(101)}\), since the two highest weights remain at most
+\(20,40\) before coupling. Thus the rank inequalities have
+the indicated direction over \(\Q\).
+
+\section{The double marking over the prime field}\label{sec:modular}
+The following calculation tests the actual marking from
+\cite[Section 10.5]{T}. It does not identify an unspecified
+representative in a separate draft with this class.
+
+Use the weight-twenty cycle \(\xi_{12}\) in the invariant
+determinant component for \(G_{12}\) supplied in
+\code{marking.npz}. For \(G_{15}\) in weight twenty, project
+the central layer of weight fifteen onto the colour highest
+weights one and three in both external types. Call this quotient
+\(G'\). No other colour can occur in weight eighteen of colour
+highest weight zero together with a weight-fifteen factor,
+since the remaining three letters have highest weight at most
+three. Thus the selected chain spaces and differentials in
+weight eighteen agree for \(G'\) and \(G_{15}\).
+
+Lift \(\xi_{12}\) to a five-cycle \(\xi\) of \(G'\) modulo
+\(101\). Given a wedge, extract the coordinate of a specified
+weight-one vector in turn from each exterior factor, deleting it
+with the exterior sign. In the basis \(e,-h/2,-f\) for \(W\)
+first extract \(y\otimes(-f)\), then \(x\otimes(-f)\).
+Use the colour and external highest projections with final
+labels \((1,2)\) and \((0,4)\), respectively. Denote the result
+by \(b\). This is a coordinate of the triple coproduct in
+\eqref{eq:coassoc}. It is a three-cycle since the degree-one
+functionals annihilate brackets.
+
+\begin{proposition}\label{pr:mod}
+In the indicated model over \(\F_{101}\) the three-cycle \(b\)
+is not a boundary. If \(\rank_{\Q}d_4(\g)=86112\) in
+Theorem~\ref{th:bound}, the outer coproduct is nonzero over
+every field of characteristic zero.
+\end{proposition}
+\begin{proof}
+In addition to the original cycle, the data in
+\code{outer.npz} give the lift \(\xi\) and a covector \(\lambda\)
+on the three-chain space. The following checks use the full
+coupled matrices in the indicated quotients.
+\[
+ d_5(G')\xi=0,\qquad d_3(G_{15})b=0,\qquad
+ \lambda d_4(G_{15})=0,\qquad \lambda b=92\bmod101 .
+\]
+For the first equation the source is the invariant weight-twenty
+block. Unused weight-fifteen summands are stored as central
+coordinates with zero high bracket and zero lift. The other
+three equations use the weight-eighteen block.
+The program checks \(805969\) coordinates in the first equation
+and \(299242\) columns in the third. The respective supports
+of \(\xi,b,\lambda\) have sizes \(535085,43936,83484\).
+
+Here is the lifting argument needed for the conditional assertion.
+Work over \(R=\Z_{(101)}\). In weight twenty the differential
+\(d_5(G_{12})\) has the same rank \(501967\) in both fields
+by~\cite[Section 10.4]{T}. Hence \(\xi_{12}\) has an \(R\)-lift
+as a cycle. In the kernel of the projection from \(G'\) to
+\(G_{12}\) on chains, a term has a unique factor of weight at
+least thirteen. Filter by its weight. In length four the remaining
+factors have total weight at most seven and length three.
+The required external types of their homology are \(L(0),L(2)\).
+Their vanishing modulo \(101\) is one of the small-chain checks
+in~\cite[Section 10.2]{T}. Thus the kernel complex has zero
+fourth homology modulo \(101\), and also over \(R\) by finite
+generation and Nakayama's lemma.
+
+Lift \(\xi\) as a chain over the chosen lift of \(\xi_{12}\).
+Its boundary is \(101\) times a cycle in that kernel complex.
+Subtract \(101\) times a primitive of this cycle. This gives
+a closed lift reducing to the prescribed \(\xi\).
+The same filtration in characteristic zero, now in lengths
+four and five, identifies the invariant fifth homology of
+\(\g\) with that of \(G'\).
+
+Under the stated rank hypothesis the rank of \(d_4(G_{15})\)
+is exactly \(86112\) also modulo \(101\), by the nonzero minor
+and Theorem~\ref{th:bound}. Its nonzero elementary divisors over
+\(R\) are units. Thus \(\lambda\) lifts to a covector killing the
+rational boundary image. Its pairing with the twice-marked lift
+is nonzero since it reduces to \(92\). Naturality of the coproduct
+under the Lie quotient and Proposition~\ref{pr:factor} give the
+claim.
+\end{proof}
+
+\paragraph{What remains.}
+The other possible rational rank is \(86113\). In that case a
+single modular cohomology direction can fail to lift. The
+displayed prime-field pairing alone would then leave the rational
+product test undecided. One sufficient alternative is an explicit
+rational covector annihilating the fourth differential and
+detecting the double mark. In either case the middle-cut
+vanishing and the nonzero balanced tensor of Theorem~\ref{th:middle}
+are unconditional given the class in~\eqref{eq:xy}.
+
+\paragraph{A possible test modulo \(101^2\).}
+The one-rank gap also allows a test that avoids finding a full
+rational cochain. Write \(D=d_4(G_{15})\) on the selected block
+over \(R\), and choose \(w\) with \(Dw=0\bmod101\).
+Put \(v=Dw/101\in B_3(G_{15};R)\). The reduction of \(v\)
+modulo the image of \(D\) is independent of the choice of lift
+of \(w\bmod101\), and can be computed modulo \(101^2\).
+If \(v\bmod101\) and \(b\) are independent modulo \(\im(D\bmod101)\),
+the rational outer cut is nonzero. Indeed adjoining these two
+columns raises the modular rank to at least \(86114\).
+Over \(\Q\), \(v\) is a boundary and \(D\) has rank at most
+\(86113\), so the lifted double mark must increase its rank.
+This is a sufficient criterion. A zero Bockstein would leave the
+question open.
+
+\paragraph{Reproduction.}
+Run \code{python check.py} for the fourth-power, central-weight
+and character checks. Run \code{python check.py --full} to
+construct the coupled matrices from words, verify the rank
+bounds and test the lift and pairing. Details of the conventions
+and software are given in the accompanying \code{README.md}.
+
+\begin{thebibliography}{KM}\small\raggedright
+\bibitem[G]{G} \emph{Two and three generators in the Lie homology
+of free Jordan algebras}, research manuscript, Sections 2--3,
+especially Propositions 2.2 and 3.3 and Lemma 3.1.
+\bibitem[K]{K} \emph{The Kashuba--Mathieu obstruction complex},
+research note, Sections 3--9 and 12--14, especially
+equations (14)--(17) and (20)--(22).
+\bibitem[KM]{KM} I. Kashuba and O. Mathieu, On the free Jordan
+algebras, \emph{Adv. Math.} \textbf{383} (2021), 107690.
+Numbering follows
+\href{https://arxiv.org/abs/1910.06841v1}{arXiv:1910.06841v1}.
+\bibitem[T]{T} \emph{Two homological obstructions for free Jordan
+algebras}, research manuscript, Theorems 1.1, 1.3 and 1.4,
+Sections 9--10 and Appendix B, with computational supplement.
+\end{thebibliography}
+\end{document}

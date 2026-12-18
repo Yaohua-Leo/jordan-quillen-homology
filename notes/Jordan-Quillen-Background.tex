@@ -1,0 +1,2065 @@
+% !TeX program = xelatex
+% Standalone English article. Run XeLaTeX until references stabilize. No external bibliography or figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype,booktabs,array,longtable,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{24,54,84}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Jordan Quillen Homology and Derived Representations: Foundations and Constructions}]{hyperref}
+\usepackage{bookmark}
+\usepackage{needspace}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{0.46em}
+\setlength{\cftsecnumwidth}{1.8em}
+\usepackage{etoolbox}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Jordan Quillen homology and derived representations}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.8em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\kk}{k}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Qq}{\mathbb Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\II}{\mathbb I}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAj}{\mathcal A}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\W}{W}
+\newcommand{\Jord}{\mathsf{Jord}}
+\newcommand{\SJ}{\mathsf{SJ}}
+\newcommand{\Ass}{\mathsf{Ass}}
+\newcommand{\Com}{\mathsf{Com}}
+\newcommand{\U}{U_{\mathrm{mod}}}
+\newcommand{\Us}{U_{\mathrm{sp}}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\Bcy}{\mathcal B}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\DRep}{\operatorname{DRep}}
+\newcommand{\HR}{\operatorname{HR}}
+\newcommand{\QH}{H^{Q,\Jord}}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\Lot}{\otimes^{\mathbf L}}
+\newcommand{\Lcirc}{\circ^{\mathbf L}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\refms}[1]{\par\smallskip\noindent{\small\textit{Manuscript.} #1}\par\smallskip}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Inder}{Inder}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\TAG}{TAG}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\rank}{rank}
+\title{\bfseries Jordan Quillen Homology and\\ Derived Representations\\[5pt]
+\large Foundations, comparison maps, and obstruction spaces}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{abstract}
+We develop the algebraic language needed to compare derived indecomposables
+of a Jordan algebra with the adjoint multiplicity in the Chevalley--Eilenberg
+chains of its Tits--Allison--Gao Lie algebra. Two representation problems lead
+to distinct associative envelopes. A marked input relates the module envelope
+to Lie homology, and cyclic symmetry relates the resulting syzygies to
+matchings of labelled flags. We explain the roles of units, homotopes, current
+modules, scalar specialization and the passage from a homotopy fibre to a
+kernel on homology. The exposition follows homological grading throughout.
+\end{abstract}
+\noindent\textit{Scope.} This article is a guide to the terminology and
+constructions in the manuscript of 9 December 2026~\cite{MS}. Section numbers
+in the italic source notes refer to that manuscript. Statements attributed to the manuscript explain its constructions.
+They have no role as assumptions in the basic definitions.
+\tableofcontents
+\clearpage
+
+\section{Gradings, signs and homological algebra}\label{sec:signs}
+\refms{Sections 1--2, 12, 19, 32 and Appendices A, B, E.}
+Let \(k\) be a field of characteristic zero. Tensor products are over \(k\)
+unless another ring is indicated. All direct sums are algebraic.
+A chain complex \(C\) has maps \(d\colon C_i\to C_{i-1}\) with \(d^2=0\).
+Its cycles, boundaries and homology are
+\[
+ Z_iC=\ker d_i,\qquad B_iC=\im d_{i+1},\qquad H_iC=Z_iC/B_iC.
+\]
+A quasi-isomorphism induces an isomorphism on every homology group.
+A complex is \emph{connective} if \(C_i=0\) for \(i<0\).
+We use the suspension \((sC)_i=C_{i-1}\) with \(d(sx)=-s(dx)\).
+For homogeneous \(x,y\), the symmetry and differential on a tensor product are
+\[
+ x\otimes y\longmapsto(-1)^{|x||y|}y\otimes x,\qquad
+ d(x\otimes y)=dx\otimes y+(-1)^{|x|}x\otimes dy .
+\]
+The sign of a permutation is obtained by composing these interchanges.
+The graded symmetric and exterior powers impose respectively the relations
+\(x\otimes y-(-1)^{|x||y|}y\otimes x\) and
+\(x\otimes y+(-1)^{|x||y|}y\otimes x\). In particular an odd generator
+squares to zero in a graded commutative algebra.
+
+\begin{definition}[Cone and homotopy fibre]
+For a chain map \(f\colon C\to D\), set
+\[
+ \Cone(f)=D\oplus sC,\qquad d(y,sx)=(dy+f(x),-s\,dx),
+ \qquad \fib(f)=s^{-1}\Cone(f).
+\]
+A degreewise surjection has \(\ker f\simeq\fib(f)\).
+The associated homology sequence gives a short exact sequence
+\begin{equation}\label{eq:fibre}
+ 0\To\coker H_{i+1}(f)\To H_i\fib(f)\To\ker H_i(f)\To0 .
+\end{equation}
+\end{definition}
+Thus an obstruction in fibre degree \(i\) can manifest itself one degree
+higher as a failure of surjectivity. Formula~\eqref{eq:fibre} will be used
+twice, for different arrows.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{.69\linewidth}@{}}
+\toprule
+Index & Meaning\\ \midrule
+\(p,q,p+q\) & CE length, internal chain degree and total degree.\\
+\(n,N\) & Number of inputs and number of external flags, with \(N=n+1\) when one flag is the output.\\
+\(w,\boldsymbol w\) & Auxiliary weight and multidegree. The differential preserves them only when specified.\\
+\(j\) & Number of old inputs when one new mark occurs exactly once. The full input count is then \(j+1\).\\
+\(m\) in \(L(m)\) & Highest weight for the external \(\mathfrak{sl}_2\)-action.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Derived functors and the two filtrations}
+An augmentation is an algebra map to \(k\). It gives \(k\) its trivial
+module structure in the augmented sense. For a right dg \(R\)-module
+\(M\) and a left dg \(R\)-module \(N\), replace one entry by a semifree
+module resolution to form \(M\Lot_R N\). A complex is \(K\)-flat if
+tensoring with it sends acyclic complexes on the opposite side to
+acyclic complexes. This is the property used when a semifree resolution
+is suppressed. For ordinary modules
+\[
+ \Tor_i^R(M,N)=H_i(M\Lot_R N),\qquad
+ \Ext_R^i(N,N')=H^i\bigl(\RR\Hom_R(N,N')\bigr).
+\]
+The second formula uses cohomological indexing. A homological projective
+resolution \(P_\bullet\to N\) gives cochains \(\Hom_R(P_i,N')\).
+An exact sequence of length \(r\) represents a Yoneda class in
+\(\Ext^r\). Composing extensions means splicing the sequences.
+A connecting map is computed by lifting a cycle, applying the
+differential, and identifying the resulting class in the kernel.
+
+A filtered chain complex has associated graded pieces
+\(\operatorname{gr}_i C=F_iC/F_{i-1}C\). Its spectral sequence first
+takes homology with respect to the part of the differential preserving the
+filtration. Suppose a double complex has differentials of bidegrees
+\((-1,0)\) and \((0,-1)\).
+\begin{itemize}
+\item Filtering by \(q\) gives the first homology in the \(p\)-direction
+and \(d_r\colon(p,q)\mapsto(p+r-1,q-r)\).
+\item Filtering by \(p\) gives the first homology in the \(q\)-direction
+and \(d_r\colon(p,q)\mapsto(p-r,q+r-1)\).
+\end{itemize}
+In the first quadrant both filtrations are finite in each total degree.
+The final page determines the associated graded of homology. When only
+one position survives on a diagonal, no extension problem remains there.
+A transgression is a differential transferring a surviving class between
+separated rows. In a bicomplex it can be evaluated by successive lifts.
+
+The K\"unneth formula over a field identifies the homology of a tensor
+product with the tensor product of the homologies. In a filtered union,
+homology commutes with the colimit because filtered colimits of vector
+spaces are exact. An infinite product totalization can behave differently.
+In particular, an auxiliary filtration by occurrences of a degree-zero
+letter need not be finite in a fixed homological degree. An argument by
+finite stages and their filtered union avoids that convergence issue.
+
+\section{Jordan algebras, quadratic operators and units}\label{sec:jordan}
+\refms{Sections 1, 4--5, 12, 14, 72--74, 108 and Appendix A.}
+\begin{definition}
+An ordinary Jordan algebra \(J\) is a vector space with a commutative
+bilinear product satisfying the Jordan identity
+\[
+ ((aa)b)a=(aa)(ba),\qquad\text{equivalently}\qquad [L_a,L_{a^2}]=0,
+ \qquad L_a b=ab .
+\]
+No identity element is required. The polarization in the three equal
+variables gives
+\begin{equation}\label{eq:polar}
+ \sum_{\mathrm{cyc}(a,b,c)}\bigl(((ab)t)c-(ab)(tc)\bigr)=0.
+\end{equation}
+A differential graded (dg) Jordan algebra satisfies graded commutativity,
+the signed version of~\eqref{eq:polar}, and the differential Leibniz rule.
+\end{definition}
+Explicitly, the three summands with ordered leaves
+\((a,b,t,c),(a,c,t,b),(b,c,t,a)\) carry the respective signs
+\[
+ (-1)^{|c||t|},\qquad (-1)^{|b|(|c|+|t|)},\qquad
+ (-1)^{|a|(|b|+|c|+|t|)}.
+\]
+The full polarization matters when several variables are odd.
+A Jordan algebra is power-associative on one ordinary generator. Brackets
+in more general words remain part of the expression.
+
+\begin{example}[Special and zero products]
+For a dg associative algebra \(D\), write \(D^+\) for the Jordan algebra on
+the same complex with
+\(a\circ b=(ab+(-1)^{|a||b|}ba)/2\). A Jordan algebra is \emph{special}
+if it embeds in such a plus algebra. The exceptional Jordan identities are
+polynomial identities valid in every special algebra that need not hold
+in every Jordan algebra. The zero-product algebra \(Z(V)\) has underlying
+complex \(V\) and all products zero. It differs from a scalar target
+\(k\) with ordinary multiplication.
+\end{example}
+
+For homogeneous \(a,b\), the graded commutator
+\(D_{a,b}=[L_a,L_b]=L_aL_b-(-1)^{|a||b|}L_bL_a\) is an inner derivation.
+For ordinary elements define
+\[
+ U_a=2L_a^2-L_{a^2},\qquad
+ \{b,a,c\}_{J}=(ba)c+(ca)b-(bc)a .
+\]
+In \(D^+\), \(U_a b=aba\) for even \(a\).
+The fundamental formula \(U_aU_bU_a=U_{U_a b}\)
+is a standard quadratic Jordan identity~\cite{McC}.
+For the homotope \(b\star_{a^2}c=\{b,a^2,c\}_{J}\) it implies
+\[
+ U_a(b\star_{a^2}c)=(U_a b)(U_a c).
+\]
+Indeed, apply the formula to the unit in the formal unitization and
+polarize in \(b\). In the commutative associative case \(U_a b=a^2 b\),
+so the change of product on the source is essential.
+
+\begin{definition}[Units and Peirce spaces]
+The formal unitization \(J^\#=k1\oplus J\) has \(1x=x\) and augmentation
+\(J^\#\to k\) with kernel \(J\). A strictly unital dg algebra has a closed
+unit in degree zero. A homological unit is an element of \(H_0(J)\) acting
+as the identity on \emph{all} of \(H_*(J)\).
+For an idempotent \(e\) of degree zero, the Peirce spaces are
+\(J_\lambda(e)=\ker(L_e-\lambda)\), for
+\(\lambda=0,\tfrac12,1\). The polynomial
+\(L_e(2L_e-1)(L_e-1)=0\) yields the direct-sum decomposition.
+\end{definition}
+A unit on \(H_0\) alone does not control higher homology. For instance,
+\(k\times Z(k[1])\) has \(H_0=k\) and its degree-zero idempotent acts
+by zero on \(H_1\). We use \(k[i]\) for a copy of \(k\) in degree \(i\).
+
+\subsection{Free, special and exceptional words}
+Write \(\SJ(V)\) for the subalgebra generated by \(V\) in the plus algebra
+of the positive tensor algebra. For an ordinary vector space, evaluation
+of a rooted Jordan tree in associative words replaces a binary vertex by
+the average of its two orders. Its expansion is fixed by reversal.
+There are canonical maps
+\[
+ F_{\Jord}(V)\onto \SJ(V)\hookrightarrow
+ \bigl(T^{>0}(V)\bigr)^{*=1}.
+\]
+The kernel of the first map is the ideal of special identities. The cokernel of the
+second map measures reversible words that cannot be so expressed. The
+Shirshov--Cohn and Macdonald results used in the manuscript have different
+ranges. Two ordinary generators allow a special realization. Two old
+generators together with a third letter occurring linearly still permit
+faithful expansion of that component. A word with two extra independent
+letters lies outside this last assertion. The Glennie identity of degree
+eight illustrates the first kernel. Symmetric four-letter words, often
+called tetrads when written as \(w+w^*\) with four distinct letters,
+are relevant to the second map. See~\cite{KM,Macdonald,MSpecial}.
+
+The \emph{Albert algebra} is the exceptional degree-three Jordan algebra
+of Hermitian \(3\times3\) matrices over an octonion algebra, with
+product \((AB+BA)/2\). Its dimension is \(3+3\cdot8=27\).
+A Jordan polynomial with zero special expansion and a nonzero Albert
+evaluation defines a nonzero exceptional identity. Vanishing at one
+evaluation is only a condition on the chosen point.
+
+\subsection{Ideals and extensions}
+An ideal is a subspace stable under every multiplier. An annihilator
+ideal \(I\) satisfies \(JI=0\), while a square-zero ideal requires only
+\(II=0\). For trivial coefficients \(M\) an ordinary central extension
+on \(J\oplus M\) has product \((a,u)(b,v)=(ab,\psi(a,b))\) after
+choosing a linear section. Symmetry and the Jordan identity give
+\[
+ \psi(a,b)=\psi(b,a),\qquad
+ \psi((a^2)b,a)=\psi(a^2,ba).
+\]
+Changing the section adds a map of the form \((a,b)\mapsto f(ab)\),
+up to the direction of change. These are the extension cocycles and
+coboundaries for this annihilator action.
+The associator ideal is generated by \((ab)c-a(bc)\). Quotienting by it
+gives the universal commutative associative image.
+A perfect algebra satisfies \(J=J^2\). A locally unital algebra admits a
+common acting unit on each finite subset. Neither definition specifies a
+global strict unit.
+
+For a chosen identity \(1_J\), prescribing unit-preserving actions is an
+additional condition. The symbol \(J^\#\) here always means the formal
+unitization, even when \(J\) has an identity of its own. This avoids
+confusion with the plus algebra of an associative algebra.
+
+\section{Operads, free objects and resolutions}\label{sec:operads}
+\refms{Sections 1--2, 6, 30--32, 73, 95, 149--150 and Appendix B.}
+A symmetric sequence \(M\) consists of right \(k[\mathfrak S_n]\)-modules
+\(M(n)\), possibly complexes. Its Schur functor is
+\[
+ M(V)=\bigoplus_{n\ge0}M(n)\otimes_{k[\mathfrak S_n]}V^{\otimes n}.
+\]
+Composition \(M\circ N\) encodes substitution of \(N\)-operations into
+the inputs of an \(M\)-operation. For reduced sequences it is obtained
+by summing over partitions of the input set, decorating the set of blocks
+by \(M\) and each block by \(N\). The identity sequence \(\II\) is \(k\)
+in arity one and zero elsewhere. An operad is a monoid for this composition.
+An algebra over \(\PP\) has an evaluation map \(\PP(A)\to A\) compatible
+with composition and the identity.
+
+\begin{definition}[The Jordan operad]
+The reduced operad \(\PP=\Jord\) is generated by one symmetric binary product
+modulo the orbit of~\eqref{eq:polar}. Thus \(\PP(0)=0\) and \(\PP(1)=k\).
+Its augmentation \(\PP\to\II\) kills all nonunary operations.
+The free algebra is \(F_{\PP}(V)=\PP(V)\). A basis-free model for the
+relations starts from binary trees with unordered children and labelled
+leaves, and divides by all contexts of the polarized relation.
+\end{definition}
+The product is binary, but each defining identity uses three product
+vertices. A quadratic Koszul resolution cannot be presumed from the
+binary presentation. The full operadic bar construction applies without
+such a premise~\cite{LV,Harper}.
+
+\begin{definition}[Indecomposables and free truncations]
+Put \(J^2=\operatorname{span}\{ab\}\),
+\(J^3=\operatorname{span}\{(ab)c\}\), and \(Q(J)=J/J^2\).
+A map \(J\to Z(V)\) factors uniquely through \(Q(J)\).
+If \(F=F_{\PP}(V)=\bigoplus_{n\ge1}F_{[n]}\) by input count, then
+\(F/F_{>N}\) retains words with at most \(N\) leaves. Nilpotence of class
+at most \(N\) means that every product of more than \(N\) factors vanishes
+for every bracketing. The identity \(x^4=0\) alone is a different condition.
+\end{definition}
+
+\begin{construction}[Semifree models]
+A semifree dg algebra is free as a graded algebra on filtered generators
+whose differentials use earlier stages. To kill a cycle \(z\) of degree \(i\)
+attach a generator \(v\) of degree \(i+1\) with \(dv=z\). To represent a
+new homology class attach a closed generator. Iteration gives a cofibrant
+replacement \(P\overset{\sim}{\twoheadrightarrow}J\).
+In the characteristic-zero model structure weak equivalences are
+quasi-isomorphisms and fibrations are surjections in all degrees, or in
+positive degrees in the connective category~\cite{Hinich}.
+A cofibration has the left lifting property against trivial fibrations.
+\end{construction}
+A left Quillen functor has a right adjoint preserving fibrations and trivial
+fibrations. Its total left derived functor is computed on a cofibrant model.
+For positive weights a later cell of weight \(>w\) cannot change the
+complex through weight \(w\). In contrast, a cell of degree \(i+1\)
+can change \(H_i\) by adding boundaries.
+
+\begin{definition}[Quillen homology]
+The absolute Jordan Quillen complex and homology in the nonunital category are
+\[
+ \LL Q(J)=Q(P),\qquad \QH_i(J)=H_i(\LL Q(J)).
+\]
+For a free algebra on a complex \(V\) one has \(\LL Q(F_\PP(V))\simeq V\).
+For connective \(J\), \(\QH_0(J)\cong Q(H_0J)\).
+\end{definition}
+
+\begin{construction}[Relative composition and the bar construction]
+A right operadic module has an action \(M\circ\PP\to M\).
+For a left module or algebra \(A\), the relative composite \(M\circ_\PP A\)
+is the coequalizer of the two action maps
+\(M\circ\PP\circ A\rightrightarrows M\circ A\).
+The two-sided simplicial bar has terms
+\[
+ B_r(M,\PP,A)=M\circ\PP^{\circ r}\circ A .
+\]
+Its faces use the two actions and adjacent compositions. Degeneracies
+insert identities. Normalizing removes degeneracies. The alternating
+face differential and the signed internal differential give the
+direct-sum total complex. In the connective setting it models
+\(M\Lcirc_\PP A\). In particular
+\begin{equation}\label{eq:bar}
+ \LL Q(J)\simeq \II\Lcirc_\PP J,\qquad
+ Q^r_\PP M=M\circ_\PP\II .
+\end{equation}
+The second functor divides by all nonunary right substitutions.
+Its higher derived functors are \(H_i B(M,\PP,\II)\) for ordinary \(M\).
+\end{construction}
+For a vector space \(V\), \(M\circ_\PP Z(V)=(Q^r_\PP M)(V)\).
+Taking \(A=F_\PP(V)\) instead gives \(M(V)\).
+This distinction separates free homology classes from their minimal
+generators under substitution.
+
+
+\subsection{Enveloping operads and the PBW condition}
+The enveloping operad \(\PP_A\) is obtained by adjoining the elements of
+\(A\) as constants and imposing their products. A \(\PP_A\)-algebra is
+a \(\PP\)-algebra under \(A\). Its unary part parametrizes one variable
+input with coefficients in \(A\). In particular
+\[
+ U_\PP(A)=\PP_A(1)=\partial\PP\circ_\PP A,\qquad
+ (\partial^r\PP)(S)=\PP(S\sqcup\{1',\ldots,r'\}).
+\]
+The action on \(\partial^r\PP\) substitutes at the unmarked slots. The
+Cauchy product of sequences is
+\((M\boxtimes N)(S)=\bigoplus_{S=S_1\sqcup S_2}
+ M(S_1)\otimes N(S_2)\), summing over ordered decompositions.
+It distributes the labels between independent operations.
+
+A free right module is \(G\circ\PP\). For a reduced operad with
+\(\PP(1)=k\), lifts of \(Q^r_\PP M\) generate \(M\) by induction on
+arity. For the corresponding free cover \(F\to M\) with kernel \(K\),
+the exact sequence of derived indecomposables gives
+\[
+ \mathbb L_1 Q^r_\PP(M)\cong Q^r_\PP K .
+\]
+Indeed \(F\) is projective and \(Q^r_\PP F\to Q^r_\PP M\) is an
+isomorphism. A nonzero \(K\) has a nonzero least arity. This proves that
+vanishing of the displayed group detects freeness in this setting.
+
+The operadic Poincar\'e--Birkhoff--Witt (PBW) property for the module
+envelope amounts to freeness of \(\partial\PP\) as a right module
+under the hypotheses of~\cite{Khor}. In that case
+\(U_\PP(A)\cong G(A)\) as vector spaces, naturally in \(A\).
+A model category is \emph{left proper} if a pushout of a weak equivalence
+along a cofibration is a weak equivalence. Adjoining a free letter and
+retaining its linear part tests this property on envelopes. The ordinary
+Lie PBW theorem, used later for a filtration of \(U_{\rm Lie}\), does
+not require this operadic freeness assumption.
+
+\subsection{Trees, quasi-free resolutions and Koszul duality}
+In the reduced tree bar construction \(B_{\rm tr}(\PP)\) an internal
+vertex is decorated by a suspended operation from the augmentation ideal
+\(\overline\PP\). The differential contracts one internal edge by partial
+composition with the orientation sign. A cooperad has decomposition maps
+along trees in place of compositions. The cobar construction on a
+conilpotent coaugmented cooperad is the free operad on its desuspended
+coaugmentation coideal, with differential using the decomposition.
+Conilpotence means that sufficiently long iterated reduced decompositions
+of each element vanish. The full bar--cobar counit
+\(\Omega B_{\rm tr}(\PP)\to\PP\) is a quasi-free resolution in the
+present connected setting~\cite{LV}. A twisting morphism of degree
+\(-1\) couples a differential to composition and decomposition through
+the Maurer--Cartan equation \(d\alpha+\alpha\star\alpha=0\), with
+\(\star\) the infinitesimal convolution product.
+A smaller Koszul model, when available, requires a separate comparison
+with this resolution.
+For a zero-product algebra \(Z(V)\) the bottom bar action kills
+nonunary operations. This gives the coefficient description
+\[
+ \QH_i(Z(V))\cong H_i B(\II,\PP,\II)(V).
+\]
+For a quasi-free dg operad, \emph{minimality} means that the generator
+differentials are decomposable. The successive generator spaces then
+record the operations, defining relations and higher relations among
+relations, with the bar suspension taken into account.
+
+\subsection{Bar--cobar conventions for associative and Lie objects}
+For an augmented dg associative algebra \(A\) with ideal \(\bar A\),
+its coaugmented bar coalgebra has underlying tensor coalgebra
+\(T^c(s\bar A)\) with deconcatenation coproduct. Its differential combines
+the internal differential with the coderivation induced by multiplication.
+The cobar of a conilpotent coaugmented dg coalgebra \(C\) has underlying
+tensor algebra \(T^u(s^{-1}\bar C)\) with differential induced by the
+internal differential and reduced coproduct. Under the usual connected
+hypotheses a twisting cochain \(C\to A\) of degree \(-1\) corresponds
+to a dg algebra map \(\Omega C\to A\) and a dg coalgebra map
+\(C\to BA\). A Koszul twisting cochain is one for which the associated
+twisted resolution is acyclic after removal of the augmentation.
+These constructions explain the associative representation models
+of~\cite{BF}. The Jordan construction uses the full Jordan operad in
+place of an assumed Jordan analogue of the Lie CE coalgebra.
+
+For ordinary \(A\), the positive-length part of the associative bar
+has homology \(\Tor^A_i(k,k)\) in positive degrees. For the augmented
+associative indecomposables used here one desuspends this reduced bar
+once. In particular \(H_i\LL Q_{\Ass}(A)=\Tor^A_{i+1}(k,k)\) for
+\(i\ge0\). This accounts for one of the degree shifts in the marked
+formulas.
+
+\section{Two associative envelopes and two representation functors}\label{sec:env}
+\refms{Sections 3--10, 12, 14--18, 71 and Appendices A--C.}
+Let \(T^u(V)=\bigoplus_{r\ge0}V^{\otimes r}\) denote the tensor algebra
+with unit. All associative algebras and all coefficient algebras below
+have units, and their maps preserve them.
+
+\begin{definition}[Special envelope]
+The special associative envelope is
+\[
+ \Us(J)=T^u(J)\big/\big\langle
+ \iota(ab)-\tfrac12\big(\iota(a)\iota(b)+(-1)^{|a||b|}\iota(b)\iota(a)\big)
+ \big\rangle .
+\]
+Here \(\iota\) denotes the linear generator map. The universal property is
+\[
+ \Hom_{\Ass}(\Us(J),D)\cong\Hom_{\Jord}(J,D^+).
+\]
+The map \(J\to\Us(J)^+\) can have a kernel.
+\end{definition}
+
+\begin{definition}[Beck module and its envelope]
+A Jordan module over \(J\) is a complex \(M\) with action \(a\otimes m\mapsto
+\ell_a m\) making \(J\ltimes M\) a dg Jordan algebra. The product extends that
+of \(J\) by \(am=\ell_a m\), \(ma=(-1)^{|a||m|}am\) and \(MM=0\).
+Equivalently, this is an abelian group object over \(J\).
+The associative algebra \(\U(J)\) represents these actions by unital
+left modules~\cite{BM}. It has linear generators \(\ell_a\) and
+\(d\ell_a=\ell_{da}\).
+\end{definition}
+For \(p=|a|,q=|b|,r=|c|\), its defining relations are
+\begin{align}
+ 0={}&[\ell_a,\ell_{bc}]+(-1)^{pq}[\ell_b,\ell_{ac}]
+             +(-1)^{r(p+q)}[\ell_c,\ell_{ab}],\label{eq:beck1}\\
+ 0={}&\ell_{(ab)c}-\ell_{ab}\ell_c
+   +(-1)^{p(q+r)}(\ell_b\ell_c\ell_a-\ell_{bc}\ell_a)\notag\\
+ &\hspace{22mm}+(-1)^{qr}(\ell_a\ell_c\ell_b-\ell_{ac}\ell_b).\label{eq:beck2}
+\end{align}
+These are the two inequivalent placements of one module variable in the polarization.
+Terms with two or more module inputs vanish. In general \(\ell_{ab}\)
+and \(\ell_a\ell_b\) differ. Both envelopes are augmented by sending the
+linear generators to zero.
+
+\begin{example}[A one-dimensional test]
+If \(J=ke\) with \(e^2=0\), an element representing \(e\) in a plus algebra
+satisfies \(X^2=0\). Relation~\eqref{eq:beck2} gives \(2\ell_e^3=0\).
+Consequently \(\Us(J)=k[X]/(X^2)\) and
+\(\U(J)=k[t]/(t^3)\). These already give different scalar schemes.
+\end{example}
+
+\begin{definition}[Coordinates]
+For a finite-dimensional ordinary Jordan algebra \(B\), define \(F_B\) by
+\[
+ \Hom_{\mathrm{cdga}}(F_B(J),C)
+ \cong \Hom_{\mathrm{dgJord}}(J,B\otimes C).
+\]
+If \(V\) is a finite-dimensional vector space, let \(G_V(D)\) represent
+associative maps \(D\to\End(V)\otimes C\) as in~\cite{BKR,BF}.
+With \(P\overset{\sim}{\twoheadrightarrow}J\) a Jordan cofibrant model,
+and \(R\overset{\sim}{\twoheadrightarrow}\U(P)\) an associative one, define
+\[
+ \DRep^{\Jord}_B(J)=F_B(P),\qquad
+ \DRep^{\mathrm{mod}}_V(J)=G_V(R).
+\]
+Their homology algebras are denoted by \(\HR_*\) with matching superscripts.
+These are framed problems. A quotient by changes of basis would be an
+additional construction.
+\end{definition}
+For a graded free source \(F_\PP(E)\) the fixed-target coordinate algebra
+is \(\Sym(E\otimes B\dual)\), with differential obtained by evaluating
+the differentials of generators. For matrices
+\(F_{\End(V)^+}=G_V\Us\). For \(V=k\), \(G_k\) is graded commutative
+abelianization. The map
+\[
+ (\LL G_V)(\LL\U(J))\To(\LL G_V)(\U(J))
+\]
+compares two choices of when to resolve. Agreement in degree zero does
+not ensure agreement on higher homology.
+
+\begin{construction}[Half-action]
+For \(E=\U(P)\), \(S=\Us(P)\), a special representation induces a module
+action by \(\ell_a\mapsto\iota(a)/2\). This gives an augmented surjection
+\(\theta\colon E\to S\). Its multiplication defect and scalar fibre are
+\[
+ \Delta_J=\fib(S\Lot_E S\to S),\qquad
+ \Gamma_J=k\Lot_{S^e}\Delta_J,\qquad S^e=S\otimes S^{\op}.
+\]
+The map is a homological epimorphism if \(\Delta_J\simeq0\).
+For \(I=\ker\theta\), the ordinary conormal bimodule is \(I/I^2\).
+The augmentation quotient \(I/(E_+ I+I E_+)\) is the underived
+conormal fibre. The derived augmentation indecomposables
+\(W_{\rm prim}(J)=\LL Q_{\Ass}(E)\) use
+\(Q_{\Ass}(E)=E_+/E_+^2\), where \(E_+=\ker(E\to k)\).
+\end{construction}
+
+\subsection{Writing down the coordinates}
+Choose a basis \(b_1,\ldots,b_r\) of \(B\) with
+\(b_i b_j=\sum_l c_{ij}^l b_l\).
+The commutative dg algebra \(F_B(J)\) has generators \(X_l(u)\) linear in
+\(u\in J\), with degree \(|u|\) and \(d X_l(u)=X_l(du)\), subject to
+\[
+ X_l(uv)=\sum_{i,j}c_{ij}^l X_i(u)X_j(v).
+\]
+Indeed the universal map takes \(u\) to
+\(\sum_i b_i\otimes X_i(u)\), and these are exactly the coefficients of
+the multiplication law.
+For \(G_V\), a matrix of generators for each \(u\) instead satisfies
+\(X(uv)=X(u)X(v)\) and \(X(1)=1_V\).
+
+For an ordinary module action \(\rho\), the two identities reduce to
+\begin{align*}
+ [\rho(a),\rho(a^2)]&=0,\\
+ \rho(a^2 b)-\rho(a^2)\rho(b)-2\rho(ab)\rho(a)
+       +2\rho(a)\rho(b)\rho(a)&=0 .
+\end{align*}
+For \(e^2=e\), the scalar \(\rho(e)=1/2\) defines a Beck action although
+it is not idempotent. Conversely the inclusion \(M_2(k)^+\to M_2(k)^+\)
+preserves the Jordan product, yet the underlying action on \(k^2\)
+fails the second identity at \(a=E_{11}, b=E_{12}\), with residual
+\(-E_{12}/2\). The factor \(1/2\) in the half-action is therefore essential.
+
+\subsection{Unit projectors and the relative defect}
+For an ordinary unital \(A\), set \(u=\ell_{1_A}\). The polarized
+relations make \(u\) central with \(u(2u-1)(u-1)=0\).
+Its mutually orthogonal spectral projectors are
+\[
+ p_0=(1-u)(1-2u),\qquad p_{1/2}=4u(1-u),\qquad p_1=u(2u-1).
+\]
+Write \(\U^u(A)=\U(A)/(u-1)\) and
+\(\Us^u(A)=\Us(A)/(\iota(1_A)-1)\). On the half eigenspace the
+operators \(2\ell_a\) preserve squares and the unit. This accounts for
+the ordinary decompositions in manuscript Theorem 14.1,
+\[
+ \U(A)\cong k\times\Us^u(A)\times\U^u(A),\qquad
+ \Us(A)\cong k\times\Us^u(A).
+\]
+The half-action retains the first two factors. A central idempotent of
+\(H_0E\) alone does not supply a central chain idempotent of \(E\).
+Derived localization at a class means the universal homotopy construction
+making that class invertible~\cite{BCL}. Its effect on all homology
+requires a localization argument.
+
+The kernel of the half-action is generated by
+\[
+ r(a,b)=\ell_{ab}-\ell_a\ell_b-(-1)^{|a||b|}\ell_b\ell_a.
+\]
+Modulo these relations the operators \(2\ell_a\) have precisely the
+universal special property. The conormal comparison in manuscript
+Theorem 17.1 identifies the underived zero fibre with
+\(\Sym^2_{\rm gr} Q(P)\) via \(\bar a\bar b\mapsto[r(a,b)]\).
+At the derived level the primitive triangle of that manuscript is
+\begin{equation}\label{eq:prim}
+ W_{\rm prim}(J)\longrightarrow \LL Q(J)\longrightarrow
+ \Gamma_J\longrightarrow sW_{\rm prim}(J).
+\end{equation}
+For \(A=H_0J\) the low-degree multiplication map is
+\(\Sym^2(A/A^2)\to A/A^3\), \(\bar a\bar b\mapsto ab\bmod A^3\),
+up to the normalization of the boundary. Its kernel consists of the
+quadratic relations in \(A^2/A^3\). The symbol \(W_B\) in the descent
+problem of Section~\ref{sec:comp} denotes a different object.
+
+At a special point \(\rho\colon S\to\End(V)\), the relative coordinate
+cotangent complex specializes to
+\(\End(V)\dual\Lot_{S^e}\Delta_J\). The two \(S\)-actions on the
+matrix algebra are given by \(\rho\). For \(R=H_0 S\) finite dimensional
+the regular and dual regular modules give a useful test
+\(V=R\oplus R\dual\), where \((a\varphi)(b)=\varphi(ba)\).
+The cross term in \(\End(V)\dual\) contains a regular right
+\(R^e\)-summand. At the first nonvanishing homology degree of a connective
+bimodule this summand detects the group before scalar reduction.
+
+\subsection{A comparison of formality questions}
+A dg algebra is formal if it is connected to its homology algebra with
+zero differential by a zigzag of quasi-isomorphisms of dg algebras.
+A representation algebra, an enveloping algebra, and the derived
+endomorphism algebra of an augmentation module have separate formality
+questions. For example, in manuscript Theorem 161.148 the ordinary
+generator space \(V\) is a plane, \(d_V=\det V\), and the spaces are
+\begin{align*}
+ X&=V\oplus\Sym^2V,\\
+ Y&=\Sym^3V\oplus(d_V\otimes\Sym^2 V)
+        \oplus(d_V^{\otimes2}\otimes V)\oplus d_V^{\otimes3},\\
+ Z&=d_V^{\otimes4}\otimes\Sym(V).
+\end{align*}
+The asserted scalar module coordinate model is
+\(\Sym(X)\otimes\Lambda(sY)\otimes\Sym(s^2 Z)\) with zero differential.
+The grading by input weight remains present even when the differential
+is zero.
+
+In a cohomological dg endomorphism algebra, if cocycles \(a,b,c\)
+satisfy \(ab=du\), \(bc=dv\), the element
+\(av+(-1)^{|a|+1}uc\) is closed. Its classes as the defining primitives
+vary give the triple Massey product. A defined product that excludes
+zero obstructs formality. This test concerns the multiplication and
+higher coherence of \(\RR\Hom_E(k,k)\). It cannot be inferred from
+the graded dimensions of \(\Tor^E(k,k)\).
+
+\section{Differentials, cotangent fibres and monogenic examples}\label{sec:cotan}
+\refms{Sections 7--13, 15--18, 71, 96 and 101.}
+The left \(\U(P)\)-module \(\Omega_P^{\Jord}\) has a universal derivation
+\(\delta\colon P\to\Omega_P^{\Jord}\) of degree zero with
+\(\delta(ab)=\ell_a\delta b+(-1)^{|a||b|}\ell_b\delta a\).
+On a semifree algebra it is graded free on the symbols \(\delta v\) for the
+generators \(v\), with \(d\delta v=\delta(dv)\). The Jordan cotangent
+complex with ordinary envelope coefficients is
+\[
+ \mathbb L_J^{\Jord}=\U(J)\Lot_{\U(P)}\Omega_P^{\Jord}.
+\]
+A point \(\phi\colon J\to B\) makes \(B\) a left module \(B_\phi\) by
+\(a\cdot b=\phi(a)b\). Dualizing gives a right module.
+
+\begin{proposition}[Linearization at a point]
+Let \(D=F_B(P)\) and let \(\mathfrak m_\phi\) be its augmentation ideal
+at \(\phi\). The coordinate cotangent fibre is represented by
+\[
+ C_{J,B,\phi}=\mathfrak m_\phi/\mathfrak m_\phi^2
+ \simeq B_\phi\dual\Lot_{\U(J)}\mathbb L_J^{\Jord}.
+\]
+At zero this reduces to \(B\dual\otimes\LL Q(J)\).
+For a zero-product target one has, in addition,
+\(\DRep^{\Jord}_{Z(V)}(J)\simeq\Sym(V\dual\otimes\LL Q(J))\).
+\end{proposition}
+\begin{proof}
+A derivation of the coordinate algebra at \(\phi\) amounts to a first-order
+variation in the split square-zero direction of \(B\). The product rule
+is exactly the Jordan derivation rule with action through \(\phi\).
+On a semifree source the two linear complexes agree on generator symbols
+and their differentials. At the zero point every product has zero linear
+part. For \(Z(V)\) every source product vanishes under the universal map,
+so the entire coordinate functor factors through \(Q\).
+\end{proof}
+The tangent complex is the derived \(k\)-dual of this fibre. The fibre
+records a linearization at one point, whereas the coordinate algebra also
+retains nonlinear multiplication.
+
+\begin{example}[A truncated polynomial source]
+Let \(J_m=xk[x]/x^mk[x]\), \(m\ge2\). A semifree model starts with
+\[
+ |x|=0,\quad |y|=1,\quad |z|=2,\qquad
+ dx=0,\quad dy=x^m,\quad dz=x^2y-x(xy).
+\]
+The weights are \(1,m,m+2\). In the part linear in \(y\), the commuting
+multipliers \(p=L_x,\ q=L_{x^2}\) give \(k[p,q]y\).
+The differential evaluates \(p=x,q=x^2\) and multiplies by \(x^m\).
+Its kernel is \((q-p^2)k[p,q]y\), killed by adjoining \(z\).
+Further cells complete the resolution. For \(a^m=0\) in \(B\) put
+\[
+ A_{m,a}(b)=[\eps](a+\eps b)^m,\qquad D_a=L_{a^2}-L_a^2 .
+\]
+Linearization gives \(B\dual\xrightarrow{D_a^\vee}B\dual
+\xrightarrow{A_{m,a}^\vee}B\dual\) in degrees \(2,1,0\).
+For \(B=M_d(k)^+\) and \(a=N\), write \(P_N X=NX,\ R_N X=XN\).
+Then \(D_N=(P_N-R_N)^2/4\) and
+\(A_{m,N}=\sum_{i=0}^{m-1}P_N^iR_N^{m-1-i}\).
+\end{example}
+
+\subsection{Jacobian quotients and the first comparison class}
+A regular sequence \(f,g\) in \(P=k[t,s]\) means that \(f\) is a
+non-zero-divisor, \(g\) is a non-zero-divisor modulo \(f\), and
+\((f,g)\ne P\). Its Koszul complex resolves the quotient.
+The distinction between associative and commutative resolutions can be
+seen in the associative cell \(c\) with \(dc=ts-st\). The image of \(c\)
+in scalar coordinates is a cycle. If \(R=P/(f,g)\), the ordinary
+associative calculation of manuscript Lemma 9.6 gives
+\[
+ H_1((\LL G_k)(R))\cong
+ P/(f,g,f_t,f_s,g_t,g_s)\,[c].
+\]
+The relations come from commuting \(t,s\) past the cells killing
+\(f,g\). The derivatives are taken in \(P\) before reduction.
+The denominator here is generated by the entries of the Jacobian
+matrix. The ideal of its maximal minors would give a different quotient.
+
+For \(J_m\) write \(t=L_x,\ s=L_{x^2}\) as formal coordinates and
+\(u=s-t^2\). With \(r=t+\sqrt u,\ v=t-\sqrt u\), put
+\[
+ S_i=\frac{r^{i+1}-v^{i+1}}{r-v}
+ =\sum_{b=0}^{\lfloor i/2\rfloor}\binom{i+1}{2b+1}t^{i-2b}u^b.
+\]
+This defines a polynomial over \(k\), including on the diagonal \(r=v\).
+Put \(H=S_{m-2}\) and \(K=S_{m-1}\). In the notation of manuscript
+Theorem 9.8 the comparison on scalar first homology is
+\[
+ \frac{k[t,u]}{((2m+1)K-2mtH,\ uH,\ t^2H)}\,\omega
+ \longrightarrow
+ \frac{k[t,u]}{(H,K)}\,\bar\omega,\qquad \omega\longmapsto\bar\omega .
+\]
+The generator has homological degree one and weight three. For \(m=2\)
+the map is \(k\omega\to0\). For \(m=3\), \(H=2t\) and
+\(K=3t^2+u\), giving a three-dimensional source and a one-dimensional
+target. This example shows how a kernel can be invisible on the classical
+coordinate ring.
+
+\subsection{Ordered Jordan blocks}
+For a nilpotent matrix of partition \(\lambda=(\lambda_1,\ldots,\lambda_b)\)
+with each \(\lambda_i\le m\), define
+\[
+ R_m=\sum_{i,j}\max(0,\lambda_i+\lambda_j-m),\quad
+ S=\sum_{i,j}\min(\lambda_i,\lambda_j),\quad
+ E=\#\{(i,j)\mid\lambda_i=\lambda_j\}.
+\]
+Each ordered \(p\)-by-\(q\) block is the module \(k[u,v]/(u^p,v^q)\)
+for the two shifts. Multiplication by \(u-v\) has cokernel of dimension
+\(\min(p,q)\). Its square has cokernel of dimension
+\(2\min(p,q)-\mathbf1_{p=q}\), by substituting \(u=v+\eps\) with
+\(\eps^2=0\). The power derivative is multiplication by
+\(h=\sum_{i=0}^{m-1}u^iv^{m-1-i}\). Since \((u-v)h=0\), its image is
+spanned by the nonzero successive \(v^j h\), of which there are
+\(\max(0,p+q-m)\). Consequently the fibre at \(N\in M_d(k)^+\) has
+\[
+ \dim H_0 C=d^2-R_m,\qquad \dim H_1 C=2S-E-R_m .
+\]
+The corresponding associative presentation uses \(P_N-R_N\) in place
+of its square divided by four. Hence the first cotangent comparison
+has kernel dimension \(S-E\). This is a statement about one fibre.
+For \(m=2\), the additional cell with differential \(2xz+y(xy)\)
+controls the incoming degree-three map at a square-zero point, as in
+manuscript Theorem 13.7.
+
+\section{The Tits--Allison--Gao algebra and Lie chains}\label{sec:tag}
+\refms{Sections 11, 19--23, 48, 55, 87--91 and Appendix E.}
+Write \(\s=\mathfrak{sl}_2(k)\) with \([h,e]=2e,\ [h,f]=-2f,\ [e,f]=h\).
+The irreducible \(L(m)=\Sym^m(k^2)\) has weights \(m,m-2,\ldots,-m\).
+Set \(W=L(2)=\s\), with the adjoint action, and use the Killing form
+\(\kappa(u,v)=4\tr(uv)\). For direct sums of finite-dimensional simple
+modules the functors \(N\mapsto N^\s\) and
+\(\AAj(N)=\Hom_\s(W,N)\) are exact. In finite dimension
+\[
+ \dim\AAj(N)=\dim N_{(2)}-\dim N_{(4)}
+\]
+where the parentheses denote Cartan weights. In particular \(L(4)\)
+has a weight-two vector but no adjoint summand.
+
+\begin{definition}[Cyclic symbols]
+Write \(\Bcy(J)=B^s(J)=\Lambda^2_{\rm gr}J/\im\sigma_J\), where
+\begin{align*}
+ \sigma_J\colon\Sym^3_{\rm gr}J&\To\Lambda^2_{\rm gr}J,\\
+ abc&\longmapsto (ab)\wedge c+(-1)^{|a|(|b|+|c|)}(bc)\wedge a
+                +(-1)^{|c|(|a|+|b|)}(ca)\wedge b .
+\end{align*}
+Denote the image of \(a\wedge b\) by \(\{a,b\}\).
+The operator map \(\{a,b\}\mapsto D_{a,b}\) takes values in
+\(\Inder(J)\). Write \(C_J\) for its kernel. The notation distinguishes it from
+\(\mathcal S(J)=\ker\sigma_J\), a space of cubic syzygies.
+\end{definition}
+
+\begin{construction}[TAG]\label{con:tag}
+The dg Lie algebra \(\g(J)=\TAG(J)=\Bcy(J)\oplus(W\otimes J)\)
+has trivial external action on \(\Bcy(J)\) and the adjoint action on \(W\).
+The brackets in the convention of~\cite{KM,Shang,MS} are
+\begin{align*}
+ [u\otimes a,v\otimes b]&=[u,v]\otimes ab+\tfrac12\kappa(u,v)\{a,b\},\\
+ [\{a,b\},u\otimes c]&=u\otimes D_{a,b}c,\\
+ [\{a,b\},\{c,d\}]&=\{D_{a,b}c,d\}
+    +(-1)^{(|a|+|b|)|c|}\{c,D_{a,b}d\}.
+\end{align*}
+The differential is induced from the tensor differential.
+The kernel \(C_J\) acts trivially and is central. The whole cyclic summand
+can act nontrivially. In the category of Lie algebras with external types
+\(L(0),L(2)\), the Tits functor takes the adjoint multiplicity space.
+On highest vectors its product is \(a\cdot b=[a,f\cdot b]/2\).
+It is right adjoint to TAG. This restriction on external types applies to
+the Lie algebra, while its exterior powers can contain higher types.
+\end{construction}
+
+\begin{definition}[Chevalley--Eilenberg complex]
+The reduced CE coalgebra with trivial coefficients is
+\(\overline C^{\CE}(\g)=\bigoplus_{p\ge1}\Sym^p(s\g)\).
+Its differential is the coderivation determined by
+\(sx\mapsto-s(dx)\) and \((sx)(sy)\mapsto(-1)^{|x|}s[x,y]\).
+For ordinary Lie algebras the length-\(p\) chains are
+\(\Lambda^p\g\), and \(d(x\wedge y)=[x,y]\). The full complex adds
+\(k\) in length zero. For a left module \(M\) the coefficient complex
+also differentiates by the action on \(M\). For ordinary \(\g\) it
+computes \(\Tor^{U_{\rm Lie}(\g)}_*(k,M)\).
+\end{definition}
+
+\begin{lemma}[Abelianization]
+There is a natural isomorphism
+\(\g(J)/[\g(J),\g(J)]\cong W\otimes Q(J)\).
+\end{lemma}
+\begin{proof}
+Brackets of \(h\otimes a\) and \(h\otimes b\) span the symbol summand.
+Brackets of \(e\otimes a\) and \(h\otimes b\), together with their
+external translates, span \(W\otimes J^2\). All bracket values lie in
+the sum of these two spaces by the three formulas above.
+\end{proof}
+
+\subsection{Restricted Lie objects and their reflection}
+The restricted category here is defined by the external simple types,
+with no additional power operation on the Lie algebra.
+If \(\mathfrak l\) is an ambient Lie algebra with a locally finite
+split external action, let \(\mathfrak l[m]\) denote its \(L(m)\)-isotypic
+component. The left adjoint to the inclusion of the two-type category is
+\[
+ R(\mathfrak l)=\mathfrak l/
+ \Big\langle\bigoplus_{m\ne0,2}\mathfrak l[m]\Big\rangle_{\rm Lie}.
+\]
+The angle brackets denote the Lie ideal generated by the indicated
+subspace. Brackets can return to an allowed type. This explains why
+the vector-space projection to the two allowed summands is insufficient.
+The free restricted object is the reflection of the ambient free object.
+The adjunction of TAG with the Tits functor and the adjunction of \(R\)
+with inclusion have different counits~\cite{DK,MS}.
+
+For equivariant modules over a Lie algebra \(\g\) the corresponding
+reflection divides out by \(U_{\rm Lie}(\g)M_{\rm bad}\).
+Coinvariants are \(M_\g=M/\g M\). An external projection extracts
+multiplicities for \(\s\), whereas coinvariants implement the internal
+Lie action. Interchanging the two actions without specifying the module
+can change the group being computed.
+
+\subsection{Cartan contraction and the role of a unit}
+When a map \(\iota\colon\s\to Z_0\g\) realizes the external action
+internally, multiplication by \(s\iota(a)\) on suspended CE chains is
+a homotopy \(h_a\) satisfying \(dh_a+h_ad=L_a^{\rm ext}\).
+For Killing-dual bases \(u_i,u^i\), the sum
+\(\sum_i h_{u_i}L_{u^i}^{\rm ext}\) has commutator with \(d\)
+equal to the Casimir action. On \(L(m)\) this scalar is
+\(m(m+2)/8\), invertible for \(m>0\).
+Thus all nontrivial isotypic summands contract. For a strict Jordan unit
+one takes \(\iota(a)=a\otimes1\). The cyclic relation gives
+\(\{1,b\}=0\). The same argument does not contract the trivial summand,
+where the Casimir scalar is zero.
+
+\subsection{Cyclic forms and cuts of associative words}
+For an ordinary \(J\), scalar cyclic cocycles are skew bilinear forms
+\(\psi\) with \(\psi(ab,c)+\psi(bc,a)+\psi(ca,b)=0\).
+They form \(\Bcy(J)\dual\). Those of the form
+\(\lambda(D_{a,b})\) are cyclic coboundaries, and the quotient is
+\(C_J\dual\) by exact duality~\cite{MZZ,MS}.
+A distinct use of the word \emph{cyclic} comes from the trace space
+\(T/[T,T]\) of \(T=T^u(X)\), with \([T,T]\) the linear span of
+commutators. On a nonempty cyclic word define
+\[
+ \partial_{\rm cyc}\tr(x_1\cdots x_n)=
+ \sum_{i=1}^n x_i\otimes x_{i+1}\cdots x_nx_1\cdots x_{i-1}.
+\]
+Cyclic rotations give the same tensor. For a free Lie presentation
+\(\mathfrak l=\operatorname{Lie}(X)/R\), the cut description of
+manuscript (48.2) uses the quotient
+\[
+ \frac{\{w\in\tr_+(T)\mid\partial_{\rm cyc}w\in X\otimes R\}}
+      {\operatorname{span}\{\tr(rs)\mid r,s\in R\}} .
+\]
+Here \(R\) sits inside the free Lie algebra in \(T\).
+The quotient represents ordinary third Lie homology in that presentation.
+No matrix trace or finite-dimensional representation is required.
+
+\section{The resolved comparison and ordinary descent}\label{sec:comp}
+\refms{Sections 19--24, 30--33, 55, 85--91, 94--105 and 159--162.}
+Set \(T(J)=\AAj(\overline C^{\CE}(\g(J)))\) and
+\(I(J)=\overline C^{\CE}(\g(J))^\s\).
+For a connective semifree replacement \(q\colon P\to J\) there is a diagram
+\begin{equation}\label{eq:two}
+ T(J)\ \xleftarrow{\ \beta_q\ }\ T(P)\
+     \xrightarrow{\ \alpha_P\ }\ sQ(P).
+\end{equation}
+The left arrow applies TAG and CE to \(q\). The right arrow projects
+length one to the abelianization and kills higher lengths. The preceding
+lemma proves that this defines a surjective chain map. Put
+\(K(P)=\ker\alpha_P\) and \(D_q=\Cone(\beta_q)\).
+For ordinary \(J\) the extra positive internal homology of \(\g(P)\)
+is \(W_B=H_{>0}\Bcy(P)\). It enters descent along \(\beta_q\).
+The comparison with Quillen homology uses \(\alpha_P\).
+
+\begin{proposition}[The low-degree comparison]\label{prop:low}
+For connective \(J\), \(H_iK(P)=0\) for \(i\le2\).
+Thus \(H_i T(P)\to\QH_{i-1}(J)\) is an isomorphism for \(i=1,2\)
+and a surjection for \(i=3\).
+\end{proposition}
+\begin{proof}
+Filter by internal chain degree. The first differential on the associated
+graded is the CE bracket. In the kernel the length-one homology vanishes
+by abelianization. The length-two adjoint multiplicity vanishes for a
+free graded Jordan source by the free Lie lifting argument in the restricted
+category~\cite{KM,Shang}. Each total degree has finitely many pairs
+\(p\ge1,\ q\ge0\) with \(p+q\) fixed. Hence the filtration converges and the
+kernel can first have homology in degree three. Apply~\eqref{eq:fibre}.
+\end{proof}
+
+
+\begin{construction}[The first comparison module]
+Let \(C_p\) be the symmetric sequence of the multilinear parts of
+\(\AAj(C^{\CE}_p(\TAG(F_\PP(V))))\) for ordinary \(V\).
+The bracket differential and substitution of Jordan words commute.
+Thus \(\HH=H_3(C_\bullet)\) is a right \(\PP\)-module. Its value
+\(\HH(V)\) is the actual free adjoint third homology. Write
+\(G=Q^r_\PP\HH\) for its minimal right generators.
+For \(A=H_0(J)\), the first surviving row in the kernel filtration gives
+the formula of manuscript Theorem 30.2
+\begin{equation}\label{eq:main}
+ H_3K(P)\cong\HH\circ_\PP A,\qquad
+ 0\To\coker H_4\alpha_P\To\HH\circ_\PP A
+ \To\ker H_3\alpha_P\To0 .
+\end{equation}
+Indeed, after taking bracket homology the first possible position is
+\((3,0)\). Its incoming internal differential imposes the relations of
+\(H_0 P\) by substitution. Higher incoming maps would start in CE length
+at most two. The exact sequence is~\eqref{eq:fibre}.
+\end{construction}
+
+For \(A=F_\PP(V)\) the middle term is \(\HH(V)\), and it maps
+isomorphically to the degree-three kernel for this free source.
+For \(A=Z(V)\) the middle term is \(G(V)\). Its map to the kernel can
+have a nontrivial kernel of its own, given by the preceding transgression.
+The right-module complex on free CE chains need not consist of projective
+right modules. A two-sided bar resolution keeps track of this distinction.
+
+\begin{remark}[Historical question]
+Kashuba and Mathieu~\cite{KM} study the trivial and adjoint components
+of Lie homology of free Jordan sources. Dotsenko and Hentzel~\cite{DH}
+disproved their joint vanishing prediction in degrees above one by a
+character computation. A nonzero Euler coefficient forces some homology
+in a parity class. Identifying a particular CE degree requires further
+information. The third-degree comparison in~\eqref{eq:main} makes
+that question precise.
+\end{remark}
+
+\subsection{The two edge calculations}
+Write \(h_b=H_b(C_\bullet)\) for the right modules of free adjoint Lie
+homology. For a connective input \(J\) the bar model of manuscript
+Section 32 has a spectral sequence
+\[
+ E^2_{a,b}=H_a(h_b\Lcirc_\PP J)\Longrightarrow H_{a+b}T(P).
+\]
+Here \(h_1=\II,\ h_2=0,\ h_3=\HH\). The only possible incoming
+differential at \((0,3)\) is \(d_3\) from \((3,1)\). The resulting
+segment is
+\[
+ H_4T(P)\to\QH_3(J)\xrightarrow{d_3}\HH\circ_\PP H_0J
+ \to H_3T(P)\to\QH_2(J)\to0 .
+\]
+This describes the preceding map in~\eqref{eq:main}.
+The manuscript also compares \(G(n)\) with \(H_3B(\II,\PP,\II)(n)\)
+for \(n\ge7\). That range is part of the comparison theorem, not part
+of the definition of operadic homology.
+
+For ordinary \(J\), \(q\colon P\to J\) is surjective and the internal
+homology of \(\g(P)\) is \(\g(J)\oplus W_B\). The second summand is
+externally trivial. The presentation
+\[
+ 0\to\mathcal S(P)\to\Sym^3_{\rm gr}P\xrightarrow{\sigma_P}
+ \Lambda^2_{\rm gr}P\to\Bcy(P)\to0
+\]
+shows that \(\Cone(\Bcy(q))\simeq s^2\Cone(\mathcal S(q))\).
+Indeed the two middle functors preserve quasi-isomorphisms, so splitting
+the sequence at the image gives two connecting isomorphisms of cones.
+It follows that
+\[
+ W_{B,1}=\coker\bigl(H_0\mathcal S(P)\to\mathcal S(J)\bigr).
+\]
+Filtering \(\ker\beta_q\) by CE length gives the low-degree descent segment
+\[
+ H_4T(P)\to H_4T(J)\to Q(J)\otimes W_{B,1}
+      \to H_3T(P)\to H_3T(J)\to0 .
+\]
+Both sequences involve \(H_3T(P)\). Their middle terms measure different
+failures. For \(J=Z(V)\), manuscript Sections 20 and 23 give
+\(W_{B,1}=\Sym^3 V\) and
+\(\ker H_3\beta_q\cong V\otimes\Sym^3 V\).
+For a free \(J\) one can take \(P=J\), so \(\beta_q\) is the identity
+even when the right arrow in~\eqref{eq:two} has a kernel.
+
+\subsection{Descent as a Lie extension}
+A Lie fibre can be studied by the degreewise kernel of a surjective map
+of dg Lie algebras. This is a different operation from first applying
+CE and taking a kernel of complexes. A dg Lie algebra is
+\emph{homotopy abelian} if it is equivalent, for instance by an
+\(L_\infty\) quasi-isomorphism, to a complex with zero brackets.
+An \(L_\infty\) structure is a square-zero coderivation on the cofree
+conilpotent symmetric coalgebra of the suspension. Its Taylor terms
+are the higher brackets. An \(L_\infty\) morphism is a compatible
+coalgebra map, a quasi-isomorphism when its linear term is one.
+Homotopy abelianness of the fibre leaves the action of the base and
+the twisting of the extension to be determined.
+
+The CE coalgebra coproduct splits the set of suspended factors in all
+ways with Koszul signs. Removing the two empty sides gives the reduced
+coproduct. Projecting its two factors onto specified external types
+produces the coproduct maps in the descent sequences. The primary
+transgression comes from lifting an ordinary cycle and taking its boundary.
+When that image vanishes, a further lift can define a secondary
+differential on the next page, with the earlier boundary indeterminacy
+already divided out. The vertical derivations in manuscript Section 89
+are derivations of a resolution whose composite with the map to the
+ordinary algebra is zero. Their commutator and differential \([d,-]\)
+provide a dg Lie algebra for organizing these lifts.
+
+\subsection{Single-label formulas and the monogenic range}
+Give the complementary factor of \(A\times Z(V)\) label count one
+and the old factor count zero. The part of the Quillen complex linear in
+that label is described in manuscript (18.4) by
+\[
+ \big[\LL Q(A\times Z(V))\big]_{(1)}
+  \simeq V\oplus s(W_{\rm prim}(A)\otimes V).
+\]
+Projecting the CE coproduct onto a single labelled factor gives the
+corresponding one-label coaction. Its interaction with the ordinary
+cyclic symbol is precisely why \(W_{\rm prim}(A)\) and
+\(W_B=H_{>0}\Bcy(P)\) must be distinguished.
+
+For a semifree model with just one degree-zero generator \(x\)
+and only positive-degree additional generators, an internal degree
+\(q\) word contains at most \(q\) occurrences of the latter.
+In manuscript Appendix E the vanishing for at most three such marks
+removes \(q\le3\) from the kernel spectral sequence. Free adjoint
+second homology removes \(p=2\). Its first possible term is therefore
+\((p,q)=(3,4)\), in total degree seven. Write
+\(F_{p,q}=\AAj(H_p^{\CE}(\TAG(P^{\rm gr})))_q\) for bracket homology
+after forgetting the internal differential. The remaining degree-seven
+group is \(\coker(F_{3,5}\to F_{3,4})\), where the arrow is induced by
+the actual internal differential. Its contribution to \(\ker H_7\alpha_P\)
+is further divided by the image of \(\QH_7(J)\). A bound on marked
+occurrences imposes no bound on the number of \(x\)'s.
+
+\section{Schur functors, polarization and marked inputs}\label{sec:schur}
+\refms{Sections 25, 34--47, 55--57, 94, 105, 127, 141, 161 and Appendix E.}
+For a partition \(\lambda=(\lambda_1,\ldots,\lambda_l)\vdash n\),
+write \([\lambda]\) for the Specht representation of \(\mathfrak S_n\)
+and \(\mathbf S_\lambda V\) for the corresponding Schur functor.
+If a coefficient \(M(n)\) contains \(m_\lambda\) copies of \([\lambda]\),
+then its evaluation is \(\bigoplus_\lambda(\mathbf S_\lambda V)^{\oplus m_\lambda}\).
+Characteristic zero ensures exactness of finite-group coinvariants and
+of isotypic extraction.
+
+\begin{definition}[Diagrams and evaluation]
+A box in row \(i\) and column \(j\) has content \(j-i\) and hook length
+\(h_{ij}=\lambda_i-j+\lambda'_j-i+1\), where \(\lambda'\) is the
+transpose diagram. The dimension formulas are
+\[
+ \dim[\lambda]=\frac{n!}{\prod_{(i,j)\in\lambda}h_{ij}},\qquad
+ \dim\mathbf S_\lambda k^d=
+ \prod_{(i,j)\in\lambda}\frac{d+j-i}{h_{ij}}.
+\]
+The ordinary Schur functor is nonzero precisely when \(l\le d\).
+On a superspace of dimension \(a\mid b\) the hook condition is
+\(\lambda_{a+1}\le b\). Purely odd evaluation transposes the diagram
+and has parity \(n\bmod 2\).
+\end{definition}
+Restriction by one label removes a corner box, once for each resulting
+partition. The Littlewood--Richardson coefficient \(c^\lambda_{\mu,\nu}\)
+counts the copies of \([\mu]\boxtimes[\nu]\) on restriction to the
+corresponding Young subgroup. By the Pieri rule, a trivial action on \(r\)
+removed labels corresponds to a horizontal \(r\)-strip, and the sign
+action to a vertical strip.
+
+\begin{definition}[Polarization, folding and differentiation]
+Replace repeated occurrences by distinct variables and take the coefficient
+linear in each new variable. Substitution of the same even variable back
+into all \(r\) slots multiplies the initial value by \(r!\).
+An odd variable requires the sign action on its occurrences.
+For an analytic functor \(M\) its single marked part is
+\[
+ \partial M(V)=M(V\oplus kt)_{\#t=1}.
+\]
+In old degree \(j\) the corresponding coefficient is
+\(\Res^{\mathfrak S_{j+1}}_{\mathfrak S_j}M(j+1)\).
+There is no extra factor of \(j+1\). Differentiation in a direction \(u\)
+is the coefficient of \(s\) in the substitution \(v\mapsto v+su\).
+\end{definition}
+
+\begin{example}[How to read the proposed first coefficient]
+Manuscript Theorem 161.173 specifies the fourteen-flag character
+\([6,6,1,1]\oplus[6,4,4]\). Conditional on this identification, the
+following table is a direct use of branching and the hook formulas.
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Parent & Rooted type & Specht dimension & \(d=2\) & \(d=3\) & \(d=4\)\\ \midrule
+\([6,6,1,1]\)&\([6,6,1]\)&1287&0&21&504\\
+             &\([6,5,1,1]\)&5720&0&0&280\\
+\([6,4,4]\)&\([6,4,3]\)&6435&0&15&540\\
+             &\([5,4,4]\)&2574&0&3&120\\ \midrule
+Total &&16016&0&39&1444\\ \bottomrule
+\end{tabular}
+\end{center}
+The first numerical column concerns thirteen distinct labels. The other
+columns measure evaluations with repeated generators. None of these
+dimension formulas by itself determines which cycles survive a differential.
+\end{example}
+
+\subsection{Characters, supports and reconstruction}
+For a graded vector space \(M=\bigoplus M_w\) with finite weight pieces,
+its Hilbert series is
+\[
+ \operatorname{Hilb}(M;z)=\sum_w(\dim M_w)z^w .
+\]
+The character refines each dimension to a class in a representation ring.
+The Euler character is the alternating sum by homological degree,
+provided the sum is finite in each auxiliary weight.
+For an ordinary free Jordan source put
+\(a_n=\dim J_{[n]}\), \(b_n=\dim\Bcy(J)_{[n]}\).
+The exterior algebra of the Lie chains gives
+\[
+ \Phi(z,t)=\prod_{n\ge1}(1-z^nt)^{a_n}
+                  (1-z^n)^{a_n+b_n}(1-z^nt^{-1})^{a_n}.
+\]
+The exponent of \(t\) is half the Cartan weight. Thus the adjoint
+multiplicity series is \([t]\Phi-[t^2]\Phi\), while the invariant series
+is \([1]\Phi-[t]\Phi\), with the scalar term removed for reduced chains.
+The term \(b_n\) affects both series. For two ordinary generators
+the degree-\(19\) adjoint Euler character in manuscript (56.5) is
+\((\det V)^9\otimes V\). This is compatible with the proposed vanishing
+of the binary adjoint group in CE length three.
+
+If \(m\) distinct marks occur once and \(n-m\) inputs are one repeated
+even letter, the corresponding multilinear evaluation of a coefficient
+\(D(n)\) is \(D(n)_{\mathfrak S_{n-m}}\). A diagram \(\lambda\) occurs
+in that test exactly when \(\lambda_1\ge n-m\). For an odd repeated
+letter the condition is \(\lambda'_1\ge n-m\). These follow by repeated
+corner removal. Vanishing of a test therefore bounds a row or column.
+It does not remove the other diagrams. For instance, a bound
+\(\lambda_1\le n-4\) implies \(n\ge\lceil4d/(d-1)\rceil\)
+for a nonzero evaluation in ordinary rank \(d\ge2\), since
+\(n\le d\lambda_1\).
+
+For a fixed output \(o\), a set of possible marks \(S\) defines
+subspaces \(V_i^\pm=\im(1\pm(o\,i))\) of a full-flag module \(V\).
+The Jucys--Murphy sum \(\sum_{i\ne o}(o\,i)\) acts on a restriction
+branch by the content of the box removed at \(o\). For example the
+positive operators on all \(n\) possible marks sum to the scalar
+\(n+\operatorname{content}(b)\) on that branch. With several subspaces
+the intersection complex has terms
+\[
+ D_0=V,\qquad D_j=\bigoplus_{\substack{T\subseteq S\\ |T|=j}}
+                       \bigcap_{i\in T}V_i^+\quad(j>0).
+\]
+The differential deletes one index at a time by signed inclusions.
+Its degree-zero homology is the quotient by the sum of the images.
+In degree one it measures relations left after the pair intersections.
+Exactness at every term is a stronger condition than generation alone.
+
+\section{Beck syzygies and the balanced alternating quotient}\label{sec:beck}
+\refms{Sections 25--29, 48--49, 55, 96--98, 155--161.}
+Put \(J=F_\PP(V)\), \(E=\U(J)\), \(\g=\TAG(J)\) and
+\(M=\partial(\TAG\circ F_\PP)(V)\). The mark is even.
+The component of \(F_\PP(V\oplus kt)\) linear in \(t\) is the free
+left \(E\)-module \(Et\). Substitution \(t\mapsto bt\) sends
+\(at\mapsto(ab)t\), giving a right action on marked expressions.
+The bracket with the old Lie algebra gives a commuting left \(\g\)-action.
+The marked adjoint chain complex is
+\[
+ C_j^{\rm mark}=\Hom_\s(W,M\otimes\Lambda^j\g).
+\]
+Moving the unique marked CE factor to the front accounts for a suspension.
+Thus \(H_2 C^{\rm mark}=\partial\HH(V)\).
+
+\begin{definition}[Normalized bar and syzygies]
+For an augmented associative algebra \(E\), the normalized bar computing
+\(\Tor^E_i(k,k)\) has terms \(E_+^{\otimes i}\).
+For ordinary inputs its adjacent faces are
+\[
+ b[e_1|\cdots|e_i]=
+ \sum_{j=1}^{i-1}(-1)^{j-1}
+ [e_1|\cdots|e_je_{j+1}|\cdots|e_i].
+\]
+In a connected positive grading, \(\Tor_1\) records minimal generators,
+\(\Tor_2\) minimal relations and \(\Tor_3\) the first relations among
+those relations. A syzygy is a kernel element in a presentation.
+Minimality means taking the quotient by earlier consequences in the
+specified module category.
+\end{definition}
+
+\begin{definition}[Balanced forms]
+For an ordinary Jordan algebra define
+\[
+ K_2(J)=\Lambda^2J\Big/
+ \big\langle (ac)\wedge b+a\wedge(bc)\ \big|\ a,b,c\in J\big\rangle .
+\]
+A functional on this quotient is an alternating form \(\Omega\) satisfying
+\(\Omega(L_ca,b)+\Omega(a,L_cb)=0\). Thus all multipliers are skew
+for \(\Omega\). A cyclic form on \(\Bcy(J)\) satisfies the separate
+three-term relation of Section~\ref{sec:tag}.
+\end{definition}
+For a free source \(H^{\CE}_2(\g)\) is of type \(L(4)\)~\cite{KM}.
+Its highest vectors are represented by
+\((e\otimes a)\wedge(e\otimes b)\), and the Cartan boundaries impose
+balance. The \(L(4)\) multiplicity is \(K_2(J)\).
+The marked comparison in old weights \(j\ge3\) has the form
+\begin{equation}\label{eq:edge}
+ \Tor^E_3(k,k)_{[j]}\To
+ \bigl(\partial\HH(V)\otimes_E k\bigr)_{[j]}\To
+ K_2(J)_{[j]}\To\Tor^E_2(k,k)_{[j]}\To0 .
+\end{equation}
+This is the low-degree edge of the spectral sequence obtained by resolving
+the augmentation against \(C_\bullet^{\rm mark}\) (manuscript (98.8),
+(159.3)). The quotient in the middle removes substitutions at the mark.
+Taking right operadic indecomposables in the old inputs is a further step.
+
+\begin{example}[Binary words and the determinant line]
+For \(V=kx\oplus ky\), reversal \(w\mapsto w^*\) is the word
+anti-involution. The free Jordan algebra is the reversal-fixed subspace
+of \(T^{>0}(V)\) with the plus product, by the two-generator
+Shirshov--Cohn theorem and Cohn's word description~\cite{KM}.
+Write \(h(w)=(w+w^*)/2\). The manuscript constructs a weight-twelve
+form with
+\[
+ \Omega(h(xxxyxy),h(yyyxxy))=-3,\qquad
+ \Omega(y,h(xyxxyyyxxyx))=-12.
+\]
+Both pairs have content \((6,6)\). A form transforming by
+\((\det V)^6\) detects a determinant quotient. The vanishing of
+\(\Tor^E_2(k,k)_{[12]}\) allows a lift in~\eqref{eq:edge}.
+Restoring the extra letter gives total content \((6,6,1)\).
+This deduction concerns existence. Minimal arity requires separate
+vanishing in smaller arities.
+\end{example}
+
+\subsection{The marked edge and the two augmentations}
+The one-mark formula of manuscript (55.1) is
+\(M\cong(W\oplus V)\otimes E\) as a right module, with \(V\)
+in old weight one. It uses the cyclicity of the free Jordan functor
+in~\cite{KM}. On reduction \(M_0=M\otimes_E k\) there is an exact
+sequence \(0\to V\to M_0\to W\to0\) with internally trivial end terms.
+The action on \(M_0\) need not split. The one-mark spectral sequence is
+\[
+ \Tor^E_a(H_b C^{\rm mark},k)\Longrightarrow
+ \AAj\bigl(H_{a+b}(\g,M_0)\bigr).
+\]
+The bottom homology is \(k\) and the next row vanishes. In old weight
+\(j\ge3\), the target of total degree two is identified by the
+coefficient sequence with the \(L(2)\)-multiplicity of
+\(L(4)\otimes W\otimes K_2(J)\). The Clebsch--Gordan rule gives
+\(L(4)\otimes W=L(6)\oplus L(4)\oplus L(2)\).
+This explains precisely the term \(K_2(J)\) in~\eqref{eq:edge}.
+In the invariant version, free invariant homology vanishes in degrees
+one through three. With \(i_4(V)=H_4^{\CE}(\g)^\s\), the corresponding
+edge in manuscript (55.8) reads
+\[
+ \partial i_4(V)\otimes_E k\cong\HH(V).
+\]
+The additional flag gives the full-flag symmetry after taking old
+right indecomposables.
+
+For a plane \(V\) the marked associative-word description gives
+\(E\cong (T^u(V)\otimes T^u(V))^{\mathfrak S_2}\).
+Send \(a\otimes b\) to the marked word \(atb^*\). Interchange becomes
+word reversal, and the product of operators agrees with concatenation in
+each factor. In the skew group algebra
+\(H=(T^u(V)\otimes T^u(V))\rtimes k[\mathfrak S_2]\), let
+\(e_\pm=(1\pm\tau)/2\), with \(\tau\) the exchange.
+Then \(e_+He_+\) is the invariant algebra and \(e_+He_-\) is the
+sign corner. These idempotents arise from exchange, independently of
+the Peirce idempotents of a Jordan unit.
+
+\subsection{PBW symbols and actual relations}
+In the ordinary marked presentation let \(U=U_{\rm Lie}(\g)\),
+\(F=U\otimes W\), \(T_4=(\g\otimes W)[4]\) and
+\(Z=\ker(U\otimes T_4\to F)\), where the arrow multiplies the
+first factor by the Lie element in \(T_4\). In this paragraph \([4]\)
+means the full \(L(4)\)-isotypic component. Filtering the coefficient
+algebra by the length of a PBW word gives
+\(\operatorname{gr}U=\Sym\g\). The principal map in length \(d\) is
+\[
+ \mu_d\colon\Sym^d\g\otimes T_4\to\Sym^{d+1}\g\otimes W .
+\]
+A leading symbol of a true relation belongs to \(\ker\mu_d\).
+Lifting a symbol means solving the successive lower-order equations.
+The obstruction after lifting belongs to \(\AAj(Z/\g Z)\).
+With \(\sigma_d\) the projection from filtration \(d\) to its graded
+piece, the full denominator uses
+\(\sigma_d((\g Z)\cap F_d(U\otimes T_4))\).
+Combinations of longer words can cancel in higher filtration and contribute
+to this intersection. This is the saturation issue of manuscript
+Sections 26--29.
+
+\subsection{Rooting and substitution}
+Put \(A^{(4)}=A/\langle a^4\mid a\in A\rangle\), using the Jordan
+ideal generated by all fourth powers. In \(A\amalg F_\PP(kt)\), rooting
+at the unique \(t\) is governed by
+\[
+ \omega(L_{a_d}\cdots L_{a_1}t,b)
+   =(-1)^d\omega(t,L_{a_1}\cdots L_{a_d}b).
+\]
+The signed reversal of the multipliers comes from moving each operator
+across the pairing. The manuscript identifies the one-\(t\) part of
+\(K_2\) with \(A^{(4)}\) by \(a\mapsto\omega(t,a)\).
+With at least three inputs, the derived ternary expression
+\(\tau(a,b,c)=\omega(ab,c)\) is symmetric and satisfies
+\(\tau(ab,c,d)+\tau(a,b,cd)=0\). The bar representative of its relation
+edge, up to a common scalar, is
+\[
+ \chi(a,b,c)=\sum_{\rm cyc}\bigl([\ell_{ab}|\ell_c]-
+                                  [\ell_c|\ell_{ab}]\bigr).
+\]
+It is a cycle by~\eqref{eq:beck1}. A possible relation among these classes
+must be tested modulo the entire three-bar image.
+
+On the old plane the weight-twelve class can be folded by substituting a
+reversible word \(w\) at the remaining mark of a fixed lift \(\eta\).
+Write the result as \(\Phi(w)\). A quadratic variation is a linear map
+\(d\colon V\to\Sym^2 V\), extended by derivation to the tensor algebra.
+Its commutative divergence in coordinates is
+\(\operatorname{div}d=\partial_xd(x)+\partial_yd(y)\).
+The operator on arguments used in manuscript Section 161.84 is
+\(\widehat d(w)=d(w)+3L_{\operatorname{div}d}(w)\).
+The correction records the variation of the marked lift itself.
+For \(c=xy-yx\) in the associative algebra, the filtration by powers
+of \((c)\) has normal blocks \(x^{a_0}y^{b_0}c\cdots c x^{a_j}y^{b_j}\).
+Reversal reverses the block order and contributes \((-1)^j\) on the
+associated graded. These elementary signs matter in the argument from
+quadratic variations to vanishing on a plane.
+
+\subsection{Old inputs, coefficient extensions and multiple marks}
+The right-exact sequence in manuscript (161.2) compares three functors.
+With \(R_i\) the multilinear coefficient of \(\Tor_i^E(k,k)\) and
+\((R_i)_{\ge3}\) its truncation in old arities, it reads for \(j\ge6\)
+\[
+ \bigl(Q^r_\PP((R_3)_{\ge3})\bigr)(j)\longrightarrow
+ \Res^{\mathfrak S_{j+1}}_{\mathfrak S_j} G(j+1)\longrightarrow
+ \bigl(\mathbb L_1Q^r_\PP((R_2)_{\ge3})\bigr)(j)\longrightarrow0 .
+\]
+One truncates before deriving. In particular the last term records
+relations among the generator operations of the truncated module.
+It differs from the old weight-\(j\) piece of \(R_2\).
+
+For a left \(E\)-module \(N\), a bar with a free endpoint computes
+\(\Tor^E_i(k,N)\). For a right module \(M'\) and a left module \(N\)
+the two-sided bar has chain spaces \(M'\otimes E_+^{\otimes i}\otimes N\)
+with the two additional endpoint actions. For a character
+\(\chi\colon E\to K\) over a field extension, \(K_\chi\) denotes the
+one-dimensional module it defines. Equal endpoints, distinct endpoints,
+and one fixed augmentation give three different base-change questions.
+The map from \(\Tor^E_3(k,N)\) into
+\(\partial\HH(V)\otimes_E N\) is expressed in manuscript
+Section 161.86 by the Yoneda extension obtained from the marked complex,
+\[
+ 0\to H_2 C^{\rm mark}\to C^{\rm mark}_2/d C^{\rm mark}_3
+ \to C^{\rm mark}_1\to C^{\rm mark}_0\to k\to0 .
+\]
+Its connecting map is computed by three successive lifts.
+
+\section{Cyclic operads, matching complexes and special identities}\label{sec:matching}
+\refms{Sections 94--106, 109--115, 119--124, 130--152 and 161.}
+A cyclic operad allows the output to be permuted with the inputs.
+For a finite set \(S\) of external flags, \(\PP((S))\) becomes
+\(\PP(S\setminus\{o\})\) upon choosing an output \(o\).
+Let \(\TT\) denote the free operad on one symmetric binary product.
+Then \(\TT((S))\) is spanned by unrooted trivalent trees with those flags.
+On five flags write \(J_i\) for the sum of the three trees with central
+singleton \(i\). The differences \(J_i-J_j\) encode the quartic Jordan
+relations after rooting.
+
+\begin{construction}[Matching differential]
+A matching \(F\) on \(S\) is a set of disjoint unordered pairs.
+Write \(S/F\) for the set of pairs and remaining singletons. For a
+right \(\TT\)-module \(Y\) set
+\[
+ C_q(Y)(S)=\bigoplus_{\substack{F\text{ matching on }S\\|F|=q}}
+           \det(kF)\otimes Y(S/F).
+\]
+The orientation line \(\det(kF)=\Lambda^q(kF)\) orders the pairs up to
+sign. For \(F=(f_1,\ldots,f_q)\), face \(i\) opens \(f_i\) by inserting
+a binary product and deletes it with sign \((-1)^{i-1}\).
+Two openings commute on the operation and anticommute on the orientation,
+so the sum squares to zero. Degree zero homology divides by all binary
+substitutions.
+\end{construction}
+A rooted version leaves the output free of pairs. For ordinary \(V\)
+one uses the dg algebra
+\[
+ X(V)=F_\PP\bigl(V\oplus s\Sym^2 V\bigr),\qquad
+ d v=0,\qquad d e_{ab}=ab,\qquad e_{ab}=s(a\odot b).
+\]
+An occurrence of a degree-one generator records a pair. The multilinear
+part models the rooted matching differential. Since every nonlinear tree
+has a terminal pair, \(H_0 X=Z(V)\). The groups \(H_i X\) carry the
+action of \(\U(Z(V))\) induced by multiplication in homology.
+
+\begin{definition}[Three coefficient systems]
+Write \(\mathcal J,\mathcal S_{\rm sp},\mathcal C\) for matching
+complexes built from genuine Jordan operations, their special image,
+and reversal-invariant associative cyclic words, respectively. The
+associative expansion and inclusion give
+\[
+ 0\to\mathcal I\to\mathcal J\to\mathcal S_{\rm sp}\to0,\qquad
+ 0\to\mathcal S_{\rm sp}\to\mathcal C\to\mathcal D\to0 .
+\]
+Thus \(\mathcal I\) records exceptional identities and \(\mathcal D\)
+records missing reversible words. In the corresponding homology sequence
+a special cycle can be lifted as a chain. The boundary of the lift
+represents the connecting class in \(\mathcal I\).
+\end{definition}
+Under these conventions \(\ker(H_2\mathcal J\to H_2\mathcal S_{\rm sp})\)
+is \(H_2\mathcal I/\partial H_3\mathcal S_{\rm sp}\).
+To replace the special target by the reversible target one must additionally
+control \(\ker(H_2\mathcal S_{\rm sp}\to H_2\mathcal C)\).
+This explains why a calculation in associative words alone does not
+determine the genuine obstruction.
+
+\begin{definition}[Spines and exchange]
+In a rooted bar tree with one marked input, the path from that input to
+the output is its spine. A pure spine has every bar vertex on that path.
+Reading its vertices from the output gives an associative bar in the
+Beck algebra. Swapping the two distinguished flags is an involution
+\(\tau\). Its positive and negative projections are
+\((1+\tau)/2\) and \((1-\tau)/2\). If \(R_i\) is the multilinear
+coefficient of \(\Tor^{\U(F_\PP(V))}_i(k,k)\), the marked spine map
+in manuscript (161.2) has target
+\(\Res^{\mathfrak S_{j+1}}_{\mathfrak S_j}G(j+1)\).
+\end{definition}
+Given two further old labels \(z,t\), the normalized bars containing
+both in the same bar entry form a subcomplex, since faces merge entries.
+Quotienting by it defines the separated bar. The joint kernel is the
+intersection of the kernels on homology for all pairs of old labels.
+This operation changes the coefficient problem even when the total number
+of labels is fixed.
+
+
+\subsection{Relations at a root and the two-relator boundary}
+Write \(\odot\) for symmetric tensors and juxtaposition for Jordan
+products. On ordinary inputs the maps
+\begin{align*}
+ u\big((a\odot b\odot c)\otimes v\big)
+    &=\big((ab)\wedge c+(bc)\wedge a+(ca)\wedge b\big)\otimes v,\\
+ \ell\big((a\wedge b)\otimes v\big)&=a\odot(bv)-b\odot(av),\\
+ \mu(a\odot b)&=ab
+\end{align*}
+are right-module maps after evaluation on free words. The two branches
+at a root give a symmetric tensor. On these tensors \(\ker\mu=\im\ell u\)
+because only the Jordan relations at the root remain after each branch
+has been evaluated. The intersection \(\im u\cap\ker\ell\) records
+representatives of relations among these root relations.
+The passage to indecomposables also removes the lower-arity consequences
+specified in manuscript Section 33.
+
+Let \(R_{\rm cyc}\) be the span of the five-flag differences above.
+The dg tree presentation has trivalent product vertices and oriented
+five-valent vertices labelled by \(R_{\rm cyc}\). The degree is the number
+of the latter vertices. Its differential expands one relator with the sign
+of deleting its place in the orientation. Let \(A_i\) denote the resulting
+degree-\(i\) chains. A cycle of degree one is a linear dependence among
+inserted quartic identities. Boundaries from degree two express the two
+orders of expansion of two relators. Put
+\[
+ M_{\rm cyc}=\ker(A_1\to A_0)/dA_2,\qquad
+ K_N=(Q^r_\TT M_{\rm cyc})(N).
+\]
+A representative after passage to \(Q^r_\TT A_2\) can have trivalent
+vertices only on the path joining the two relators. Any branch off that
+path with its own terminal pair gives an old substitution. In the
+matching presentation for \(N\ge6\) one obtains the right-exact sequence
+\[
+ (Q^r_\TT A_2)(N)\to H_2 C(\PP_{\rm cyc})(N)\to K_N\to0 .
+\]
+Here \(K_N\) is a flag coefficient, whereas \(K(P)\) in
+Section~\ref{sec:comp} is a kernel complex.
+
+\subsection{Rooted cycles, products and the exterior symbol}
+The quartic cycle associated with \(a,b,c,p\in V\) is
+\[
+ u(a,b,c;p)=\sum_{\rm cyc(a,b,c)}
+      \bigl(e_{ab}(cp)-c(e_{ab}p)\bigr).
+\]
+Indeed its boundary is \(\sum_{\rm cyc}[L_{ab},L_c]p=0\).
+Adjoining degree-two cells on these cycles gives the next rooted stage.
+For \(M=H_1X\), \(L=H_2X\) and \(B=\U(Z(V))\), the first product
+map is \(\Lambda^2M\to L\). In this notation
+\[
+ Q(H_*X)_2=L/(B_+L+\operatorname{span}\{mm'\mid m,m'\in M\}).
+\]
+The two terms in the denominator remove positive old multipliers and
+products of degree-one classes. In manuscript Theorem 123.1 this describes
+\(G(V)_{[n]}\) in weights \(n\ge9\). At smaller weights there can be
+additional maps from Beck syzygies.
+
+The presentation \(B=T^u(V)/\langle abc+cba\mid a,b,c\in V\rangle\)
+follows from~\eqref{eq:beck2} with zero base product.
+Transposing positions two apart reverses the sign. Thus the weight-\(j\)
+part is
+\(\Lambda^{\lceil j/2\rceil} V\otimes\Lambda^{\lfloor j/2\rfloor} V\)
+by reading the odd and even positions separately.
+In the associative expansion of \(X\) an ordered word with \(p\)
+pair cells has the form \(w_0 e_1 w_1\cdots e_p w_p\).
+Passing each old word \(w_i\) to its exterior image preserves the order
+of the cells. A term in a boundary that opens a pair inserts a symmetric
+quadratic and hence vanishes in that exterior factor. Closing the ends
+gives a cyclic trace, with the sign from permuting the odd cells.
+The two-cell symbol and the trace comparison use these two operations
+in different orders. A class lost under expansion can still be nonzero
+in the original Jordan complex.
+
+\subsection{Computing with flags}
+Schur multiplicities of an equivariant image can be computed without
+enumerating all label permutations. If an orbit has representative \(u\),
+stabilizer \(H\) and orientation character \(\chi\), maps from that
+orbit module to \([\lambda]\) correspond to
+\(\{v\in[\lambda]\mid hv=\chi(h)v,\ h\in H\}\).
+This is Frobenius reciprocity applied to
+\(\Ind_H^{\mathfrak S_N}\chi\). The stabilizer average with coefficient
+\(\chi(h)^{-1}/|H|\) projects to that space. A bracelet is a cyclic
+arrangement modulo rotations and reversal. For an oriented matching
+the exchange of two pair blocks changes the sign, while flipping the
+two members of one block preserves it.
+
+Suppose \(A\to B\to C\) is a chain segment with rational matrices and
+\(\dim B=b\). If both matrices have entries integral at a prime \(p\),
+their reductions have ranks \(r,s\) no larger than the rational ranks.
+Then \(\dim H(B)\le b-r-s\). Equality \(r+s=b\) certifies exactness
+in characteristic zero. A strict gap only gives an upper bound.
+Nonvanishing can instead be proved by exhibiting a rational cycle \(z\)
+and a functional annihilating all incoming columns but nonzero on \(z\).
+A projected matrix over a finite field requires a separate justification
+that the rank lower bound applies to the original rational map.
+
+\section{Current modules, parameter spaces and derived fibres}\label{sec:current}
+\refms{Sections 28, 34--47, 50--68, 80--84, 107--108, 116--118 and Appendix D.}
+For an ordinary free generator \(x\), \(F_\PP(kx)=xk[x]\).
+The cyclic symbols vanish in this case and
+\(\TAG(xk[x])=\nn=\s\otimes xk[x]\) is a positive current Lie algebra,
+with bracket \([a\otimes x^i,b\otimes x^j]=[a,b]\otimes x^{i+j}\).
+Adjoining the constant currents gives \(\s[x]=\s\ltimes\nn\).
+For a Lie ideal \(\mathfrak a\subseteq\g\) the Hochschild--Serre filtration
+gives
+\[
+ E^2_{i,j}=H_i(\g/\mathfrak a,H_j(\mathfrak a,M))
+ \ \Longrightarrow\ H_{i+j}(\g,M).
+\]
+In marked calculations the ideal consists of words containing at least
+one mark. The marked part of a CE chain is indexed by a partition of the
+marks among its factors. Bracketing two marked factors joins their blocks.
+
+\begin{definition}[Global and local Weyl modules]
+For \(D=k^2\), put \(C_m=k[t_1,\ldots,t_m]\) and
+\(A_m=C_m^{\mathfrak S_m}\). The polynomial model for the global
+\(\s[x]\)-Weyl module of highest weight \(m\) is
+\[
+ W(m)=\bigl(D^{\otimes m}\otimes C_m\bigr)^{\mathfrak S_m},\qquad
+ (a\otimes x^j)(v\otimes f)=\sum_{i=1}^m a^{(i)}v\otimes t_i^j f .
+\]
+Here \(a^{(i)}\) acts in tensor place \(i\). A local Weyl module is
+obtained by specializing the commuting \(A_m\)-action at a point.
+A point records an unordered multiset of roots with multiplicities.
+Evaluation modules use \(a\otimes x^j\mapsto r^j a\), and jet modules
+factor through a quotient by a power of \(x-r\).
+\end{definition}
+One occurrence of a new generator over \(xk[x]\) gives the coefficient
+\(W(2)\). Its two parameters \(r,s\) have symmetric coordinates
+\[
+ p=(r+s)/2,\qquad q=(r^2+s^2)/2,\qquad
+ (z-r)(z-s)=z^2-2pz+2p^2-q .
+\]
+They encode \(L_x,L_{x^2}\) on the marked Jordan part.
+More generally \(L_{x^i}\) corresponds to \(R_i=(r^i+s^i)/2\), with
+\[
+ R_0=1,\quad R_1=p,\qquad R_{i+2}=2pR_{i+1}+(q-2p^2)R_i .
+\]
+The ordinary Beck envelope of \(J_m\) has equations \(R_m=R_{m+1}=0\).
+The two-root picture arises from a single marked slot.
+
+\begin{definition}[Support and collisions]
+For a finite module \(M\) over a commutative ring \(R\),
+\(\Supp_R M=\{\mathfrak p\mid M_{\mathfrak p}\ne0\}=V(\operatorname{ann}_R M)\).
+After splitting the parameters of several even-base marks, draw one
+edge for each mark with its two roots as endpoints. A collision identifies
+equal root values. A repeated pair gives a loop. An Euler trail traverses
+each edge once. The output roots of a product correspond to the two
+unused endpoints when two incoming edges are joined at a common vertex.
+\end{definition}
+For an odd base generator \(x\) one has \(x^2=0\), but \(L_x^2\)
+can act nontrivially on marked words. For each label \(i\) let \(t_i\)
+substitute \(L_x^2y_i\) for \(y_i\). The parameters commute and
+\(\tau=\sum_i t_i\) is the diagonal inner action
+\([L_x,L_x]/2\) on this sector. A null-homotopy for \(\tau\) forces
+homology to be supported on \(\tau=0\), without forcing every \(t_i\)
+to vanish separately.
+
+\begin{example}[Ordinary and derived specialization]
+For a complex \(C\) over \(R\) the derived fibre at \(\mathfrak p\) is
+\(\kappa(\mathfrak p)\Lot_R C\). The spectral sequence with terms
+\(\Tor^R_i(\kappa(\mathfrak p),H_j C)\) records the higher corrections.
+For \(R=k[t]\) and \(C=R/(t)\) in degree zero the ordinary fibre at zero
+is \(k\). The resolution \(R\xrightarrow{t}R\) gives a derived fibre
+\(k\oplus sk\). If a parameter is null-homotopic on chains,
+its extra normal direction may still contribute in derived base change.
+\end{example}
+
+\subsection{Marked partitions and the two bases}
+Write \(N_S\) for the Lie layer containing precisely the labels of \(S\)
+once, allowing arbitrary powers of the base letter. In marked length
+\(a\) the CE coefficient is the sum over partitions \(\pi\) into \(a\)
+blocks of the tensors \(\bigotimes_{S\in\pi} N_S\), with an exterior
+ordering of the blocks and the internal Koszul signs.
+The proper partition quotient removes the one-block term.
+The boundary to the missing block is recovered by a connecting map.
+Passing to ordinary coinvariants at each term can lose higher coefficient
+homology. Resolving the terms before taking coinvariants records that
+correction. A module is relatively projective here if it has the
+lifting property for the admissible epimorphisms in the specified
+equivariant coefficient category.
+
+On the odd line the pure base Lie superalgebra is of the form
+\((W\otimes kx)\oplus kz\), with \(x\) odd, \(z=\{x,x\}\) even and
+central, and bracket \([a\otimes x,b\otimes x]=\kappa(a,b)z/2\).
+Write a two-type coefficient as \(Z\oplus(W\otimes F)\).
+In the convention of manuscript Section 50 its degree-one arrows are
+\[
+ A\colon Z\to F,\qquad B\colon F\to Z,\qquad T\colon F\to F,\qquad
+ AB=T^2 .
+\]
+The actions of \(z/2\) are \(BA\) and \(T^2\), respectively.
+For \(\beta=\kappa/2\) the odd generator labelled by \(a\in W\)
+sends \(c\in Z\) to \(a\otimes Ac\) and \(v\otimes f\) to
+\([a,v]\otimes Tf+\beta(a,v)Bf\).
+The path algebra description is related to the cusp \(k[t^2,t^3]\)
+via the inclusion into \(k[t]\), multiplication by \(t^2\) back into the
+cusp, and multiplication by \(t\) on \(k[t]\).
+The single-letter substitution parameters of the odd base and the
+unordered pairs of the even base therefore arise from different
+coefficient algebras.
+
+\subsection{Koszul fibres and finiteness}
+For commuting parameters \(t_1,\ldots,t_r\) in a polynomial ring \(R\),
+the Koszul complex \(R\otimes\Lambda(\eps_1,\ldots,\eps_r)\) with
+\(d\eps_i=t_i\) resolves the origin. A parameter acting by a commuting
+derivation on a Lie algebra can also be encoded by adjoining an abelian
+Lie generator acting by that derivation. The corresponding CE differential
+on the semidirect product contains the Koszul action terms.
+For odd substitutions the resolution in manuscript Section 52 uses the
+anticommutation of distinct odd operators. Two deletion orders cancel
+by that anticommutation. Their squares supply even parameters.
+
+A perfect complex over a ring is quasi-isomorphic to a bounded complex
+of finitely generated projectives. For such a complex over a local ring,
+vanishing of the derived residue fibre implies acyclicity by derived
+Nakayama. For a bounded-below complex with finite homology modules the
+same detection at the first nonzero degree follows from Nakayama's
+lemma and the fibre spectral sequence. If support is contained in the
+origin of a polynomial ring, a finite module is killed by a power of the
+maximal ideal there. This exponent may depend on the number of marks.
+
+For a graded current module, minimal graded Betti numbers are the
+multiplicities of the shifts in a minimal free resolution over
+\(U_{\rm Lie}(\nn)\). The \(i\)th generator space is \(H_i(\nn,M)\).
+Manuscript Sections 81--82 give the multiplicity formula
+\[
+ H_i(\nn,W(m))=L(m+2i)\otimes V_{m,i},\qquad
+ \operatorname{Hilb}(V_{m,i};q)=
+ q^{i(i+1)/2}\genfrac{[}{]}{0pt}{}{m+i}{m}_q .
+\]
+Here the Gaussian polynomial is
+\(\genfrac{[}{]}{0pt}{}{n}{a}_q=\prod_{j=1}^{a}(1-q^{n-a+j})/(1-q^j)\).
+It counts the graded multiplicity, with \(q\) recording current degree.
+It does not determine the action of the parameter ring.
+A thick subcategory is closed under shifts, cones and direct summands.
+Membership in the thick subcategory generated by Weyl modules is a
+finite construction condition. Finite generation over the ring of
+mark parameters does not imply it.
+
+\subsection{Separated roots, finite jets and repeated marks}
+Two slots carrying \(\{r_i,s_i\}\) and \(\{r_j,s_j\}\) are separated
+when the resultant
+\[
+ (r_i-r_j)(r_i-s_j)(s_i-r_j)(s_i-s_j)
+\]
+is invertible, counting roots with multiplicity.
+One graph has the marks as vertices and records shared roots. Another
+has root values as vertices and the marks as edges. Connected components
+of the latter with at least one edge correspond to components of the former.
+At repeated roots a module can have torsion even when its generic rank
+is understood. The covariant tensor construction with independent
+polynomial labels, followed by the symmetric-group projection, retains
+information that pointwise evaluation could erase.
+
+The global Weyl module is free over its own symmetric polynomial ring
+in this \(\mathfrak{sl}_2\) realization. It has a highest-weight
+generator, and the action of symmetric polynomials on that line
+controls homomorphisms out of the module~\cite{FL,BC}.
+A Weyl filtration has successive quotients given by graded shifts of
+global Weyl modules. In a relative Ext calculation one retains the
+constant \(\s\)-action. The orthogonality argument in manuscript
+Appendix D uses all grading shifts of the restricted dual and the
+appropriate bounded category~\cite{KL}. A restricted dual is the direct
+sum of the duals of homogeneous pieces with reversed degrees. It can
+differ from the unrestricted vector-space dual.
+
+On the odd base, changing variables from \(t_i\) to their average and
+their differences separates the normal direction \(\tau=\sum t_i\).
+If a complex has a linear homotopy \(h\) with \(dh+hd=\tau\) and \(h^2=0\),
+it is a module over the one-generator Koszul dg algebra
+\(R[\eps]/(\eps^2)\), \(d\eps=\tau\).
+This is the mechanism of the normal factor in manuscript Section 37.
+With repeated mark colours one can take symmetric or alternating
+coinvariants within each set of equal colours, according to parity.
+At a collision the stabilizer can be larger, so a test with distinct
+parameters need not detect all supported modules.
+
+\section{Excision, extensions and the interpretation of obstructions}\label{sec:exc}
+\refms{Sections 58, 62--79, 85--93, 100, 108, 118, 128--129, 142, 149--154 and 161.}
+For an augmented algebra \(Y\to k\) denote its augmentation ideal by \(Y_+\).
+If \(Y\) is unital and \(k[x]\)-linear, with augmentation \(x\mapsto0\),
+a polynomial \(a(x)\) with \(a(0)\ne0\) defines the central localization
+\(Y_a=k[x,a^{-1}]\otimes_{k[x]}Y\).
+The comparison of manuscript Theorem 108.55 is a map of absolute Jordan
+Quillen complexes over \(k\),
+\[
+ \LL Q(Y_+)\To\LL Q((Y_a)_+).
+\]
+For a strictly unital \(A\), the formal unitization of \(A\times B\)
+identifies with \(A\times B^\#\). Let \(x\) act by one on \(A\)
+and zero on \(B^\#\). Localizing at \(1-x\) removes \(A\).
+Thus the localization assertion specializes to product excision
+\(\LL Q(A\times B)\simeq\LL Q(B)\). The connective homological version
+uses a unit on all of \(H_*A\). Its case \(B=0\) is absolute unit
+acyclicity. This concerns the nonunital indecomposables functor.
+
+\begin{definition}[A framed two-type]
+For a connective dg algebra \(X\), its truncation \(\tau_{\le r}X\)
+has \(X_r/dX_{r+1}\) in degree \(r\), vanishes above \(r\), and agrees
+with \(X\) below \(r\). Fix a first stage \(K=\tau_{\le1}X\) and a
+left \(\U(H_0K)\)-module \(T\). A framed two-type over \(K\) consists of
+\(p\colon Y\to K\) inducing isomorphisms on \(H_0,H_1\), with
+\(H_iY=0\) for \(i>2\) and a specified module isomorphism \(H_2Y\cong T\).
+Equivalences are zigzags over \(K\) respecting the frame. Forgetting the
+frame allows the corresponding changes of coordinates.
+\end{definition}
+For the matching model \(X(V)\), the product of degree-one classes gives
+\(\Lambda^2H_1X\to H_2X\). A map from \(H_2X\) to \(T\) can detect
+this product or vanish on its image. Passing to indecomposables also
+removes multiplication by the degree-zero part. Higher extension
+parameters can remain even with the same homology algebra.
+
+\begin{remark}[Three meanings of an obstruction]
+A cycle represents a nonzero class only after all incoming boundaries
+have been accounted for. A nonzero free class is a new right generator
+only if its image modulo old substitutions survives. A nonzero class
+of a comparison fibre contributes to a kernel on homology only modulo
+the preceding connecting image. The quotients in these three steps are
+different. Equations~\eqref{eq:main} and~\eqref{eq:edge} specify where
+each is taken.
+\end{remark}
+
+
+\subsection{From diagonal support to excision}
+For the free base \(F=xk[x]\), let \(O=(\PP_F)_{\ge1}\) be its
+positive-arity enveloping operad. Each edge of an operation tree
+carries a commuting unary ring \(k[p,q]\). At a binary vertex with
+inputs \(u,v\), output \(o\) and operation \(b\), the relations are
+\begin{align*}
+ (p_o-p_v)^2 b&=(q_u-p_u^2)b,&
+ (p_o-p_u)^2 b&=(q_v-p_v^2)b,\\
+ (q_o-q_v)b&=2p_u(p_o-p_v)b .
+\end{align*}
+The first two follow by applying the inner-derivation identity, and the
+third is the polarized commutator relation at \(x,x,u\).
+If both incoming pairs have equal roots within their own slots,
+the first two equations imply \(p_u=p_o=p_v\) at each support point.
+The third forces \(q_o=q_v=p_o^2\). Repetition up the tree propagates
+the common value. An augmented output prescribes value zero.
+
+In a partition bar, successive copies of the same partition account for
+the unary actions. The filtration by the number of strict coarsenings
+has length at most one less than the number of labels. At each internal
+edge the two unary rings act through independent copies \((p_+,q_+)\)
+and \((p_-,q_-)\). The Koszul complex on their differences resolves the
+diagonal. Its homology, including higher Tor, is supported on the matching
+locus because multiplication by either difference is null-homotopic.
+This explains the support step in the central-localization argument.
+A polynomial with nonzero constant term acts invertibly on a module
+where its variable acts nilpotently.
+
+A different route to absolute unit acyclicity uses the operad
+\(\PP\langle x\rangle\) with a freely adjoined nullary constant.
+As a left module it is free on \(\II\oplus kx\), where \(x\) has arity
+zero. The homotope identity of Section~\ref{sec:jordan} gives an
+intertwiner between inclusion and substitution of the homotope product.
+In the bar construction a prism homotopy inserts the intertwiner at
+successive levels with alternating signs. Setting \(x=1\) recovers the
+original product. This construction requires the constant to be free
+before specialization. Making it an annihilator at the start changes
+the left module and can create extra derived terms.
+
+\subsection{A face-ideal presentation and higher extensions}
+For a simplicial free resolution \(P_\bullet\to A\), the normalized
+Moore complex in degree \(h\) uses the intersection of the kernels of
+the first \(h\) faces and the remaining face as differential, up to sign.
+Write \(L=P_h\), \(D=\{0,\ldots,h\}\),
+\(J_S=\bigcap_{i\in S}\ker d_i\) and \(J_\varnothing=L\).
+The higher Hopf formula of manuscript (109.1) has the form
+\[
+ \QH_{h+1}(A)\cong
+ \frac{L^2\cap J_D}{\displaystyle\sum_{S\subseteq D}J_SJ_{D\setminus S}},
+ \qquad h\ge1 .
+\]
+The product in the denominator denotes the linear span of products.
+For \(h=2\) it involves three face ideals. A representative is killed
+by each face and is decomposable in \(L\). Its denominator is generally
+smaller than the whole decomposable subspace.
+
+A Postnikov stage retains homology through a specified degree. A
+\(k\)-invariant is an extension class describing how the next homology
+module is attached. In the model of Section~\ref{sec:matching} with
+\(K=\tau_{\le1}X\), the construction of manuscript Section 142 starts
+with a \(B\)-linear map \(\phi\colon H_2 X\to T\), where \(B=\U(Z(V))\).
+Inside \((\tau_{\le2}X)\ltimes T[2]\) identify each top cycle \(z\)
+with \(\phi(z)\) by quotienting by the graph \((z,-\phi(z))\).
+This is well defined because \(H_2 X\) is represented by cycles without
+further boundaries in the truncation. The induced degree-one product
+is the composite \(\Lambda^2H_1 X\to H_2X\to T\).
+Vanishing of that composite is a constraint on \(\phi\).
+
+For an ideal \(J\) of a free Jordan algebra \(F\), let \(J^{[2]}\)
+be the \emph{ideal of \(F\)} generated by products of two members of
+\(J\). The conormal module \(J/J^{[2]}\) is a Beck module over \(F/J\).
+A homotopy pushout is a derived colimit of a span. It is computed
+after a cofibrant replacement of the diagram. A strict quotient by the
+old-product relations can have a different homology from this derived
+base change. This difference underlies the lifting terms in manuscript
+Sections 146--152.
+
+\subsection{The connecting image on truncated sources}
+For \(A_N=F_\PP(V)/F_{>N}\) write
+\[
+ D(A_N)=\HH\circ_\PP A_N,\qquad
+ W_N=\im\bigl(\QH_3(A_N)\longrightarrow D(A_N)\bigr).
+\]
+Then \(\coker H_4\alpha=W_N\) and
+\(\ker H_3\alpha=D(A_N)/W_N\) by the exact sequence in
+Section~\ref{sec:comp}. In the first nonzero free arity \(n\) the
+weight-\(n\) part of \(D(A_N)\) is constant for \(N\ge1\), since its
+\(n\) arguments must all have weight one. An earlier outer operation
+could change this reasoning in later weights. The cutoff assertion of
+manuscript Theorem 161.226 concerns the connecting image in weight
+thirteen. It places the whole coefficient in \(W_N\) for \(1\le N\le5\)
+and gives \(W_N=0\) in that weight for \(N\ge6\).
+The terminology of a first obstruction refers to the least input arity
+for the third adjoint row, independently of the least homological degree
+of a specified coordinate algebra.
+
+
+\clearpage
+\appendix
+\section{Concordance with the manuscript}\label{sec:concordance}
+The first column gives the original section numbers. Page numbers refer
+to the 931-page PDF. The last column links to sections of this article.
+Ranges overlap where a new section starts on the preceding section's
+last page. Symbols are local to their indicated constructions.
+\begingroup\small\parskip=0pt
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.025}
+\noindent\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{.535\linewidth} l@{}}
+\toprule
+Source & Pages & Mathematical objects & Here\\ \midrule
+1--2 & 4--16 & Sign conventions, free algebras, model structures & \ref{sec:signs}--\ref{sec:operads}\\
+3--6 & 16--26 & Coordinate adjunctions, special and Beck envelopes & \ref{sec:env}\\
+7--10 & 26--63 & Truncated powers, commutation cells, scalar comparison & \ref{sec:cotan}\\
+11--13 & 63--76 & Zero targets, strict units and matrix cotangent fibres & \ref{sec:jordan}, \ref{sec:cotan}\\
+14--18 & 76--93 & Peirce projectors, conormal and primitive triangles & \ref{sec:env}, \ref{sec:comp}\\
+19--24 & 93--120 & TAG, cyclic symbols, reflection, descent and cone & \ref{sec:tag}--\ref{sec:comp}\\
+25--29 & 120--139 & One-mark modules, PBW symbols and saturation & \ref{sec:beck}\\
+30--33 & 139--152 & Right modules, transgression and root relations & \ref{sec:operads}, \ref{sec:comp}, \ref{sec:matching}\\
+34--43 & 152--185 & Odd marks, hyperplanes, collisions, support and Euler ranks & \ref{sec:schur}, \ref{sec:current}\\
+44--47 & 185--198 & Signed substitutions and four-mark partitions & \ref{sec:schur}, \ref{sec:current}\\
+48--49 & 198--205 & Cuts of cyclic words, balanced forms and rooting & \ref{sec:tag}, \ref{sec:beck}\\
+50--54 & 205--222 & Two-type coefficients, proper partitions, derived primitives & \ref{sec:current}\\
+55--57 & 222--236 & Invariant-to-adjoint edge, characters and support & \ref{sec:schur}--\ref{sec:beck}\\
+58--61 & 236--248 & Inner derivations, reflection and separated roots & \ref{sec:tag}, \ref{sec:current}, \ref{sec:exc}\\
+62--70 & 248--271 & Unit specialization, coefficient homology and derived origin & \ref{sec:current}--\ref{sec:exc}\\
+71--79 & 271--300 & Coordinates, idempotents, homotopes and extension of units & \ref{sec:env}--\ref{sec:cotan}, \ref{sec:exc}\\
+80--84 & 300--314 & Weyl modules, jets, support and graded Betti numbers & \ref{sec:current}\\
+85--93 & 314--352 & CE coproduct, Lie fibre, descent and product tests & \ref{sec:comp}, \ref{sec:exc}\\
+94--100 & 352--383 & Quartic syzygies, marked cotangent modules and Tor & \ref{sec:cotan}, \ref{sec:beck}--\ref{sec:matching}\\
+101--107 & 383--414 & Unrooted bar, matchings, arity and support bounds & \ref{sec:schur}, \ref{sec:matching}--\ref{sec:current}\\
+108 & 414--485 & Central localization, unary roots, excision and factors & \ref{sec:env}, \ref{sec:current}--\ref{sec:exc}\\
+109--118 & 485--523 & Face ideals, rooted stages, special identities and paths & \ref{sec:matching}--\ref{sec:exc}\\
+119--129 & 523--549 & Beck syzygies, product quotients, rows and columns & \ref{sec:schur}--\ref{sec:matching}\\
+130--141 & 549--586 & Symbols, products, traces and branching & \ref{sec:schur}, \ref{sec:matching}\\
+142--154 & 586--633 & Two-types, old products, comparison lifts, left properness & \ref{sec:operads}, \ref{sec:matching}, \ref{sec:exc}\\
+155--160 & 633--650 & Reversal, fourth powers, determinant and CE duality & \ref{sec:jordan}, \ref{sec:beck}\\
+161--161.12 & 650--687 & Spine maps and the first matching calculations & \ref{sec:beck}--\ref{sec:matching}\\
+161.13--29 & 687--729 & Binary substitutions, multiple flags and character tests & \ref{sec:schur}--\ref{sec:matching}\\
+161.30--40 & 729--758 & Weighted comparison and polynomial sources & \ref{sec:comp}, \ref{sec:exc}\\
+161.41--56 & 758--796 & Scalar characters, Beck bars and exchange & \ref{sec:env}, \ref{sec:beck}--\ref{sec:matching}\\
+161.57--65 & 796--821 & Exceptional matching homology, gluing and projections & \ref{sec:schur}--\ref{sec:matching}\\
+161.66--81 & 821--865 & Separation, cutoffs, intersection complexes & \ref{sec:schur}, \ref{sec:matching}, \ref{sec:exc}\\
+161.82--97 & 865--902 & Unit translations, variations, folds and currents & \ref{sec:beck}, \ref{sec:current}\\
+162 & 902--910 & Comparison endpoints and remaining questions & \ref{sec:comp}, \ref{sec:exc}\\
+A--C & 910--918 & Signed relations, completion and finite weight bounds & \ref{sec:signs}--\ref{sec:env}\\
+D--E & 918--929 & Current modules, polarization, monogenic comparison & \ref{sec:comp}--\ref{sec:schur}, \ref{sec:current}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{MS} \emph{Jordan Quillen Homology and Derived Representations:
+Envelopes, TAG--CE Comparisons, and Obstructions}. Research manuscript,
+9 December 2026, 931 pages. All source notes use this version.
+\bibitem{BKR} Y. Berest, G. Khachatryan and A. C. Ramadoss,
+Derived representation schemes and cyclic homology,
+\emph{Adv. Math.} \textbf{245} (2013), 625--689.
+\href{https://arxiv.org/abs/1112.1449}{arXiv:1112.1449}.
+\bibitem{BF} Y. Berest, G. Felder, S. Patotski, A. C. Ramadoss and T. Willwacher,
+Representation homology, Lie algebra cohomology and the derived Harish-Chandra homomorphism,
+\emph{J. Eur. Math. Soc.} \textbf{19} (2017), 2811--2893.
+\href{https://doi.org/10.4171/JEMS/729}{doi:10.4171/JEMS/729}.
+\bibitem{BM} C. Berger and I. Moerdijk,
+On the derived category of an algebra over an operad,
+\emph{Georgian Math. J.} \textbf{16} (2009), 13--28.
+\href{https://arxiv.org/abs/0801.2664}{arXiv:0801.2664}.
+\bibitem{BCL} C. Braun, J. Chuang and A. Lazarev,
+Derived localisation of algebras and modules,
+\emph{Adv. Math.} \textbf{328} (2018), 555--622.
+\href{https://arxiv.org/abs/1505.01146}{arXiv:1505.01146}.
+\bibitem{DH} V. Dotsenko and I. R. Hentzel,
+On the conjecture of Kashuba and Mathieu about free Jordan algebras,
+\href{https://arxiv.org/abs/2507.00437}{arXiv:2507.00437} (2025).
+\bibitem{DK} V. Dotsenko and I. Kashuba,
+The three graces in the Tits--Kantor--Koecher category,
+\emph{Orbita Math.} \textbf{2} (2025), 83--101.
+\href{https://arxiv.org/abs/2310.20635}{arXiv:2310.20635}.
+\bibitem{FL} B. Feigin and S. Loktev, Multi-dimensional Weyl modules and
+symmetric functions, \href{https://arxiv.org/abs/math/0212001}{arXiv:math/0212001}.
+\bibitem{BC} M. Bennett and V. Chari, Character formulae and a realization of
+tilting modules for \(\mathfrak{sl}_2[t]\),
+\href{https://arxiv.org/abs/1409.4464}{arXiv:1409.4464}.
+\bibitem{KL} S. Kato and S. Loktev, A Weyl module stratification of
+integrable representations, with an appendix by R. Kodera,
+\href{https://arxiv.org/abs/1712.03508}{arXiv:1712.03508}.
+\bibitem{Harper} J. E. Harper,
+Bar constructions and Quillen homology of modules over operads,
+\href{https://arxiv.org/abs/0802.2311}{arXiv:0802.2311}.
+\bibitem{Hinich} V. Hinich,
+Homological algebra of homotopy algebras,
+\emph{Comm. Algebra} \textbf{25} (1997), 3291--3323.
+\href{https://arxiv.org/abs/q-alg/9702015}{arXiv:q-alg/9702015}.
+See also the \href{https://arxiv.org/abs/math/0309453}{erratum}.
+\bibitem{KM} I. Kashuba and O. Mathieu, On the free Jordan algebras,
+\emph{Adv. Math.} \textbf{383} (2021), 107690.
+\href{https://arxiv.org/abs/1910.06841}{arXiv:1910.06841}.
+\bibitem{Khor} A. Khoroshkin, PBW property for associative universal enveloping
+algebras over an operad, \href{https://arxiv.org/abs/1807.05873}{arXiv:1807.05873}.
+\bibitem{Macdonald} R. E. Lewand and K. McCrimmon,
+Macdonald's theorem for quadratic Jordan algebras,
+\emph{Pacific J. Math.} \textbf{35} (1970), 681--706.
+\href{https://doi.org/10.2140/pjm.1970.35.681}{doi:10.2140/pjm.1970.35.681}.
+\bibitem{LV} J.-L. Loday and B. Vallette,
+\emph{Algebraic Operads}, Grundlehren Math. Wiss. 346, Springer, 2012.
+\bibitem{MZZ} C. Mart\'inez, E. Zelmanov and Z. Zhang,
+Cyclic homology of Jordan superalgebras and related Lie superalgebras,
+\href{https://arxiv.org/abs/2409.03726}{arXiv:2409.03726} (2024).
+\bibitem{MSpecial} F. Mashurov and B. Sartayev,
+A polynomial criterion for Jordan elements in a free associative algebra,
+\href{https://arxiv.org/abs/2609.08314}{arXiv:2609.08314} (2026).
+\bibitem{McC} K. McCrimmon, \emph{A Taste of Jordan Algebras},
+Universitext, Springer, 2004.
+\bibitem{Shang} S. Shang,
+The \(\Z_2\)-graded dimensions of the free Jordan superalgebra \(J(D_1\mid D_2)\),
+\href{https://arxiv.org/abs/2211.09393}{arXiv:2211.09393} (2022).
+\end{thebibliography}
+\end{document}
